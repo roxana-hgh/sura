@@ -1,0 +1,10 @@
+{
+  "name": "sura",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c magenta,green \"npm run dev --prefix api\" \"npm run dev --prefix web\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

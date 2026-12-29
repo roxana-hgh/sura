@@ -17,7 +17,7 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 ## Current status
 
-Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only). Phase 0, step 3 (`api/` with `/health`): waiting for review.
+Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only). Phase 0, step 3 is done. Next: step 4 (ESLint for `api/`, Prettier for both).
 
 ## Technical decisions
 
@@ -116,7 +116,7 @@ You learn: git, npm, Vite, TypeScript.
 
 - [x] 1. `git init` and `.gitignore`
 - [x] 2. Create `web/` with Vite (React + TS) and run it
-- [ ] 3. Create `api/` with TypeScript and a `GET /health`
+- [x] 3. Create `api/` with TypeScript and a `GET /health`
 - [ ] 4. ESLint and Prettier for both
 - [ ] 5. README with run commands
 
@@ -194,4 +194,7 @@ Persian UI (`fa.json`, Vazirmatn, RTL check), PWA and share target, voice, brows
 
 ## Commands
 
-To be recorded after Phase 0.
+- Root: `npm run dev` runs both apps (web on 5173, API on 3000).
+- `api/`: `npm run dev`, `npm run typecheck`, `npm run build`, `npm start`.
+- `web/`: `npm run dev`, `npm run build`, `npm run lint`.
+- First-time install: `npm install` in the root, `api/` and `web/`.
