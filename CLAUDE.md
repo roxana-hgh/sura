@@ -17,12 +17,13 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 ## Current status
 
-Phase 0, step 1 (no code written yet).
+Phase 0, step 2 and Phase 1, step 1 (pulled forward at the user's request): waiting for review. Next: shadcn/ui init.
 
 ## Technical decisions
 
 - Two separate apps, `web/` and `api/`, each with its own `package.json`. No workspace or shared package for now.
 - Package manager: `npm`.
+- Web libraries: Tailwind 4, shadcn/ui, TanStack Query (server state), Zustand (client UI state only), Axios, Zod, React Hook Form, Lucide React.
 - Do not write package versions from memory; check the latest stable version at install time.
 - Install a package only when its step arrives.
 
@@ -113,7 +114,7 @@ Color tokens and fonts: AGENTS.md section 11.
 
 You learn: git, npm, Vite, TypeScript.
 
-- [ ] 1. `git init` and `.gitignore`
+- [x] 1. `git init` and `.gitignore`
 - [ ] 2. Create `web/` with Vite (React + TS) and run it
 - [ ] 3. Create `api/` with TypeScript and a `GET /health`
 - [ ] 4. ESLint and Prettier for both
