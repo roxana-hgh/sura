@@ -17,7 +17,7 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 ## Current status
 
-Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only). Phase 0, step 4 (ESLint, Prettier): waiting for review. Next: step 5 (README).
+Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only). Phase 0, step 5 (README): waiting for review. Next: Phase 1, step 2 (fonts).
 
 ## Technical decisions
 
@@ -117,8 +117,8 @@ You learn: git, npm, Vite, TypeScript.
 - [x] 1. `git init` and `.gitignore`
 - [x] 2. Create `web/` with Vite (React + TS) and run it
 - [x] 3. Create `api/` with TypeScript and a `GET /health`
-- [ ] 4. ESLint and Prettier for both
-- [ ] 5. README with run commands
+- [x] 4. ESLint and Prettier for both
+- [x] 5. README with run commands
 
 **Done when:** both apps run separately and lint and typecheck pass.
 

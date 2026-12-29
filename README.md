@@ -1,0 +1,63 @@
+# Sura
+
+**Your Personal AI Learning Companion.** Learn with curiosity. Grow with Sura.
+
+Sura helps you capture useful English from anywhere, organize it into a personal knowledge base, understand it with AI, and practice it until you remember it.
+
+## Status
+
+Early development. The web app and the API run, but there are no product features yet. The roadmap is in [CLAUDE.md](CLAUDE.md), and the product definition is in [AGENTS.md](AGENTS.md).
+
+## Stack
+
+- **Web:** React, TypeScript, Vite, Tailwind CSS 4, shadcn/ui
+- **API:** Node.js, TypeScript, Express
+
+## Getting started
+
+You need Node.js and npm. The project is developed on Node.js 26.
+
+Each folder has its own dependencies, so install all three:
+
+```bash
+npm install
+npm install --prefix api
+npm install --prefix web
+```
+
+Then start both apps:
+
+```bash
+npm run dev
+```
+
+| App | URL                          |
+| --- | ---------------------------- |
+| Web | http://localhost:5173        |
+| API | http://localhost:3000/health |
+
+The API reads the `PORT` environment variable to use another port.
+
+## Scripts
+
+Run these from the project root.
+
+| Command                | What it does                  |
+| ---------------------- | ----------------------------- |
+| `npm run dev`          | Runs the web app and the API  |
+| `npm run lint`         | Runs ESLint on both apps      |
+| `npm run typecheck`    | Checks TypeScript types       |
+| `npm run format`       | Formats files with Prettier   |
+| `npm run format:check` | Checks formatting only        |
+
+To build one app: `npm run build --prefix web` or `npm run build --prefix api`.
+To run the built API: `npm start --prefix api`.
+
+## Structure
+
+```text
+web/    React app
+api/    Express API
+```
+
+The original mascot artwork (`Sura Mascot/`) is not stored in git.
