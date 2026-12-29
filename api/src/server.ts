@@ -1,4 +1,4 @@
-import { createApp } from './app.js'
+import app from './app.js'
 import { env } from './config/env.js'
 import { prisma } from './lib/prisma.js'
 
@@ -12,7 +12,7 @@ try {
   process.exit(1)
 }
 
-createApp().listen(env.PORT, (error) => {
+app.listen(env.PORT, (error) => {
   if (error) throw error
   console.log(`API listening on http://localhost:${env.PORT}`)
 })
