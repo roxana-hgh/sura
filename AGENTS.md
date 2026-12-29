@@ -553,18 +553,22 @@ Always preserve the original URL and raw text, even if enrichment fails.
 
 ### Brand colors
 
-The UI is built from neutrals (white, gray, dark gray) with a single deep
-red accent. Use these as the current starting palette:
+The UI is built from neutrals (white, gray, dark gray) with an energetic
+burgundy accent taken from the mascot's hoodie. Vivid reds are for small
+highlights only. Use these as the current palette:
 
-  Token         Color                                  Hex
-  ------------- -------------------------------------- -----------
-  Canvas        App background (off-white)             `#F6F6F7`
-  Surface       Cards and panels (white)               `#FFFFFF`
-  Border        Hairlines and dividers (light gray)    `#E5E5E7`
-  Muted         Secondary text (gray)                  `#6B6B72`
-  Ink           Primary text, tooltips (dark gray)     `#232326`
-  Sura Red      The only accent                        `#7A132C`
-  Accent Tint   Active and highlighted backgrounds     `#F7E9EC`
+  Token              Color                                  Hex
+  ------------------ -------------------------------------- -----------
+  Canvas             App background (off-white)             `#F6F6F6`
+  Surface            Cards and sidebar (white)              `#FFFFFF`
+  Border             Hairlines and dividers (light gray)    `#E8E8E8`
+  Muted              Secondary text (gray)                  `#6B6B6B`
+  Ink                Primary text, tooltips (dark gray)     `#333333`
+  Sura Burgundy      Primary accent                         `#93153A`
+  Burgundy Tint      Highlighted backgrounds                `#F8E8ED`
+  Hero Disc          Lighter disc behind Sura (Home hero)   `#B8325A`
+  Highlight          Due dates, alerts, highlighted bar     `#B90504`
+  Highlight Strong   Darker highlight                       `#990100`
 
 The mascot hoodie may use a more energetic burgundy variation,
 approximately `#8F2948`, while the main UI should retain a restrained
@@ -603,7 +607,7 @@ Identity consistency is important. When using mascot assets:
     shadows.
 -   Avoid excessive gradients, glass effects, decorative clutter, and
     generic AI-blue styling.
--   Use the red as an accent, not as a color covering every surface.
+-   Use burgundy as an accent, not as a color covering every surface.
 -   Design thoughtful empty, loading, error, and success states.
 -   Keep accessibility, keyboard navigation, contrast, and responsive
     behavior in scope.

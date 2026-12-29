@@ -1,0 +1,100 @@
+import { useTranslation } from 'react-i18next'
+import { Link, useLocation } from 'react-router'
+import logoMark from '@/assets/brand/logo-mark.webp'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail,
+  useSidebar,
+} from '@/components/ui/sidebar'
+import { navCounts } from '@/mocks/navigation'
+import { navGroups, settingsItem, type NavItem } from './navigation'
+
+function NavLinkItem({ to, labelKey, icon: Icon }: NavItem) {
+  const { t } = useTranslation()
+  const { pathname } = useLocation()
+  const { setOpenMobile } = useSidebar()
+  const isActive = pathname === to
+  const count = navCounts[to]
+
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        isActive={isActive}
+        tooltip={t(labelKey)}
+        className="group/link h-11 rounded-full md:h-8 text-muted-foreground active:scale-[0.98] data-active:font-semibold"
+        render={
+          <Link
+            to={to}
+            aria-current={isActive ? 'page' : undefined}
+            onClick={() => setOpenMobile(false)}
+          />
+        }
+      >
+        <Icon
+          aria-hidden="true"
+          className="group-data-active/link:text-primary"
+        />
+        <span>{t(labelKey)}</span>
+      </SidebarMenuButton>
+      {count ? (
+        <SidebarMenuBadge className="top-3! end-2 md:top-1.5! rounded-full bg-muted px-1.5 text-muted-foreground peer-data-active/menu-button:bg-card">
+          {count}
+        </SidebarMenuBadge>
+      ) : null}
+    </SidebarMenuItem>
+  )
+}
+
+export function AppSidebar() {
+  const { t, i18n } = useTranslation()
+
+  return (
+    <Sidebar collapsible="icon" side={i18n.dir() === 'rtl' ? 'right' : 'left'}>
+      <SidebarHeader className="h-14 flex-row items-center border-b border-sidebar-border">
+        <img src={logoMark} alt="" className="size-8 shrink-0" />
+        <div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
+          <p className="truncate font-heading text-base leading-tight font-bold tracking-tight">
+            {t('app.name')}
+          </p>
+          <p className="truncate text-xs text-muted-foreground">
+            {t('app.descriptor')}
+          </p>
+        </div>
+      </SidebarHeader>
+
+      <SidebarContent role="navigation" aria-label={t('nav.label')}>
+        {navGroups.map((group) => (
+          <SidebarGroup key={group.labelKey}>
+            <SidebarGroupLabel className="uppercase tracking-wide text-muted-foreground">
+              {t(group.labelKey)}
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu className="gap-0.5">
+                {group.items.map((item) => (
+                  <NavLinkItem key={item.to} {...item} />
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
+      </SidebarContent>
+
+      <SidebarFooter>
+        <SidebarMenu>
+          <NavLinkItem {...settingsItem} />
+        </SidebarMenu>
+      </SidebarFooter>
+      <SidebarRail aria-label={t('nav.toggle')} title={t('nav.toggle')} />
+    </Sidebar>
+  )
+}

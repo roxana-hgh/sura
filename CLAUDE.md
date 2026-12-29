@@ -17,7 +17,7 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 ## Current status
 
-Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only). Phase 0 is done. Phase 1, step 3 (i18n): waiting for review. Next: step 4 (router and AppShell).
+Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Capture bar (two modes, UI only, saving not connected), header (search, notifications, account menu), mobile layout, and Home (hero with the waving 3D Sura, profile card with level and streak, latest captures; the "Ready to review" box is hidden for now, `DueItems.tsx` is kept). Next: Capture Inbox.
 
 ## Technical decisions
 
@@ -89,24 +89,30 @@ Data path: `route → controller → service → Prisma`. Business logic lives o
 
 ## UI style
 
-Reference: a clean, dense analytics dashboard (screenshots the user shared). Its orange accent is replaced by our red.
+Reference: a clean, dense analytics dashboard (screenshots the user shared). Its orange accent is replaced by our burgundy.
 
-- Neutral base: off-white canvas, white cards, gray and dark gray text. Red `#7A132C` is the only accent, used sparingly, with light tints of it.
+- Neutral base: off-white canvas, white cards, gray and dark gray text. Energetic burgundy `#93153A` (`primary`) is the accent, used sparingly. Vivid reds (`highlight`) are only for due dates, alerts and one highlighted bar.
 - Cards with hairline borders, slightly rounded corners and very little shadow.
-- Grouped left sidebar with small muted headings; the active item has a soft background.
+- shadcn sidebar: grouped, small uppercase headings, collapses to icons. The active item has a gray background and a burgundy icon.
+- Slim sticky header (56px) with a hairline under it: sidebar toggle, breadcrumb (logo on phones), search (`Ctrl K`), Quick capture, notifications, account menu.
 - Large numbers with small gray labels.
 - Segmented controls, dark tooltips, a detail panel sliding in from the right (from the inline end in RTL).
 - Thin line charts, dot heatmap, bar chart with one highlighted bar.
 - Apply these patterns to Sura's screens; do not copy the finance content.
-- Mobile: the sidebar collapses and a floating Quick Capture button is always available.
+- Mobile: the sidebar collapses, the top row sticks.
+- Quick Capture is a floating input at the bottom of every page, on all screen sizes. The burgundy "Quick capture" button in the desktop top row moves the cursor to it. It has two modes: "Ask" (default, talk to Sura, who can also save items) and "Capture" (goes to the Inbox as written, sorted later).
+- Buttons, inputs and nav rows are pills; cards use `rounded-2xl`.
+- Type scale (px): 12 `text-xs`, 13 `text-sm` (body), 15 `text-section` (section titles), 16 `text-base` (inputs on phones), 18 `text-heading`, 22 `text-2xl` (hero title), 32 `text-title`, 44 `text-display`. One `h1` per page.
+- Pages use a 12-column grid inside a `@container`; breakpoints follow the content width, not the screen.
 
 Color tokens and fonts: AGENTS.md section 11.
 
 ## Mascot and logo
 
-- `logo.png` is not transparent: the checkerboard is part of the image. It needs a new export before use.
+- Logo sources are in `Sura Mascot/` (`logo-burgundy.png`, `logo-h.png`, `logo-2.jpeg`) and are heavy; never put them in `web/public/`. The app uses small copies: `src/assets/brand/logo-mark.webp`, `public/favicon.png`, `public/apple-touch-icon.png`.
 - `Cute Mascot in a Burgundy Hoodie.png` has an opaque background.
-- The other 11 files have an alpha channel but are heavy (about 1.5 MB each). In Phase 1 they get meaningful names and small WebP exports.
+- The 10 numbered poses are transparent but heavy (about 1.5 MB each). Export a small, cropped WebP with a meaningful name to `web/src/assets/mascot/` when a screen needs one. Done: `sura-welcome.webp` (from `1798533359799.png`), `sura-wave.webp` (from `1798533455167.png`, used on Home).
+- `Mascot3D` turns the picture toward the pointer with a depth map (`<pose>-depth.webp`, one per pose, same framing). It is not a 3D model; a real `.glb` would be needed for walking or full rotation.
 
 ## Phases
 
@@ -128,8 +134,8 @@ You learn: Tailwind, design tokens, shadcn/ui, routing, i18n.
 
 - [x] 1. Tailwind and color tokens
 - [x] 2. Fonts (Inter, Plus Jakarta Sans)
-- [ ] 3. i18n setup with English
-- [ ] 4. React Router and AppShell (sidebar, topbar, mobile)
+- [x] 3. i18n setup with English
+- [x] 4. React Router and AppShell (sidebar, topbar, mobile)
 - [ ] 5. shadcn/ui and base components (Card, Button, Tabs, Sheet)
 - [ ] 6. Prepare mascot images
 - [ ] 7. Home page

@@ -1,12 +1,134 @@
 {
   "app": {
-    "name": "Sura"
+    "name": "Sura",
+    "descriptor": "AI language companion"
   },
-  "colorCheck": {
-    "title": "Color check",
-    "primary": "Primary",
-    "secondary": "Secondary",
-    "outline": "Outline",
-    "ghost": "Ghost"
+  "common": {
+    "close": "Close"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "toggle": "Toggle sidebar",
+    "breadcrumb": "Breadcrumb",
+    "groups": {
+      "workspace": "Workspace",
+      "learn": "Learn"
+    },
+    "home": "Home",
+    "inbox": "Inbox",
+    "knowledge": "Knowledge",
+    "companion": "Companion",
+    "review": "Review",
+    "insights": "Insights",
+    "settings": "Settings"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Search everything...",
+    "empty": "Nothing found. Try another word."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "open_one": "Notifications, {{count}} new",
+    "open_other": "Notifications, {{count}} new",
+    "due_one": "{{count}} item is ready to review",
+    "due_other": "{{count}} items are ready to review",
+    "pending_one": "{{count}} capture needs your review",
+    "pending_other": "{{count}} captures need your review",
+    "failed_one": "{{count}} capture failed",
+    "failed_other": "{{count}} captures failed",
+    "empty": "You are all caught up."
+  },
+  "account": {
+    "open": "Account menu",
+    "account": "Account",
+    "logOut": "Log out"
+  },
+  "capture": {
+    "label": "Quick capture",
+    "modes": {
+      "label": "Mode",
+      "ask": {
+        "label": "Ask",
+        "placeholder": "Ask Sura anything...",
+        "submit": "Send to Sura",
+        "hint": "Ask, compare, practice, or let Sura save a phrase for you."
+      },
+      "capture": {
+        "label": "Capture",
+        "placeholder": "Save a word, sentence or link...",
+        "submit": "Save to Inbox",
+        "hint": "Goes to your Inbox as written, sorted later."
+      }
+    },
+    "notConnected": "This is not connected yet. Your text stays here until you reload the page."
+  },
+  "home": {
+    "hero": {
+      "greeting": "Hello, {{name}}",
+      "title": "Let's keep your English growing.",
+      "subtitle": "A few minutes with your saved words is enough.",
+      "review_one": "Review {{count}} item",
+      "review_other": "Review {{count}} items"
+    },
+    "profile": {
+      "label": "Your profile",
+      "learning": "Learning {{language}}",
+      "level": "Level",
+      "streak_one": "day in a row",
+      "streak_other": "days in a row",
+      "active": "{{day}}: practiced",
+      "inactive": "{{day}}: no practice"
+    },
+    "due": {
+      "title": "Ready to review"
+    },
+    "latest": {
+      "title": "Latest captures",
+      "open": "Open Inbox"
+    }
+  },
+  "pages": {
+    "inbox": {
+      "title": "Capture Inbox",
+      "description": "Everything you saved and want to learn."
+    },
+    "knowledge": {
+      "title": "My Knowledge",
+      "description": "Your words, expressions, grammar and sentences."
+    },
+    "companion": {
+      "title": "Companion",
+      "description": "Ask Sura about English and your saved items."
+    },
+    "review": {
+      "title": "Review",
+      "description": "Practice what is due today."
+    },
+    "insights": {
+      "title": "Insights",
+      "description": "How your learning is going."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Languages, level and preferences."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "Check the address or pick a section from the menu."
+    }
+  },
+  "levels": {
+    "A1": "Beginner",
+    "A2": "Elementary",
+    "B1": "Intermediate",
+    "B2": "Upper intermediate",
+    "C1": "Advanced",
+    "C2": "Proficient"
+  },
+  "captureStatus": {
+    "pendingReview": "Needs your review",
+    "processing": "Processing",
+    "failed": "Failed, try again"
   }
 }
