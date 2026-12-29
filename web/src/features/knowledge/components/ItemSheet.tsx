@@ -1,0 +1,161 @@
+import { useState, type ReactElement, type ReactNode } from 'react'
+import { Pencil, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { Button } from '@/components/ui/button'
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
+import type { KnowledgeCategory, KnowledgeItem } from '../lib/knowledge'
+import { valuesFromItem, type ItemValues } from '../schemas/item.schema'
+import { CategoryTags } from './CategoryTags'
+import { ItemForm } from './ItemForm'
+
+type Props = {
+  item: KnowledgeItem
+  categories: KnowledgeCategory[]
+  /** A SheetTrigger */
+  trigger: ReactElement
+  onUpdate: (values: ItemValues) => Promise<void>
+  onDelete: () => Promise<void>
+}
+
+/** The side panel of one item: first to read it, then to edit or delete it */
+export function ItemSheet({
+  item,
+  categories,
+  trigger,
+  onUpdate,
+  onDelete,
+}: Props) {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const [editing, setEditing] = useState(false)
+
+  function changeOpen(next: boolean) {
+    setOpen(next)
+    if (next) setEditing(false)
+  }
+
+  return (
+    // While editing, a click outside does not close it and lose the changes
+    <Sheet
+      open={open}
+      onOpenChange={changeOpen}
+      disablePointerDismissal={editing}
+    >
+      {trigger}
+      <SheetContent className="gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md">
+        {editing ? (
+          <>
+            <SheetHeader className="border-b px-5 pe-12">
+              <SheetTitle className="text-heading font-semibold tracking-tight">
+                {t('knowledge.item.editTitle')}
+              </SheetTitle>
+            </SheetHeader>
+            <ItemForm
+              categories={categories}
+              defaultValues={valuesFromItem(item)}
+              submitLabel={t('common.save')}
+              onSubmit={async (values) => {
+                await onUpdate(values)
+                setOpen(false)
+              }}
+            />
+          </>
+        ) : (
+          <>
+            <SheetHeader className="gap-3 border-b p-5 pe-12">
+              <SheetTitle
+                lang="en"
+                dir="auto"
+                className="text-2xl font-bold tracking-tight wrap-break-word"
+              >
+                {item.term}
+              </SheetTitle>
+              <CategoryTags
+                categories={categories.filter(({ id }) =>
+                  item.categoryIds.includes(id),
+                )}
+              />
+            </SheetHeader>
+            <ItemDetails item={item} />
+            <div className="flex justify-between gap-2 border-t p-4">
+              <ConfirmDialog
+                trigger={
+                  <Button
+                    variant="ghost"
+                    size="lg"
+                    className="text-destructive hover:text-destructive"
+                  >
+                    <Trash2 aria-hidden="true" />
+                    {t('common.delete')}
+                  </Button>
+                }
+                title={t('knowledge.item.deleteTitle', { term: item.term })}
+                description={t('knowledge.item.deleteDescription')}
+                confirmLabel={t('knowledge.item.delete')}
+                onConfirm={onDelete}
+              />
+              <Button size="lg" onClick={() => setEditing(true)}>
+                <Pencil aria-hidden="true" />
+                {t('common.edit')}
+              </Button>
+            </div>
+          </>
+        )}
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+function ItemDetails({ item }: { item: KnowledgeItem }) {
+  const { t } = useTranslation()
+  const isEmpty =
+    !item.meaning && !item.translation && item.examples.length === 0
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5">
+      {isEmpty && (
+        <p className="text-muted-foreground">{t('knowledge.item.noDetails')}</p>
+      )}
+      {item.meaning && (
+        <Detail label={t('knowledge.item.meaning')}>
+          <p lang="en" dir="auto" className="whitespace-pre-line">
+            {item.meaning}
+          </p>
+        </Detail>
+      )}
+      {item.translation && (
+        <Detail label={t('knowledge.item.translation')}>
+          <p dir="auto">{item.translation}</p>
+        </Detail>
+      )}
+      {item.examples.length > 0 && (
+        <Detail label={t('knowledge.item.examples')}>
+          <ul className="space-y-2">
+            {item.examples.map((example, index) => (
+              <li key={index} lang="en" dir="auto" className="italic">
+                {example}
+              </li>
+            ))}
+          </ul>
+        </Detail>
+      )}
+    </div>
+  )
+}
+
+function Detail({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <section>
+      <h3 className="mb-1 text-xs font-medium text-muted-foreground">
+        {label}
+      </h3>
+      <div className="text-base wrap-break-word">{children}</div>
+    </section>
+  )
+}

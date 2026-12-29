@@ -4,7 +4,16 @@
     "descriptor": "AI language companion"
   },
   "common": {
-    "close": "Close"
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "edit": "Edit",
+    "delete": "Delete",
+    "saving": "Saving...",
+    "deleting": "Deleting...",
+    "retry": "Try again",
+    "saveFailed": "Could not save. Check your connection and try again.",
+    "deleteFailed": "Could not delete. Check your connection and try again."
   },
   "auth": {
     "session": {
@@ -107,6 +116,61 @@
       }
     },
     "notConnected": "This is not connected yet. Your text stays here until you reload the page."
+  },
+  "knowledge": {
+    "search": "Search your knowledge",
+    "filter": "Category",
+    "all": "All",
+    "empty": "Nothing saved yet. Use Add to save your first word or phrase.",
+    "noMatch": "Nothing matches. Try another word or category.",
+    "emptyCategory": "Nothing in this category yet.",
+    "item": {
+      "add": "Add",
+      "title": "Add to My Knowledge",
+      "term": "Word, phrase or sentence",
+      "termRequired": "Write what you want to remember.",
+      "categories": "Categories",
+      "categoriesHint": "Choose as many as you like.",
+      "meaning": "Meaning in English",
+      "translation": "Meaning in your language",
+      "examples": "Examples",
+      "examplesHint": "One example per line.",
+      "submit": "Add item",
+      "editTitle": "Edit item",
+      "noDetails": "No meaning or examples yet. Use Edit to add them.",
+      "deleteTitle": "Delete \"{{term}}\"?",
+      "deleteDescription": "Its meaning and examples are deleted too. You cannot undo this.",
+      "delete": "Delete item",
+      "tooLong": "This text is too long.",
+      "examplesTooLong": "Use up to 50 examples, each up to 1000 characters."
+    },
+    "category": {
+      "new": "New category",
+      "name": "Name",
+      "nameInvalid": "Use 1 to 40 characters.",
+      "nameTaken": "You already have a category with this name.",
+      "color": "Color",
+      "submit": "Create category",
+      "edit": "Edit category",
+      "deleteTitle": "Delete \"{{name}}\"?",
+      "deleteDescription_zero": "This category has no items.",
+      "deleteDescription_one": "{{count}} item stays in My Knowledge and only loses this category.",
+      "deleteDescription_other": "{{count}} items stay in My Knowledge and only lose this category.",
+      "delete": "Delete category"
+    },
+    "colors": {
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "teal": "Teal",
+      "blue": "Blue",
+      "violet": "Violet",
+      "gray": "Gray"
+    },
+    "uncategorized": "No category",
+    "loading": "Loading your knowledge",
+    "loadFailed": "Could not load your knowledge. Check your connection and try again."
   },
   "home": {
     "hero": {

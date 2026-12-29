@@ -177,6 +177,16 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /* Knowledge categories: readable as dots on both light and dark cards */
+  --color-category-red: #dc3b3b;
+  --color-category-orange: #dd6b10;
+  --color-category-yellow: #b58600;
+  --color-category-green: #2f9150;
+  --color-category-teal: #0e8c94;
+  --color-category-blue: #2f77d6;
+  --color-category-violet: #8a5cdb;
+  --color-category-gray: #7d7d7d;
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);

@@ -1,6 +1,8 @@
 import express from 'express'
+import { errorHandler } from './middleware/error-handler.js'
 import { authRouter } from './modules/auth/auth.routes.js'
 import { healthRouter } from './modules/health/health.routes.js'
+import { knowledgeRouter } from './modules/knowledge/knowledge.routes.js'
 
 // Builds the Express app without listening, so tests can use it directly.
 export function createApp() {
@@ -13,6 +15,10 @@ export function createApp() {
 
   app.use(express.json())
   app.use(healthRouter)
+  app.use('/api/knowledge', knowledgeRouter)
+
+  // Must come last
+  app.use(errorHandler)
 
   return app
 }

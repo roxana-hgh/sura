@@ -1,0 +1,133 @@
+import type { Prisma } from '../../generated/prisma/client.js'
+import { HttpError } from '../../lib/http-error.js'
+import { prisma } from '../../lib/prisma.js'
+import type { CategoryInput, ItemInput } from './knowledge.schema.js'
+
+// Every query here has the userId in it, so nobody can read or change the
+// records of another user. For them such a record simply does not exist (404).
+
+const categoryFields = { id: true, name: true, color: true } as const
+
+const itemFields = {
+  id: true,
+  term: true,
+  meaning: true,
+  translation: true,
+  examples: true,
+  categories: { select: { id: true } },
+} as const
+
+type ItemRow = Prisma.KnowledgeItemGetPayload<{ select: typeof itemFields }>
+
+// The web app works with a list of category ids
+function toItem({ categories, ...item }: ItemRow) {
+  return { ...item, categoryIds: categories.map(({ id }) => id) }
+}
+
+export function listCategories(userId: string) {
+  return prisma.knowledgeCategory.findMany({
+    where: { userId },
+    select: categoryFields,
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+  })
+}
+
+export async function createCategory(userId: string, input: CategoryInput) {
+  await checkNameIsFree(userId, input.name)
+  return prisma.knowledgeCategory.create({
+    data: { ...input, userId },
+    select: categoryFields,
+  })
+}
+
+export async function updateCategory(
+  userId: string,
+  id: string,
+  input: CategoryInput,
+) {
+  await checkNameIsFree(userId, input.name, id)
+  return prisma.knowledgeCategory.update({
+    where: { id, userId },
+    data: input,
+    select: categoryFields,
+  })
+}
+
+/** Its items stay. They only lose this category. */
+export async function deleteCategory(userId: string, id: string) {
+  await prisma.knowledgeCategory.delete({ where: { id, userId } })
+}
+
+/** "grammar" and "Grammar" count as the same name. */
+async function checkNameIsFree(userId: string, name: string, ownId?: string) {
+  const others = await prisma.knowledgeCategory.findMany({
+    where: { userId, id: { not: ownId } },
+    select: { name: true },
+  })
+  if (others.some((other) => other.name.toLowerCase() === name.toLowerCase())) {
+    throw new HttpError(
+      409,
+      'CATEGORY_NAME_TAKEN',
+      'You already have a category with this name.',
+    )
+  }
+}
+
+/** Newest first. */
+export async function listItems(userId: string) {
+  const items = await prisma.knowledgeItem.findMany({
+    where: { userId },
+    select: itemFields,
+    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+  })
+  return items.map(toItem)
+}
+
+export async function createItem(userId: string, input: ItemInput) {
+  const { categoryIds, ...fields } = input
+  await checkOwnsCategories(userId, categoryIds)
+  const item = await prisma.knowledgeItem.create({
+    data: {
+      ...fields,
+      userId,
+      categories: { connect: categoryIds.map((id) => ({ id })) },
+    },
+    select: itemFields,
+  })
+  return toItem(item)
+}
+
+export async function updateItem(userId: string, id: string, input: ItemInput) {
+  const { categoryIds, ...fields } = input
+  await checkOwnsCategories(userId, categoryIds)
+  const item = await prisma.knowledgeItem.update({
+    where: { id, userId },
+    data: {
+      ...fields,
+      // set replaces the whole list
+      categories: {
+        set: categoryIds.map((categoryId) => ({ id: categoryId })),
+      },
+    },
+    select: itemFields,
+  })
+  return toItem(item)
+}
+
+export async function deleteItem(userId: string, id: string) {
+  await prisma.knowledgeItem.delete({ where: { id, userId } })
+}
+
+/** Without this, a user could put an item into the category of someone else. */
+async function checkOwnsCategories(userId: string, ids: string[]) {
+  const owned = await prisma.knowledgeCategory.count({
+    where: { userId, id: { in: ids } },
+  })
+  if (owned !== ids.length) {
+    throw new HttpError(
+      400,
+      'UNKNOWN_CATEGORY',
+      'This category does not exist.',
+    )
+  }
+}

@@ -17,9 +17,11 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 ## Current status
 
-Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Capture bar (two modes, UI only, saving not connected), header (search, notifications, account menu), dark mode (Settings, Appearance), mobile layout, and Home (hero with the waving 3D Sura, profile card with level and streak, latest captures; the "Ready to review" box is hidden for now, `DueItems.tsx` is kept). Next: Capture Inbox.
+Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Capture bar (two modes, UI only, saving not connected), header (search, notifications, account menu), dark mode (Settings, Appearance), mobile layout, and Home (hero with the waving 3D Sura, profile card with level and streak, latest captures; the "Ready to review" box is hidden for now, `DueItems.tsx` is kept).
 
-Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Better Auth on `/api/auth/*`, `/login`, `/register`, route guards (`RequireAuth`, `GuestOnly`), sign out, and the real name and email. Level, streak and captures still come from `mocks/`. The API has no protected data endpoints yet; the first one needs a session check on the server.
+Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Better Auth on `/api/auth/*`, `/login`, `/register`, route guards (`RequireAuth`, `GuestOnly`), sign out, and the real name and email. Level, streak and captures still come from `mocks/`. Protected endpoints use `middleware/require-auth.ts`; the user id comes only from the session, and every query filters by it.
+
+Now (moved ahead of Capture Inbox): My Knowledge without AI, one step at a time. 1. List page with search and category filter, mock data (done). 2. Add form, and new categories with a name and a color (done). 3. Open, edit and delete items and categories (done). 4. `KnowledgeItem` and `KnowledgeCategory` models, and `/api/knowledge/items` and `/categories` (done). 5. Connect web to the API with TanStack Query and Axios, mock removed (waiting for review). 6. Rich text notes field (needs a package, discuss first). AI starts only after these work. See "Knowledge flow".
 
 ## Technical decisions
 
@@ -103,6 +105,21 @@ Both apps are split by feature:
 - Web: `app/router.tsx` only maps routes to feature pages. Use relative imports inside a feature and `@/` for everything outside it.
 - API: `app.ts` only mounts module routers. The `auth` module has no controller or service, because Better Auth provides them; its config is `modules/auth/auth.ts`.
 
+## Knowledge flow
+
+The main loop of the product:
+
+1. The user types something new in Quick Capture: a word, phrase, expression, collocation, sentence or grammar point.
+2. AI picks the category and fills in the English meaning, examples and usage.
+3. The item is stored in My Knowledge, where the user filters by category, opens an item and reviews its meaning and examples.
+4. The user can edit everything: change the category, add examples, add a Persian meaning, delete the item. Edits work by hand (form with rich text) and later by asking the agent ("give me more examples").
+
+An item can be in several categories or in none. Deleting a category never deletes its items; they only lose it, and items left without one appear under "No category". Categories belong to the user: each has a name and one of the preset colors (`features/knowledge/lib/category-colors.ts`). Every user starts with seven: Vocabulary, Expressions, Phrasal verbs, Collocations, Grammar, Sentences, Mistakes. The color always appears next to the name, never alone. AI picks one or more from the user's own list.
+
+Build order: manual UI, then API and database (create, read, update, delete), then AI.
+
+Later phase, not now: writing texts to keep and review, speaking answers, texts where words can be highlighted and given a meaning, periodic review, flashcards.
+
 ## UI style
 
 Reference: a clean, dense analytics dashboard (screenshots the user shared). Its orange accent is replaced by our burgundy.
@@ -115,15 +132,17 @@ Reference: a clean, dense analytics dashboard (screenshots the user shared). Its
 - Segmented controls, dark tooltips, a detail panel sliding in from the right (from the inline end in RTL).
 - Thin line charts, dot heatmap, bar chart with one highlighted bar.
 - Apply these patterns to Sura's screens; do not copy the finance content.
-- Mobile: the sidebar collapses, the top row sticks.
+- Mobile: the sidebar collapses, the top row sticks. Filter chips stay on one row that scrolls sideways on every screen size, with the "New category" button fixed after them (icon only on phones).
 - Quick Capture is a floating input at the bottom of every page, on all screen sizes. The burgundy "Quick capture" button in the desktop top row moves the cursor to it. It has two modes: "Ask" (default, talk to Sura, who can also save items) and "Capture" (goes to the Inbox as written, sorted later).
 - Buttons, inputs and nav rows are pills; cards use `rounded-2xl`.
-- Type scale (px): 12 `text-xs`, 13 `text-sm` (body), 15 `text-section` (section titles), 16 `text-base` (inputs on phones), 18 `text-heading`, 22 `text-2xl` (hero title), 32 `text-title`, 44 `text-display`. One `h1` per page.
+- Type scale (px): 12 `text-xs`, 13 `text-sm` (body), 15 `text-section` (section titles), 16 `text-base` (inputs on phones), 18 `text-heading`, 22 `text-2xl` (page and hero titles), 32 `text-title` (login and register), 44 `text-display`. One `h1` per page.
 - Pages use a 12-column grid inside a `@container`; breakpoints follow the content width, not the screen.
 
 - Dark mode: `.dark` on `<html>`, chosen in Settings and saved in `localStorage` (`src/lib/theme.ts`); light is the default. Its colors are in `src/index.css`. Always use tokens, and `accent-foreground` (not `primary`) for burgundy text and icons, so both themes stay readable.
 
 Color tokens and fonts: AGENTS.md section 11 (light theme).
+
+- Reusable UI comes from shadcn/ui: add it with `npx shadcn add <name>` into `components/ui/` and put Sura's look there once (never overwrite the files we already changed). Do not hand-write a dialog, sheet, field or input in a feature. Our own combinations of these parts, such as `FormField` and `ConfirmDialog`, live in `components/common/`.
 
 ## Mascot and logo
 
