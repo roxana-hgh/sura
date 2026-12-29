@@ -35,7 +35,7 @@ export function NotificationsMenu() {
         {notifications.length > 0 ? (
           <span
             aria-hidden="true"
-            className="absolute end-1.5 top-1.5 grid size-4 place-items-center rounded-full bg-highlight text-[0.625rem] leading-none font-semibold text-primary-foreground ring-2 ring-background md:end-0.5 md:top-0.5"
+            className="absolute end-1.5 top-1.5 grid size-4 place-items-center rounded-full bg-highlight text-[0.625rem] leading-none font-semibold text-highlight-foreground ring-2 ring-background md:end-0.5 md:top-0.5"
           >
             {notifications.length}
           </span>

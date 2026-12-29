@@ -6,8 +6,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Raw palette (AGENTS.md section 11), named after shadcn/ui conventions */
-:root {
+/* Raw palette (AGENTS.md section 11), named after shadcn/ui conventions.
+   .light and .dark also work on a single element (theme previews in Settings) */
+:root,
+.light {
+  color-scheme: light;
   --background: #f6f6f6;
   --foreground: #333333;
   --card: #ffffff;
@@ -35,6 +38,7 @@
   /* Vivid reds: due dates, alerts, one highlighted bar */
   --highlight: #b90504;
   --highlight-strong: #990100;
+  --highlight-foreground: #ffffff;
 
   --chart-1: #93153a;
   --chart-2: #b90504;
@@ -51,7 +55,59 @@
   --sidebar-border: #e8e8e8;
   --sidebar-ring: #93153a;
 
+  --float-hairline: rgb(51 51 51 / 0.06);
+  --float-shadow: rgb(51 51 51 / 0.18);
+
   --radius: 0.75rem;
+}
+
+/* Same roles on dark neutrals. Burgundy is too dark for text here, so colored
+   text and icons use accent-foreground, never primary */
+.dark {
+  color-scheme: dark;
+  --background: #161616;
+  --foreground: #ededed;
+  --card: #1f1f1f;
+  --card-foreground: #ededed;
+  --popover: #262626;
+  --popover-foreground: #ededed;
+  --primary: #b02850;
+  --primary-foreground: #ffffff;
+  --secondary: #3a3a3a;
+  --secondary-foreground: #ededed;
+  --accent: #40202b;
+  --accent-foreground: #f3a8bd;
+  --muted: #2b2b2b;
+  --muted-foreground: #a6a6a6;
+  --destructive: #ff7b72;
+  --border: #303030;
+  --input: #3a3a3a;
+  --ring: #d9587f;
+
+  --hero: #861335;
+  --hero-disc: #ad2d54;
+
+  --highlight: #ff7b72;
+  --highlight-strong: #ff9a93;
+  --highlight-foreground: #161616;
+
+  --chart-1: #d9587f;
+  --chart-2: #ff7b72;
+  --chart-3: #ededed;
+  --chart-4: #7a4354;
+  --chart-5: #3a3a3a;
+
+  --sidebar: #1b1b1b;
+  --sidebar-foreground: #ededed;
+  --sidebar-primary: #b02850;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2b2b2b;
+  --sidebar-accent-foreground: #ededed;
+  --sidebar-border: #303030;
+  --sidebar-ring: #d9587f;
+
+  --float-hairline: rgb(255 255 255 / 0.08);
+  --float-shadow: rgb(0 0 0 / 0.5);
 }
 
 /* Expose the palette as utilities: bg-primary, text-muted-foreground, ... */
@@ -80,8 +136,8 @@
 
   /* Hairline, contact shadow and soft lift for floating controls */
   --shadow-float:
-    0 0 0 1px rgb(51 51 51 / 0.06), 0 2px 4px rgb(51 51 51 / 0.04),
-    0 16px 40px -8px rgb(51 51 51 / 0.18);
+    0 0 0 1px var(--float-hairline), 0 2px 4px rgb(51 51 51 / 0.04),
+    0 16px 40px -8px var(--float-shadow);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -100,6 +156,7 @@
   --color-destructive: var(--destructive);
   --color-highlight: var(--highlight);
   --color-highlight-strong: var(--highlight-strong);
+  --color-highlight-foreground: var(--highlight-foreground);
   --color-hero: var(--hero);
   --color-hero-disc: var(--hero-disc);
   --color-hero-foreground: var(--hero-foreground);

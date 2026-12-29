@@ -40,7 +40,7 @@ export function QuickCaptureBar() {
     <div className="pointer-events-none sticky bottom-0 z-20 bg-linear-to-t from-background via-background/80 to-transparent px-4 pt-8 pb-4 md:pb-3">
       <form
         onSubmit={handleSubmit}
-        className="pointer-events-auto mx-auto w-full max-w-2xl rounded-[1.625rem] bg-card p-2 shadow-float ring-1 ring-primary/25 transition-[box-shadow,translate] duration-200 ease-fluid focus-within:-translate-y-1 focus-within:ring-2 focus-within:ring-ring motion-reduce:transition-none"
+        className="pointer-events-auto mx-auto w-full max-w-2xl rounded-[1.625rem] bg-card p-2 shadow-float ring-1 ring-primary/25 dark:ring-primary/60 transition-[box-shadow,translate] duration-200 ease-fluid focus-within:-translate-y-1 focus-within:ring-2 focus-within:ring-ring motion-reduce:transition-none"
       >
         <p
           role="status"
@@ -68,14 +68,14 @@ export function QuickCaptureBar() {
             <span
               aria-hidden="true"
               className={cn(
-                'absolute inset-y-0.5 start-0.5 w-[calc(50%-0.125rem)] rounded-full bg-card shadow-sm transition-transform duration-200 ease-fluid motion-reduce:transition-none',
+                'absolute inset-y-0.5 start-0.5 w-[calc(50%-0.125rem)] rounded-full bg-card shadow-sm dark:bg-secondary transition-transform duration-200 ease-fluid motion-reduce:transition-none',
                 mode === 'capture' && 'translate-x-full rtl:-translate-x-full',
               )}
             />
             {modes.map(({ id, icon: Icon }) => (
               <label
                 key={id}
-                className="relative flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap text-muted-foreground select-none has-checked:text-primary has-focus-visible:ring-2 has-focus-visible:ring-ring md:h-8"
+                className="relative flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap text-muted-foreground select-none has-checked:text-accent-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring md:h-8"
               >
                 <input
                   type="radio"

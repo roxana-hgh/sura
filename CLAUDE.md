@@ -17,7 +17,7 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 ## Current status
 
-Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Capture bar (two modes, UI only, saving not connected), header (search, notifications, account menu), mobile layout, and Home (hero with the waving 3D Sura, profile card with level and streak, latest captures; the "Ready to review" box is hidden for now, `DueItems.tsx` is kept). Next: Capture Inbox.
+Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Capture bar (two modes, UI only, saving not connected), header (search, notifications, account menu), dark mode (Settings, Appearance), mobile layout, and Home (hero with the waving 3D Sura, profile card with level and streak, latest captures; the "Ready to review" box is hidden for now, `DueItems.tsx` is kept). Next: Capture Inbox.
 
 ## Technical decisions
 
@@ -105,7 +105,9 @@ Reference: a clean, dense analytics dashboard (screenshots the user shared). Its
 - Type scale (px): 12 `text-xs`, 13 `text-sm` (body), 15 `text-section` (section titles), 16 `text-base` (inputs on phones), 18 `text-heading`, 22 `text-2xl` (hero title), 32 `text-title`, 44 `text-display`. One `h1` per page.
 - Pages use a 12-column grid inside a `@container`; breakpoints follow the content width, not the screen.
 
-Color tokens and fonts: AGENTS.md section 11.
+- Dark mode: `.dark` on `<html>`, chosen in Settings and saved in `localStorage` (`src/lib/theme.ts`); light is the default. Its colors are in `src/index.css`. Always use tokens, and `accent-foreground` (not `primary`) for burgundy text and icons, so both themes stay readable.
+
+Color tokens and fonts: AGENTS.md section 11 (light theme).
 
 ## Mascot and logo
 

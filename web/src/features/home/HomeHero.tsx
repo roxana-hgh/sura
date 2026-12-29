@@ -45,7 +45,7 @@ export function HomeHero({ className }: Props) {
             to="/review"
             className={cn(
               buttonVariants(),
-              'relative mt-3.5 h-8 bg-card px-3.5 text-xs after:absolute after:-inset-1.5 text-foreground hover:bg-accent focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-hero',
+              'relative mt-3.5 h-8 bg-card dark:bg-hero-foreground dark:text-background dark:hover:bg-hero-foreground/90 px-3.5 text-xs after:absolute after:-inset-1.5 text-foreground hover:bg-accent focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-hero',
             )}
           >
             {t('home.hero.review', { count: dueItems.length })}

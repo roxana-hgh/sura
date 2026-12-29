@@ -35,7 +35,7 @@ export function Topbar() {
         to="/"
         className="flex items-center gap-2 rounded-full font-heading text-base font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
       >
-        <img src={logoMark} alt="" className="size-7" />
+        <img src={logoMark} alt="" className="size-7 dark:brightness-160" />
         {t('app.name')}
       </Link>
       {current ? (

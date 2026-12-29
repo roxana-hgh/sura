@@ -71,7 +71,7 @@ export function SearchDialog() {
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-foreground/20 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/25 dark:bg-black/50 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
         <Dialog.Popup className="fixed inset-x-4 top-[12vh] z-50 mx-auto max-w-lg overflow-hidden rounded-2xl bg-popover shadow-float transition-[opacity,scale] duration-150 ease-fluid outline-none data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none">
           <Dialog.Title className="sr-only">{t('search.label')}</Dialog.Title>
           <form
@@ -81,7 +81,7 @@ export function SearchDialog() {
           >
             <Search
               aria-hidden="true"
-              className="size-4 shrink-0 text-primary"
+              className="size-4 shrink-0 text-accent-foreground"
             />
             <input
               type="text"

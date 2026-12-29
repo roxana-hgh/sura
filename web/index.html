@@ -9,6 +9,13 @@
       content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
     />
     <title>Sura</title>
+    <!-- Before the first paint, so dark mode never flashes white (src/lib/theme.ts) -->
+    <script>
+      try {
+        if (localStorage.getItem('sura-theme') === 'dark')
+          document.documentElement.classList.add('dark')
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

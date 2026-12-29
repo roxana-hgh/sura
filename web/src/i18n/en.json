@@ -126,6 +126,14 @@
     "C1": "Advanced",
     "C2": "Proficient"
   },
+  "settings": {
+    "appearance": {
+      "title": "Appearance",
+      "description": "Choose how Sura looks on this device.",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
   "captureStatus": {
     "pendingReview": "Needs your review",
     "processing": "Processing",

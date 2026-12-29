@@ -42,7 +42,7 @@ function NavLinkItem({ to, labelKey, icon: Icon }: NavItem) {
       >
         <Icon
           aria-hidden="true"
-          className="group-data-active/link:text-primary"
+          className="group-data-active/link:text-accent-foreground"
         />
         <span>{t(labelKey)}</span>
       </SidebarMenuButton>
@@ -61,7 +61,11 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon" side={i18n.dir() === 'rtl' ? 'right' : 'left'}>
       <SidebarHeader className="h-14 flex-row items-center border-b border-sidebar-border">
-        <img src={logoMark} alt="" className="size-8 shrink-0" />
+        <img
+          src={logoMark}
+          alt=""
+          className="size-8 shrink-0 dark:brightness-160"
+        />
         <div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
           <p className="truncate font-heading text-base leading-tight font-bold tracking-tight">
             {t('app.name')}
