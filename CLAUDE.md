@@ -17,7 +17,7 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 ## Current status
 
-Phase 0, step 2 and Phase 1, step 1 (pulled forward at the user's request): waiting for review. Next: shadcn/ui init.
+Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only): waiting for review. Next: Phase 0, step 3 (`api/`).
 
 ## Technical decisions
 
@@ -115,7 +115,7 @@ Color tokens and fonts: AGENTS.md section 11.
 You learn: git, npm, Vite, TypeScript.
 
 - [x] 1. `git init` and `.gitignore`
-- [ ] 2. Create `web/` with Vite (React + TS) and run it
+- [x] 2. Create `web/` with Vite (React + TS) and run it
 - [ ] 3. Create `api/` with TypeScript and a `GET /health`
 - [ ] 4. ESLint and Prettier for both
 - [ ] 5. README with run commands
@@ -126,7 +126,7 @@ You learn: git, npm, Vite, TypeScript.
 
 You learn: Tailwind, design tokens, shadcn/ui, routing, i18n.
 
-- [ ] 1. Tailwind and color tokens
+- [x] 1. Tailwind and color tokens
 - [ ] 2. Fonts (Inter, Plus Jakarta Sans)
 - [ ] 3. i18n setup with English
 - [ ] 4. React Router and AppShell (sidebar, topbar, mobile)
