@@ -6,7 +6,7 @@ function App() {
     <main className="mx-auto max-w-md p-8">
       <div className="rounded-xl border border-border bg-card p-6">
         <p className="text-sm text-muted-foreground">Color check</p>
-        <h1 className="text-4xl font-semibold">Sura</h1>
+        <h1 className="font-heading text-4xl font-semibold">Sura</h1>
         <div className="mt-4 flex gap-2">
           <Button>Primary</Button>
           <Button variant="secondary">Secondary</Button>

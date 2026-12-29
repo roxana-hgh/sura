@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
@@ -46,8 +48,8 @@
 
 /* Expose the palette as utilities: bg-primary, text-muted-foreground, ... */
 @theme inline {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sans);
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans Variable', var(--font-sans);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

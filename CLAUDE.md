@@ -17,7 +17,7 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 ## Current status
 
-Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only). Phase 0, step 5 (README): waiting for review. Next: Phase 1, step 2 (fonts).
+Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only). Phase 0 is done. Phase 1, step 2 (fonts): waiting for review. Next: step 3 (i18n).
 
 ## Technical decisions
 
