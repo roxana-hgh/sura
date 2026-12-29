@@ -6,6 +6,50 @@
   "common": {
     "close": "Close"
   },
+  "auth": {
+    "session": {
+      "checking": "Checking your session",
+      "failedTitle": "Sura cannot be reached",
+      "failedDescription": "Check your connection and try again.",
+      "retry": "Try again"
+    },
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "showPassword": "Show password",
+    "panel": {
+      "title": "Learn with curiosity. Grow with Sura.",
+      "example": "I've been meaning to <mark>get around to</mark> reading that book.",
+      "meaning": "It means you finally find time for something you kept putting off."
+    },
+    "login": {
+      "title": "Welcome back",
+      "description": "Log in to pick up where you left off.",
+      "submit": "Log in",
+      "submitting": "Logging in...",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up"
+    },
+    "register": {
+      "title": "Create your account",
+      "description": "Start saving the English you want to remember.",
+      "passwordHint": "At least 8 characters.",
+      "submit": "Sign up",
+      "submitting": "Signing up...",
+      "haveAccount": "Already have an account?",
+      "logIn": "Log in"
+    },
+    "errors": {
+      "email": "Enter a valid email address.",
+      "name": "Enter your name.",
+      "emailTaken": "This email already has an account. Log in instead.",
+      "passwordLength": "Use 8 to 128 characters.",
+      "registerFailed": "Could not create your account. Check your connection and try again.",
+      "passwordRequired": "Enter your password.",
+      "credentials": "Wrong email or password.",
+      "unknown": "Could not log in. Check your connection and try again."
+    }
+  },
   "nav": {
     "label": "Main navigation",
     "toggle": "Toggle sidebar",
@@ -42,7 +86,8 @@
   "account": {
     "open": "Account menu",
     "account": "Account",
-    "logOut": "Log out"
+    "logOut": "Log out",
+    "logOutFailed": "Could not log out. Try again."
   },
   "capture": {
     "label": "Quick capture",

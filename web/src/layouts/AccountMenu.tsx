@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { LogOut, Settings, User } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -9,12 +10,25 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { user } from '@/mocks/user'
+import { useCurrentUser } from '@/features/auth/hooks/use-current-user'
+import { authClient } from '@/features/auth/lib/auth-client'
 
 const itemClass = 'min-h-11 gap-2.5 rounded-xl px-2.5 md:min-h-9'
 
 export function AccountMenu() {
   const { t } = useTranslation()
+  const user = useCurrentUser()
+  const [logOut, setLogOut] = useState<'idle' | 'busy' | 'failed'>('idle')
+
+  // On success the session is gone and RequireAuth opens /login
+  async function handleLogOut() {
+    setLogOut('busy')
+    const failed = await authClient.signOut().then(
+      ({ error }) => Boolean(error),
+      () => true,
+    )
+    setLogOut(failed ? 'failed' : 'idle')
+  }
 
   return (
     <DropdownMenu>
@@ -27,14 +41,19 @@ export function AccountMenu() {
       <DropdownMenuContent
         align="end"
         sideOffset={8}
-        className="w-52 rounded-2xl p-1.5"
+        className="w-60 rounded-2xl p-1.5"
       >
         <div className="flex items-center gap-2.5 px-2.5 py-2">
           <UserAvatar name={user.name} className="size-8 text-sm" />
-          <p className="truncate text-sm font-semibold">{user.name}</p>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">{user.name}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {user.email}
+            </p>
+          </div>
         </div>
         <DropdownMenuSeparator />
-        {/* Account and log out need sign-in, which comes in Phase 2 */}
+        {/* There is no account page yet */}
         <DropdownMenuItem disabled className={itemClass}>
           <User aria-hidden="true" />
           {t('account.account')}
@@ -47,10 +66,22 @@ export function AccountMenu() {
           {t('nav.settings')}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem disabled variant="destructive" className={itemClass}>
+        <DropdownMenuItem
+          variant="destructive"
+          className={itemClass}
+          closeOnClick={false}
+          disabled={logOut === 'busy'}
+          onClick={handleLogOut}
+        >
           <LogOut aria-hidden="true" />
           {t('account.logOut')}
         </DropdownMenuItem>
+        <p
+          role="alert"
+          className="px-2.5 py-1.5 text-xs text-destructive empty:hidden"
+        >
+          {logOut === 'failed' && t('account.logOutFailed')}
+        </p>
       </DropdownMenuContent>
     </DropdownMenu>
   )

@@ -19,6 +19,8 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Capture bar (two modes, UI only, saving not connected), header (search, notifications, account menu), dark mode (Settings, Appearance), mobile layout, and Home (hero with the waving 3D Sura, profile card with level and streak, latest captures; the "Ready to review" box is hidden for now, `DueItems.tsx` is kept). Next: Capture Inbox.
 
+Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Better Auth on `/api/auth/*`, `/login`, `/register`, route guards (`RequireAuth`, `GuestOnly`), sign out, and the real name and email. Level, streak and captures still come from `mocks/`. The API has no protected data endpoints yet; the first one needs a session check on the server.
+
 ## Technical decisions
 
 - Two separate apps, `web/` and `api/`, each with its own `package.json`. No workspace or shared package for now.
@@ -26,6 +28,9 @@ Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Cap
 - Web libraries: Tailwind 4, shadcn/ui, TanStack Query (server state), Zustand (client UI state only), Axios, Zod, React Hook Form, Lucide React.
 - Do not write package versions from memory; check the latest stable version at install time.
 - Install a package only when its step arrives.
+- Auth: Better Auth, email and password only for now, with database sessions and an `httpOnly` cookie. In development, Vite proxies `/api` to the API.
+- Prisma stays on 7 (`prisma`, `@prisma/client`, `@prisma/adapter-pg`) until Better Auth supports 8.
+- The API runs with `node --watch --import tsx`, not `tsx watch`: that one hangs at startup under `concurrently` on Windows, because both read stdin.
 
 ## Languages
 
@@ -53,10 +58,14 @@ Sura/
 │   └── src/
 │       ├── main.tsx
 │       ├── app/                 # router, providers
-│       ├── layouts/             # AppShell, Sidebar, Topbar
-│       ├── pages/               # one file per route
-│       ├── features/            # captures, knowledge, chat, review, insights, auth, settings
-│       │   └── <feature>/       # components, hooks, api, schemas
+│       ├── layouts/             # AppShell, Sidebar, Topbar, NotFoundPage
+│       ├── features/            # home, captures, knowledge, companion, review, insights, settings, auth
+│       │   └── <feature>/
+│       │       ├── pages/       # one file per route
+│       │       ├── components/  # used only by this feature
+│       │       ├── hooks/       # queries, mutations
+│       │       ├── schemas/     # Zod form schemas
+│       │       └── lib/         # everything else
 │       ├── components/
 │       │   ├── ui/              # shadcn/ui
 │       │   └── common/          # StatCard, EmptyState, Mascot ...
@@ -75,7 +84,7 @@ Sura/
     │   ├── config/              # env validation
     │   ├── middleware/          # errors, auth, validation
     │   ├── lib/                 # prisma client, logger
-    │   ├── modules/             # auth, users, preferences, captures, knowledge,
+    │   ├── modules/             # health, auth, users, preferences, captures, knowledge,
     │   │   └── <module>/        #   agent, reviews, insights
     │   │       ├── <module>.routes.ts
     │   │       ├── <module>.controller.ts
@@ -86,6 +95,13 @@ Sura/
 ```
 
 Data path: `route → controller → service → Prisma`. Business logic lives only in services.
+
+Both apps are split by feature:
+
+- Code used by one feature stays in that feature's folder. Move it to `components/common`, `lib` or `middleware` only when a second feature needs it.
+- Create a subfolder or file only when it has content; small modules do not need all four files.
+- Web: `app/router.tsx` only maps routes to feature pages. Use relative imports inside a feature and `@/` for everything outside it.
+- API: `app.ts` only mounts module routers. The `auth` module has no controller or service, because Better Auth provides them; its config is `modules/auth/auth.ts`.
 
 ## UI style
 
@@ -113,8 +129,8 @@ Color tokens and fonts: AGENTS.md section 11 (light theme).
 
 - Logo sources are in `Sura Mascot/` (`logo-burgundy.png`, `logo-h.png`, `logo-2.jpeg`) and are heavy; never put them in `web/public/`. The app uses small copies: `src/assets/brand/logo-mark.webp`, `public/favicon.png`, `public/apple-touch-icon.png`.
 - `Cute Mascot in a Burgundy Hoodie.png` has an opaque background.
-- The 10 numbered poses are transparent but heavy (about 1.5 MB each). Export a small, cropped WebP with a meaningful name to `web/src/assets/mascot/` when a screen needs one. Done: `sura-welcome.webp` (from `1798533359799.png`), `sura-wave.webp` (from `1798533455167.png`, used on Home).
-- `Mascot3D` turns the picture toward the pointer with a depth map (`<pose>-depth.webp`, one per pose, same framing). It is not a 3D model; a real `.glb` would be needed for walking or full rotation.
+- The 10 numbered poses are transparent but heavy (about 1.5 MB each). Export a small, cropped WebP with a meaningful name to `web/src/assets/mascot/` when a screen needs one. Done: `sura-welcome.webp` (from `1798533359799.png`, not used yet), `sura-reading.webp` (from `1798533404327.png`, used in `AuthLayout`), `sura-wave.webp` (from `1798533455167.png`, used on Home).
+- `Mascot3D` turns the picture toward the pointer or the focused field (and away from password fields, found by `autocomplete="...-password"`) with a depth map (`<pose>-depth.webp`, one per pose, same framing). It is not a 3D model; a real `.glb` would be needed for walking or full rotation.
 
 ## Phases
 
@@ -153,7 +169,7 @@ You learn: Express, REST, validation, databases, authentication.
 
 - [ ] 1. `app.ts` structure, env validation, error handling
 - [ ] 2. PostgreSQL and Prisma, first migration (`User`, `UserPreference`)
-- [ ] 3. Sign up and sign in
+- [x] 3. Sign up and sign in
 - [ ] 4. Auth middleware and data ownership
 - [ ] 5. User preferences API
 - [ ] 6. Connect web to api (CORS, TanStack Query, auth forms)

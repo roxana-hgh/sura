@@ -4,15 +4,16 @@ import sura from '@/assets/mascot/sura-wave.webp'
 import suraDepth from '@/assets/mascot/sura-wave-depth.webp'
 import { Mascot3D } from '@/components/common/Mascot3D'
 import { buttonVariants } from '@/components/ui/button'
+import { useCurrentUser } from '@/features/auth/hooks/use-current-user'
 import { cn } from '@/lib/utils'
 import { dueItems } from '@/mocks/home'
-import { user } from '@/mocks/user'
 
 type Props = { className?: string }
 
 // Its own container: sizes follow the hero's width, not the page's
 export function HomeHero({ className }: Props) {
   const { t } = useTranslation()
+  const { name } = useCurrentUser()
 
   return (
     <section
@@ -34,7 +35,7 @@ export function HomeHero({ className }: Props) {
             className="font-heading text-heading font-semibold tracking-tight text-balance @xl:text-2xl"
           >
             <span className="mb-1 block font-sans text-sm font-medium tracking-normal text-hero-foreground/80">
-              {t('home.hero.greeting', { name: user.name })}
+              {t('home.hero.greeting', { name })}
             </span>
             {t('home.hero.title')}
           </h1>

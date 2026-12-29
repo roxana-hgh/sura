@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { UserAvatar } from '@/components/common/UserAvatar'
+import { useCurrentUser } from '@/features/auth/hooks/use-current-user'
 import { cn } from '@/lib/utils'
-import { cefrLevels, user } from '@/mocks/user'
+import { cefrLevels, profile } from '@/mocks/user'
 
 type Props = { className?: string }
 
@@ -21,13 +22,14 @@ function lastSevenDays(activity: boolean[]) {
 
 export function ProfileCard({ className }: Props) {
   const { t, i18n } = useTranslation()
+  const { name } = useCurrentUser()
   const language = new Intl.DisplayNames([i18n.language], {
     type: 'language',
-  }).of(user.targetLanguage)
+  }).of(profile.targetLanguage)
   const shortDay = new Intl.DateTimeFormat(i18n.language, { weekday: 'narrow' })
   const longDay = new Intl.DateTimeFormat(i18n.language, { weekday: 'long' })
-  const streak = countStreak(user.activity)
-  const levelIndex = cefrLevels.indexOf(user.level)
+  const streak = countStreak(profile.activity)
+  const levelIndex = cefrLevels.indexOf(profile.level)
 
   return (
     <section
@@ -37,10 +39,10 @@ export function ProfileCard({ className }: Props) {
       <div className="flex h-full flex-col justify-between gap-4 rounded-2xl bg-card p-4.5 @lg:flex-row @lg:items-center @lg:gap-8">
         <div className="min-w-0 @lg:flex-1">
           <div className="flex items-center gap-3">
-            <UserAvatar name={user.name} />
+            <UserAvatar name={name} />
             <div className="min-w-0">
               <p className="truncate font-heading text-section font-semibold tracking-tight">
-                {user.name}
+                {name}
               </p>
               <p className="truncate text-xs text-muted-foreground">
                 {t('home.profile.learning', { language })}
@@ -54,7 +56,7 @@ export function ProfileCard({ className }: Props) {
                 {t('home.profile.level')}
               </span>
               <span className="font-semibold">
-                {user.level} {t(`levels.${user.level}`)}
+                {profile.level} {t(`levels.${profile.level}`)}
               </span>
             </p>
             {/* One step per CEFR level, A1 to C2 */}
@@ -81,28 +83,33 @@ export function ProfileCard({ className }: Props) {
           </p>
           {/* Only today is solid, so the eye lands there first */}
           <ol className="mt-2 flex justify-between">
-            {lastSevenDays(user.activity).map(({ date, active, isToday }) => (
-              <li key={date.getDay()}>
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    'grid size-7 place-items-center rounded-full text-xs font-medium',
-                    active
-                      ? 'bg-accent text-accent-foreground'
-                      : 'text-muted-foreground',
-                    isToday && 'font-semibold ring-1 ring-primary',
-                    isToday && active && 'bg-primary text-primary-foreground',
-                  )}
-                >
-                  {shortDay.format(date)}
-                </span>
-                <span className="sr-only">
-                  {t(active ? 'home.profile.active' : 'home.profile.inactive', {
-                    day: longDay.format(date),
-                  })}
-                </span>
-              </li>
-            ))}
+            {lastSevenDays(profile.activity).map(
+              ({ date, active, isToday }) => (
+                <li key={date.getDay()}>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'grid size-7 place-items-center rounded-full text-xs font-medium',
+                      active
+                        ? 'bg-accent text-accent-foreground'
+                        : 'text-muted-foreground',
+                      isToday && 'font-semibold ring-1 ring-primary',
+                      isToday && active && 'bg-primary text-primary-foreground',
+                    )}
+                  >
+                    {shortDay.format(date)}
+                  </span>
+                  <span className="sr-only">
+                    {t(
+                      active ? 'home.profile.active' : 'home.profile.inactive',
+                      {
+                        day: longDay.format(date),
+                      },
+                    )}
+                  </span>
+                </li>
+              ),
+            )}
           </ol>
         </div>
       </div>

@@ -102,10 +102,14 @@ function createScene(
   return gl.getUniformLocation(program, 'look')
 }
 
+const isPasswordField = (element: Element | null) =>
+  element instanceof HTMLInputElement &&
+  element.autocomplete.endsWith('-password')
+
 const clamp = (value: number) => Math.max(-1, Math.min(1, value))
 
 /**
- * The mascot turns toward the pointer. The plain image stays when WebGL is
+ * The mascot turns toward the pointer or the focused field. The plain image stays when WebGL is
  * missing or the user prefers reduced motion.
  */
 export function Mascot3D({ image, depth, width, height, className }: Props) {
@@ -169,21 +173,42 @@ export function Mascot3D({ image, depth, width, height, className }: Props) {
       observer.observe(canvas)
       signal.addEventListener('abort', () => observer.disconnect())
 
+      function lookAt(clientX: number, clientY: number) {
+        const box = canvas.getBoundingClientRect()
+        const x = clientX - (box.left + box.width / 2)
+        const y = clientY - (box.top + box.height / 3)
+        target.x = clamp(x / (innerWidth / 2))
+        target.y = clamp(y / (innerHeight / 2))
+        wake()
+      }
+
       window.addEventListener(
         'pointermove',
         (event) => {
-          const box = canvas.getBoundingClientRect()
-          const x = event.clientX - (box.left + box.width / 2)
-          const y = event.clientY - (box.top + box.height / 3)
-          target.x = clamp(x / (innerWidth / 2))
-          target.y = clamp(y / (innerHeight / 2))
-          wake()
+          // Moving the mouse must not make Sura peek at a password
+          if (isPasswordField(document.activeElement)) return
+          lookAt(event.clientX, event.clientY)
+        },
+        { signal },
+      )
+      // Looks at the field in use, and politely away from passwords
+      document.addEventListener(
+        'focusin',
+        ({ target: field }) => {
+          if (!(field instanceof HTMLInputElement)) return
+          const box = field.getBoundingClientRect()
+          lookAt(box.left + box.width / 2, box.top + box.height / 2)
+          if (isPasswordField(field)) {
+            target.x = -Math.sign(target.x)
+            target.y = -0.4
+          }
         },
         { signal },
       )
       document.documentElement.addEventListener(
         'pointerleave',
         () => {
+          if (isPasswordField(document.activeElement)) return
           target.x = 0
           target.y = 0
           wake()
