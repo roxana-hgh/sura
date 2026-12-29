@@ -17,7 +17,7 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 ## Current status
 
-Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only). Phase 0, step 3 is done. Next: step 4 (ESLint for `api/`, Prettier for both).
+Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only). Phase 0, step 4 (ESLint, Prettier): waiting for review. Next: step 5 (README).
 
 ## Technical decisions
 
@@ -197,4 +197,5 @@ Persian UI (`fa.json`, Vazirmatn, RTL check), PWA and share target, voice, brows
 - Root: `npm run dev` runs both apps (web on 5173, API on 3000).
 - `api/`: `npm run dev`, `npm run typecheck`, `npm run build`, `npm start`.
 - `web/`: `npm run dev`, `npm run build`, `npm run lint`.
+- Root checks: `npm run lint`, `npm run typecheck`, `npm run format`, `npm run format:check`.
 - First-time install: `npm install` in the root, `api/` and `web/`.

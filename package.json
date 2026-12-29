@@ -2,9 +2,14 @@
   "name": "sura",
   "private": true,
   "scripts": {
-    "dev": "concurrently -n API,WEB -c magenta,green \"npm run dev --prefix api\" \"npm run dev --prefix web\""
+    "dev": "concurrently -n API,WEB -c magenta,green \"npm run dev --prefix api\" \"npm run dev --prefix web\"",
+    "lint": "npm run lint --prefix api && npm run lint --prefix web",
+    "typecheck": "npm run typecheck --prefix api && npm run typecheck --prefix web",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "concurrently": "^10.1.0"
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3"
   }
 }
