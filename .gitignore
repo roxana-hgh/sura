@@ -4,6 +4,9 @@ node_modules/
 # Build output
 dist/
 coverage/
+
+# Generated Prisma client
+api/src/generated/
 *.tsbuildinfo
 
 # Secrets: never commit real env files

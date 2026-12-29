@@ -11,11 +11,11 @@ Early development. The web app and the API run, but there are no product feature
 ## Stack
 
 - **Web:** React, TypeScript, Vite, Tailwind CSS 4, shadcn/ui
-- **API:** Node.js, TypeScript, Express
+- **API:** Node.js, TypeScript, Express, Prisma, PostgreSQL, Better Auth
 
 ## Getting started
 
-You need Node.js and npm. The project is developed on Node.js 26.
+You need Node.js, npm and a running PostgreSQL server. The project is developed on Node.js 26.
 
 Each folder has its own dependencies, so install all three:
 
@@ -25,7 +25,16 @@ npm install --prefix api
 npm install --prefix web
 ```
 
-Then start both apps:
+Create an empty PostgreSQL database named `sura`. Then copy `api/.env.example` to `api/.env` and set `DATABASE_URL` and `BETTER_AUTH_SECRET`; the file explains both.
+
+Create the tables:
+
+```bash
+cd api
+npx prisma migrate dev
+```
+
+Then, from the project root, start both apps:
 
 ```bash
 npm run dev
@@ -36,7 +45,7 @@ npm run dev
 | Web | http://localhost:5173        |
 | API | http://localhost:3000/health |
 
-The API reads the `PORT` environment variable to use another port.
+The API reads its settings from `api/.env`. Set `PORT` there to use another port.
 
 ## Scripts
 

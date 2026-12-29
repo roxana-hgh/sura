@@ -1,0 +1,12 @@
+import { existsSync } from 'node:fs'
+import { defineConfig } from 'prisma/config'
+
+// The Prisma CLI does not read .env by itself.
+if (existsSync('.env')) process.loadEnvFile('.env')
+
+export default defineConfig({
+  schema: 'prisma/schema.prisma',
+  migrations: { path: 'prisma/migrations' },
+  // Empty when .env is missing, so `prisma generate` still works on a fresh clone.
+  datasource: { url: process.env.DATABASE_URL ?? '' },
+})

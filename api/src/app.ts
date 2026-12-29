@@ -1,15 +1,18 @@
 import express from 'express'
+import { authRouter } from './modules/auth/auth.routes.js'
+import { healthRouter } from './modules/health/health.routes.js'
 
 // Builds the Express app without listening, so tests can use it directly.
 export function createApp() {
   const app = express()
 
   app.disable('x-powered-by')
-  app.use(express.json())
 
-  app.get('/health', (_req, res) => {
-    res.json({ status: 'ok' })
-  })
+  // Must come before express.json(), because Better Auth reads the raw body itself.
+  app.use(authRouter)
+
+  app.use(express.json())
+  app.use(healthRouter)
 
   return app
 }
