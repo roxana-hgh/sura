@@ -1,0 +1,12 @@
+{
+  "app": {
+    "name": "Sura"
+  },
+  "colorCheck": {
+    "title": "Color check",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "outline": "Outline",
+    "ghost": "Ghost"
+  }
+}

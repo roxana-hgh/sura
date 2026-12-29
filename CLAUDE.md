@@ -17,7 +17,7 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 ## Current status
 
-Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only). Phase 0 is done. Phase 1, step 2 (fonts): waiting for review. Next: step 3 (i18n).
+Phase 0, step 2 and Phase 1, step 1 are done. shadcn/ui is initialized (Base UI, RTL, Button only). Phase 0 is done. Phase 1, step 3 (i18n): waiting for review. Next: step 4 (router and AppShell).
 
 ## Technical decisions
 
@@ -127,7 +127,7 @@ You learn: git, npm, Vite, TypeScript.
 You learn: Tailwind, design tokens, shadcn/ui, routing, i18n.
 
 - [x] 1. Tailwind and color tokens
-- [ ] 2. Fonts (Inter, Plus Jakarta Sans)
+- [x] 2. Fonts (Inter, Plus Jakarta Sans)
 - [ ] 3. i18n setup with English
 - [ ] 4. React Router and AppShell (sidebar, topbar, mobile)
 - [ ] 5. shadcn/ui and base components (Card, Button, Tabs, Sheet)
