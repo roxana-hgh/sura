@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { PageHeader } from '@/components/common/PageHeader'
-import { AppearanceSection } from '@/features/settings/AppearanceSection'
+import { AppearanceSection } from '../components/AppearanceSection'
 
 export function SettingsPage() {
   const { t } = useTranslation()

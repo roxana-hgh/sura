@@ -1,6 +1,6 @@
-import { HomeHero } from '@/features/home/HomeHero'
-import { LatestCaptures } from '@/features/home/LatestCaptures'
-import { ProfileCard } from '@/features/home/ProfileCard'
+import { HomeHero } from '../components/HomeHero'
+import { LatestCaptures } from '../components/LatestCaptures'
+import { ProfileCard } from '../components/ProfileCard'
 
 // 12 columns. Breakpoints follow the content width (container query), because
 // the sidebar can be open or collapsed.

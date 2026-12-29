@@ -1,13 +1,13 @@
 import { createBrowserRouter } from 'react-router'
 import { AppShell } from '@/layouts/AppShell'
-import { CompanionPage } from '@/pages/CompanionPage'
-import { HomePage } from '@/pages/HomePage'
-import { InboxPage } from '@/pages/InboxPage'
-import { InsightsPage } from '@/pages/InsightsPage'
-import { KnowledgePage } from '@/pages/KnowledgePage'
-import { NotFoundPage } from '@/pages/NotFoundPage'
-import { ReviewPage } from '@/pages/ReviewPage'
-import { SettingsPage } from '@/pages/SettingsPage'
+import { CompanionPage } from '@/features/companion/pages/CompanionPage'
+import { HomePage } from '@/features/home/pages/HomePage'
+import { InboxPage } from '@/features/captures/pages/InboxPage'
+import { InsightsPage } from '@/features/insights/pages/InsightsPage'
+import { KnowledgePage } from '@/features/knowledge/pages/KnowledgePage'
+import { NotFoundPage } from '@/layouts/NotFoundPage'
+import { ReviewPage } from '@/features/review/pages/ReviewPage'
+import { SettingsPage } from '@/features/settings/pages/SettingsPage'
 
 export const router = createBrowserRouter([
   {

@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { Outlet } from 'react-router'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import { QuickCaptureBar } from '@/features/captures/QuickCaptureBar'
+import { QuickCaptureBar } from '@/features/captures/components/QuickCaptureBar'
 import { AppSidebar } from './AppSidebar'
 import { Topbar } from './Topbar'
 

@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
 import { SidebarTrigger } from '@/components/ui/sidebar'
-import { focusQuickCapture } from '@/features/captures/focus-quick-capture'
+import { focusQuickCapture } from '@/features/captures/lib/focus-quick-capture'
 import { AccountMenu } from './AccountMenu'
 import { navGroups, navItems } from './navigation'
 import { NotificationsMenu } from './NotificationsMenu'
