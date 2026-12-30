@@ -10,6 +10,8 @@
     "edit": "Edit",
     "delete": "Delete",
     "saving": "Saving...",
+    "saved": "Saved",
+    "notSet": "Not set",
     "deleting": "Deleting...",
     "retry": "Try again",
     "saveFailed": "Could not save. Check your connection and try again.",
@@ -183,6 +185,7 @@
     "profile": {
       "label": "Your profile",
       "learning": "Learning {{language}}",
+      "setLevel": "Set your level",
       "level": "Level",
       "streak_one": "day in a row",
       "streak_other": "days in a row",
@@ -235,7 +238,24 @@
     "C1": "Advanced",
     "C2": "Proficient"
   },
+  "genders": {
+    "female": "Female",
+    "male": "Male",
+    "other": "Other"
+  },
   "settings": {
+    "profile": {
+      "title": "Profile",
+      "description": "Only your name is required. Your email cannot be changed.",
+      "name": "Name",
+      "nameRequired": "Enter your name.",
+      "nameTooLong": "Use 100 characters or fewer.",
+      "email": "Email",
+      "birthDate": "Date of birth",
+      "birthDateInvalid": "Enter a full date between 1900 and today.",
+      "gender": "Gender",
+      "level": "English level"
+    },
     "appearance": {
       "title": "Appearance",
       "description": "Choose how Sura looks on this device.",

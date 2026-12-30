@@ -1,0 +1,43 @@
+import { useTranslation } from 'react-i18next'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
+type Props<Value extends string> = {
+  id: string
+  'aria-invalid'?: true
+  'aria-describedby'?: string
+  value: Value | null
+  onChange: (value: Value | null) => void
+  options: { value: Value; label: string }[]
+}
+
+/** A select whose first option, "Not set", clears the choice (null). */
+export function OptionalSelect<Value extends string>({
+  value,
+  onChange,
+  options,
+  ...controlProps
+}: Props<Value>) {
+  const { t } = useTranslation()
+  const items = [{ value: null, label: t('common.notSet') }, ...options]
+
+  return (
+    <Select items={items} value={value} onValueChange={onChange}>
+      <SelectTrigger {...controlProps} className="w-full md:h-11">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {items.map((item) => (
+          <SelectItem key={item.value ?? 'none'} value={item.value}>
+            {item.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}

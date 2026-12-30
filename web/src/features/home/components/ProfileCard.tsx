@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { UserAvatar } from '@/components/common/UserAvatar'
 import { useCurrentUser } from '@/features/auth/hooks/use-current-user'
+import { cefrLevels } from '@/lib/profile-options'
 import { cn } from '@/lib/utils'
-import { cefrLevels, profile } from '@/mocks/user'
+import { profile } from '@/mocks/user'
 
 type Props = { className?: string }
 
@@ -22,14 +24,15 @@ function lastSevenDays(activity: boolean[]) {
 
 export function ProfileCard({ className }: Props) {
   const { t, i18n } = useTranslation()
-  const { name } = useCurrentUser()
+  const { name, level } = useCurrentUser()
   const language = new Intl.DisplayNames([i18n.language], {
     type: 'language',
   }).of(profile.targetLanguage)
   const shortDay = new Intl.DateTimeFormat(i18n.language, { weekday: 'narrow' })
   const longDay = new Intl.DateTimeFormat(i18n.language, { weekday: 'long' })
   const streak = countStreak(profile.activity)
-  const levelIndex = cefrLevels.indexOf(profile.level)
+  // -1 without a level, so no step is filled
+  const levelIndex = level ? cefrLevels.indexOf(level) : -1
 
   return (
     <section
@@ -55,15 +58,24 @@ export function ProfileCard({ className }: Props) {
               <span className="text-muted-foreground">
                 {t('home.profile.level')}
               </span>
-              <span className="font-semibold">
-                {profile.level} {t(`levels.${profile.level}`)}
-              </span>
+              {level ? (
+                <span className="font-semibold">
+                  {level} {t(`levels.${level}`)}
+                </span>
+              ) : (
+                <Link
+                  to="/settings"
+                  className="relative rounded-full font-semibold text-accent-foreground underline-offset-4 outline-none after:absolute after:-inset-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {t('home.profile.setLevel')}
+                </Link>
+              )}
             </p>
             {/* One step per CEFR level, A1 to C2 */}
             <div aria-hidden="true" className="mt-1.5 flex gap-1">
-              {cefrLevels.map((level, index) => (
+              {cefrLevels.map((step, index) => (
                 <span
-                  key={level}
+                  key={step}
                   className={cn(
                     'h-1 flex-1 rounded-full',
                     index <= levelIndex ? 'bg-primary' : 'bg-secondary',

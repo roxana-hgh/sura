@@ -1,9 +1,7 @@
-// Temporary profile. Level and language come from the preferences API in Phase 2,
+// Temporary profile. Language comes from the preferences API in Phase 2,
 // activity in Phase 6.
-export const cefrLevels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const
 
 export const profile = {
-  level: 'B1' as (typeof cefrLevels)[number],
   targetLanguage: 'en',
   /** One entry per day, oldest first. The last one is today. */
   activity: [

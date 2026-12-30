@@ -19,7 +19,9 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Capture bar (two modes, UI only, saving not connected), header (search, notifications, account menu), dark mode (Settings, Appearance), mobile layout, and Home (hero with the waving 3D Sura, profile card with level and streak, latest captures; the "Ready to review" box is hidden for now, `DueItems.tsx` is kept).
 
-Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Better Auth on `/api/auth/*`, `/login`, `/register`, route guards (`RequireAuth`, `GuestOnly`), sign out, and the real name and email. Level, streak and captures still come from `mocks/`. Protected endpoints use `middleware/require-auth.ts`; the user id comes only from the session, and every query filters by it.
+Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Better Auth on `/api/auth/*`, `/login`, `/register`, route guards (`RequireAuth`, `GuestOnly`), sign out, and the real name and email. Streak and captures still come from `mocks/`. Protected endpoints use `middleware/require-auth.ts`; the user id comes only from the session, and every query filters by it.
+
+Profile is done: Settings has a form for name, date of birth, gender and English level (the email is read-only, no avatar yet). These are `additionalFields` of Better Auth on `User`, saved with `authClient.updateUser` and returned with the session. `birthDate` is always a plain `"1995-03-21"` string outside Prisma. Home shows the real level.
 
 Now (moved ahead of Capture Inbox): My Knowledge without AI, one step at a time. 1. List page with search and category filter, mock data (done). 2. Add form, and new categories with a name and a color (done). 3. Open, edit and delete items and categories (done). 4. `KnowledgeItem` and `KnowledgeCategory` models, and `/api/knowledge/items` and `/categories` (done). 5. Connect web to the API with TanStack Query and Axios, mock removed (waiting for review). 6. Rich text notes field (needs a package, discuss first). AI starts only after these work. See "Knowledge flow".
 
