@@ -87,7 +87,7 @@ export function KnowledgeLibrary({ items, categories }: Props) {
           placeholder={t('knowledge.search')}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className="bg-card md:h-11 px-10.5 dark:bg-card"
+          className="bg-card px-10.5 md:h-11 md:px-10.5 dark:bg-card"
         />
       </div>
 

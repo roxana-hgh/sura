@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { Outlet, useNavigation } from 'react-router'
+import { Outlet, useMatch, useNavigation } from 'react-router'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { QuickCaptureBar } from '@/features/captures/components/QuickCaptureBar'
@@ -10,6 +10,7 @@ import { Topbar } from './Topbar'
 const startsOpen = !document.cookie.includes('sidebar_state=false')
 
 export function AppShell() {
+  const isWriting = useMatch('/notes/:noteId') !== null
   const isLoading = useNavigation().state === 'loading'
 
   return (
@@ -29,7 +30,10 @@ export function AppShell() {
           >
             <Outlet />
           </div>
-          <QuickCaptureBar />
+          {/* A note needs the whole screen. Hidden, not removed: it keeps a draft */}
+          <div className={isWriting ? 'hidden' : 'contents'}>
+            <QuickCaptureBar />
+          </div>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

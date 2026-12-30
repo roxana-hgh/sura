@@ -72,6 +72,7 @@
     "home": "Home",
     "inbox": "Inbox",
     "knowledge": "Knowledge",
+    "notes": "Notes",
     "companion": "Companion",
     "review": "Review",
     "insights": "Insights",
@@ -149,15 +150,9 @@
       "pronunciation": "Pronunciation",
       "pronunciationExample": "/rɪˈmembər/",
       "partOfSpeech": "Part of speech",
-      "explanation": "Explanation"
-    },
-    "editor": {
-      "tools": "Text formatting",
-      "bold": "Bold",
-      "italic": "Italic",
-      "underline": "Underline",
-      "bulletList": "Bullet list",
-      "orderedList": "Numbered list"
+      "explanation": "Explanation",
+      "notes": "Notes",
+      "addNote": "Add note"
     },
     "example": {
       "add": "Add example",
@@ -218,6 +213,104 @@
     "loading": "Loading your knowledge",
     "loadFailed": "Could not load your knowledge. Check your connection and try again."
   },
+  "editor": {
+    "tools": "Text formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "bulletList": "Bullet list",
+    "orderedList": "Numbered list",
+    "undo": "Undo",
+    "redo": "Redo",
+    "strike": "Strikethrough",
+    "style": "Text style",
+    "styles": {
+      "text": "Text",
+      "heading1": "Heading 1",
+      "heading2": "Heading 2",
+      "heading3": "Heading 3"
+    },
+    "textColor": "Text color",
+    "highlight": "Highlight",
+    "noColor": "No color",
+    "colors": {
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "violet": "Violet",
+      "pink": "Pink",
+      "gray": "Gray"
+    },
+    "taskList": "Checklist",
+    "align": "Alignment",
+    "alignments": {
+      "start": "Start",
+      "center": "Center",
+      "end": "End"
+    },
+    "link": "Link",
+    "linkUrl": "Address",
+    "linkInvalid": "Enter a web or email address.",
+    "linkRemove": "Remove",
+    "linkOpen": "Open",
+    "linkSave": "Save",
+    "blockquote": "Quote",
+    "details": "Collapsible part",
+    "detailsToggle": "Show or hide this part",
+    "detailsPlaceholder": "Title of this part",
+    "horizontalRule": "Divider line",
+    "placeholder": "Write something..."
+  },
+  "notes": {
+    "new": "New note",
+    "search": "Search your notes",
+    "all": "All",
+    "untitled": "Untitled note",
+    "title": "Title",
+    "text": "Text of the note",
+    "empty": "No notes yet. Use New note to write your first one.",
+    "noMatch": "Nothing matches. Try another word or folder.",
+    "emptyFolder": "Nothing in this folder yet.",
+    "loading": "Loading your notes",
+    "loadFailed": "Could not load your notes. Check your connection and try again.",
+    "openFailed": "Could not open this note. Check your connection and try again.",
+    "missing": "This note does not exist anymore",
+    "backToAll": "All notes",
+    "back": "Back",
+    "saveFailed": "Not saved.",
+    "tooLong": "This note is too long to save.",
+    "delete": "Delete note",
+    "deleteTitle": "Delete this note?",
+    "deleteDescription": "The linked items stay in My Knowledge. You cannot undo this.",
+    "linkedCount_one": "{{count}} linked item",
+    "linkedCount_other": "{{count}} linked items",
+    "folder": {
+      "filter": "Folder",
+      "label": "Folder",
+      "none": "No folder",
+      "new": "New folder",
+      "edit": "Edit folder",
+      "name": "Name",
+      "nameInvalid": "Use 1 to 60 characters.",
+      "nameTaken": "You already have a folder with this name.",
+      "submit": "Create folder",
+      "deleteTitle": "Delete \"{{name}}\"?",
+      "deleteDescription": "Its notes stay and only lose this folder.",
+      "delete": "Delete folder"
+    },
+    "items": {
+      "link": "Link items",
+      "title": "Linked items"
+    },
+    "leave": {
+      "title": "Leave without saving?",
+      "description": "Your last changes could not be saved and will be lost.",
+      "stay": "Stay here",
+      "leave": "Leave"
+    }
+  },
   "home": {
     "hero": {
       "greeting": "Hello, {{name}}",
@@ -252,6 +345,10 @@
     "knowledge": {
       "title": "My Knowledge",
       "description": "Your words, expressions, grammar and sentences."
+    },
+    "notes": {
+      "title": "Notes",
+      "description": "Your own texts, linked to what you learn."
     },
     "companion": {
       "title": "Companion",

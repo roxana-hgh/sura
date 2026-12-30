@@ -1,6 +1,6 @@
 import type { CefrLevel } from '@/lib/profile-options'
+import { plainText, type RichTextNode } from '@/lib/rich-text'
 import type { CategoryColor } from './category-colors'
-import { plainText, type RichTextNode } from './rich-text'
 
 // The same values as the enums in api/prisma/schema.prisma.
 // Labels: knowledge.types.* and knowledge.partsOfSpeech.* in the i18n files.

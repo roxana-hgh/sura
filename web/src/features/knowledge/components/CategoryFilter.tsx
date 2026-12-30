@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ChoiceChip } from '@/components/common/ChoiceChip'
+import { ScrollRow } from '@/components/common/ScrollRow'
+import { categoryColorClasses } from '../lib/category-colors'
 import {
   uncategorized,
   type KnowledgeCategory,
   type KnowledgeItem,
 } from '../lib/knowledge'
-import { CategoryChip } from './CategoryChip'
-import { ScrollRow } from './ScrollRow'
 
 type Props = {
   categories: KnowledgeCategory[]
@@ -38,7 +39,7 @@ export function CategoryFilter({
           value={value}
           count={categories.length + (hasUncategorized ? 1 : 0)}
         >
-          <CategoryChip
+          <ChoiceChip
             type="radio"
             name="category-filter"
             label={t('knowledge.all')}
@@ -47,12 +48,12 @@ export function CategoryFilter({
             onChange={() => onChange(null)}
           />
           {categories.map(({ id, name, color }) => (
-            <CategoryChip
+            <ChoiceChip
               key={id}
               type="radio"
               name="category-filter"
               label={name}
-              color={color}
+              dotClass={categoryColorClasses[color].dot}
               count={
                 items.filter((item) => item.categoryIds.includes(id)).length
               }
@@ -61,7 +62,7 @@ export function CategoryFilter({
             />
           ))}
           {hasUncategorized && (
-            <CategoryChip
+            <ChoiceChip
               type="radio"
               name="category-filter"
               label={t('knowledge.uncategorized')}

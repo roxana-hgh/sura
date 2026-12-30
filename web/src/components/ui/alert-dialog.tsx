@@ -4,6 +4,7 @@ import * as React from "react"
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
 import { cn } from "cn"
 
+import { usePageScrollLock } from "@/lib/use-page-scroll-lock"
 import { Button } from "@/components/ui/button"
 
 function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
@@ -26,6 +27,8 @@ function AlertDialogOverlay({
   className,
   ...props
 }: AlertDialogPrimitive.Backdrop.Props) {
+  usePageScrollLock()
+
   return (
     // forceRender: it also dims a dialog or sheet it opens on top of
     <AlertDialogPrimitive.Backdrop

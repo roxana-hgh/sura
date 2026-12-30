@@ -2,15 +2,13 @@
 export type RichTextNode = {
   type: string
   attrs?: Record<string, unknown>
-  marks?: { type: string }[]
+  marks?: { type: string; attrs?: Record<string, unknown> }[]
   text?: string
   content?: RichTextNode[]
 }
 
-/** The same limit as in the API */
-const maxLength = 30_000
-
-export function isTooLong(document: RichTextNode | null) {
+/** maxLength is for the document as JSON text, as in the API */
+export function isTooLong(document: RichTextNode | null, maxLength: number) {
   return JSON.stringify(document).length > maxLength
 }
 

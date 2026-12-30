@@ -79,6 +79,22 @@ export const router = createBrowserRouter([
                     }),
                   },
                   {
+                    path: '/notes',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/notes/pages/NotesPage')
+                      ).NotesPage,
+                    }),
+                  },
+                  {
+                    path: '/notes/:noteId',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/notes/pages/NotePage')
+                      ).NotePage,
+                    }),
+                  },
+                  {
                     path: '/companion',
                     lazy: async () => ({
                       Component: (

@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'react-router'
+import { Link, useLocation, useMatch } from 'react-router'
 import logoMark from '@/assets/brand/logo-mark.webp'
 import {
   Breadcrumb,
@@ -13,16 +13,19 @@ import { Button } from '@/components/ui/button'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 import { focusQuickCapture } from '@/features/captures/lib/focus-quick-capture'
 import { AccountMenu } from './AccountMenu'
-import { navGroups, navItems } from './navigation'
+import { isInSection, navGroups, navItems } from './navigation'
 import { NotificationsMenu } from './NotificationsMenu'
 import { SearchDialog } from './SearchDialog'
 
 export function Topbar() {
   const { t } = useTranslation()
   const { pathname } = useLocation()
+  const isWriting = useMatch('/notes/:noteId') !== null
 
-  const current = navItems.find((item) => item.to === pathname)
-  const group = navGroups.find((g) => g.items.some((i) => i.to === pathname))
+  const current = navItems.find((item) => isInSection(item.to, pathname))
+  const group = navGroups.find((g) =>
+    g.items.some((i) => isInSection(i.to, pathname)),
+  )
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-1 border-b bg-background/90 px-2 backdrop-blur-md md:gap-2 md:px-4">
@@ -58,10 +61,12 @@ export function Topbar() {
       <div className="ms-auto flex items-center gap-0.5 md:gap-1.5">
         <SearchDialog />
         {/* Not on phones: there the bar itself is always in reach */}
-        <Button onClick={focusQuickCapture} className="h-8 max-md:hidden">
-          <Plus aria-hidden="true" data-icon="inline-start" />
-          {t('capture.label')}
-        </Button>
+        {!isWriting && (
+          <Button onClick={focusQuickCapture} className="h-8 max-md:hidden">
+            <Plus aria-hidden="true" data-icon="inline-start" />
+            {t('capture.label')}
+          </Button>
+        )}
         <NotificationsMenu />
         <AccountMenu />
       </div>

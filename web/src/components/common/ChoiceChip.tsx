@@ -1,15 +1,12 @@
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
-import {
-  categoryColorClasses,
-  type CategoryColor,
-} from '../lib/category-colors'
 
-type Props = Omit<ComponentProps<'input'>, 'type' | 'color'> & {
+type Props = Omit<ComponentProps<'input'>, 'type'> & {
   /** radio: one choice. checkbox: any number of choices */
   type: 'radio' | 'checkbox'
   label: string
-  color?: CategoryColor
+  /** The background class of a colored dot before the label */
+  dotClass?: string
   count?: number
   /** Lower, for the chips inside a form */
   compact?: boolean
@@ -19,10 +16,10 @@ type Props = Omit<ComponentProps<'input'>, 'type' | 'color'> & {
  * A radio button or checkbox that looks like a chip. after: makes the
  * touch area 8px higher than it looks.
  */
-export function CategoryChip({
+export function ChoiceChip({
   type,
   label,
-  color,
+  dotClass,
   count,
   compact = false,
   ...props
@@ -35,13 +32,13 @@ export function CategoryChip({
       )}
     >
       <input type={type} className="sr-only" {...props} />
-      {color && (
+      {dotClass && (
         <span
           aria-hidden="true"
           className={cn(
             'shrink-0 rounded-full',
             compact ? 'size-2' : 'size-2.5',
-            categoryColorClasses[color].dot,
+            dotClass,
           )}
         />
       )}

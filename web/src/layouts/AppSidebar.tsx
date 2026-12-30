@@ -17,13 +17,18 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { navCounts } from '@/mocks/navigation'
-import { navGroups, settingsItem, type NavItem } from './navigation'
+import {
+  isInSection,
+  navGroups,
+  settingsItem,
+  type NavItem,
+} from './navigation'
 
 function NavLinkItem({ to, labelKey, icon: Icon }: NavItem) {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const { setOpenMobile } = useSidebar()
-  const isActive = pathname === to
+  const isActive = isInSection(to, pathname)
   const count = navCounts[to]
 
   return (

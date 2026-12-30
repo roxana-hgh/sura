@@ -23,7 +23,7 @@ Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Bette
 
 Profile is done: Settings has a form for name, date of birth, gender and English level (the email is read-only, no avatar yet). These are `additionalFields` of Better Auth on `User`, saved with `authClient.updateUser` and returned with the session. `birthDate` is always a plain `"1995-03-21"` string outside Prisma. Home shows the real level.
 
-Now (moved ahead of Capture Inbox): My Knowledge without AI, one step at a time. 1. List page with search and category filter, mock data (done). 2. Add form, and new categories with a name and a color (done). 3. Open, edit and delete items and categories (done). 4. `KnowledgeItem` and `KnowledgeCategory` models, and `/api/knowledge/items` and `/categories` (done). 5. Connect web to the API with TanStack Query and Axios, mock removed (waiting for review). 6. New item fields `type`, `partOfSpeech`, `pronunciation`, `level` under "More options" in the form, and `language` in the database only (done). 7. `KnowledgeExample` table (multi-line text, translation, note) instead of `examples String[]`, moving the existing examples (done). 8. Small rich text editor (Tiptap) and the `explanation` field (done). 9. Notes, with a full editor. AI starts only after these work. See "Knowledge flow".
+Now (moved ahead of Capture Inbox): My Knowledge without AI, one step at a time. 1. List page with search and category filter, mock data (done). 2. Add form, and new categories with a name and a color (done). 3. Open, edit and delete items and categories (done). 4. `KnowledgeItem` and `KnowledgeCategory` models, and `/api/knowledge/items` and `/categories` (done). 5. Connect web to the API with TanStack Query and Axios, mock removed (waiting for review). 6. New item fields `type`, `partOfSpeech`, `pronunciation`, `level` under "More options" in the form, and `language` in the database only (done). 7. `KnowledgeExample` table (multi-line text, translation, note) instead of `examples String[]`, moving the existing examples (done). 8. Small rich text editor (Tiptap) and the `explanation` field (done). 9. Notes: `Note` and `NoteFolder` models, `/api/notes`, the Notes page with folders, the full editor, and links between notes and items (waiting for review; images are not built, see Rich text). AI starts only after these work. See "Knowledge flow".
 
 ## Technical decisions
 
@@ -63,7 +63,7 @@ Sura/
 │       ├── main.tsx
 │       ├── app/                 # router, providers
 │       ├── layouts/             # AppShell, Sidebar, Topbar, NotFoundPage
-│       ├── features/            # home, captures, knowledge, companion, review, insights, settings, auth
+│       ├── features/            # home, captures, knowledge, notes, companion, review, insights, settings, auth
 │       │   └── <feature>/
 │       │       ├── pages/       # one file per route
 │       │       ├── components/  # used only by this feature
@@ -89,7 +89,7 @@ Sura/
     │   ├── middleware/          # errors, auth, validation
     │   ├── lib/                 # prisma client, logger
     │   ├── modules/             # health, auth, users, preferences, captures, knowledge,
-    │   │   └── <module>/        #   agent, reviews, insights
+    │   │   └── <module>/        #   notes, agent, reviews, insights
     │   │       ├── <module>.routes.ts
     │   │       ├── <module>.controller.ts
     │   │       ├── <module>.service.ts
@@ -120,9 +120,9 @@ An item can be in several categories or in none. Deleting a category never delet
 
 Item fields: the form shows term, categories, meanings and examples; everything less important goes under "More options". `type` is a fixed fact about the item, categories are the user's own sorting. Archiving waits until it has a UI.
 
-Rich text: Tiptap, stored as its JSON document (`Json` in Prisma), never as HTML. The API checks the document with a list of allowed nodes and marks (`rich-text.schema.ts`), and the web app shows it with a read-only editor. A new tool in the editor must be added in both places. Small fields such as `explanation` only get the main tools: bold, italic, underline, bullet and numbered list. Notes get the full editor, like Samsung Notes: also headings, text and highlight colors, alignment, task lists, links, images and collapsible details. Install those `@tiptap/extension-*` packages then, all `@tiptap/*` on the same version.
+Rich text: Tiptap, stored as its JSON document (`Json` in Prisma), never as HTML. The API checks the document with a list of allowed nodes and marks (`api/src/lib/rich-text.ts`), and the web app shows it with a read-only editor. A new tool in the editor must be added in both places. Small fields such as `explanation` only get the main tools: bold, italic, underline, bullet and numbered list. Notes get the full editor (`features/notes/lib/note-extensions.ts`), like Samsung Notes: also headings, strikethrough, text and highlight colors, alignment, checklists, links, quotes, divider lines and collapsible parts. A color is saved by its name, so each theme has a readable version in `index.css`. Images wait until we choose where to store the files. Keep all `@tiptap/*` packages on the same version.
 
-Notes (agreed, not built): an own section with rich text notes. A note is in one folder or none, and can be linked to many items, and an item to many notes (join table). Deleting a folder or an item never deletes its notes. Grammar becomes its own section with its own fields later and can have notes too; until then it stays a category here.
+Notes: an own section with rich text notes. A note is in one folder or none, and can be linked to many items, and an item to many notes (join table). Folders are one level deep. Notes save by themselves while typing (`note-saver.ts`), also before leaving the page, and a new note is only stored once something is written. The web app chooses its id. `PATCH /api/notes/:id` only changes the fields it gets. The list has a short preview, the content comes only with one note. Deleting a folder or an item never deletes its notes. Grammar becomes its own section with its own fields later and can have notes too; until then it stays a category here.
 
 Build order: manual UI, then API and database (create, read, update, delete), then AI.
 
@@ -142,7 +142,7 @@ Reference: a clean, dense analytics dashboard (screenshots the user shared). Its
 - Thin line charts, dot heatmap, bar chart with one highlighted bar.
 - Apply these patterns to Sura's screens; do not copy the finance content.
 - Mobile: the sidebar collapses, the top row sticks. Filter chips stay on one row that scrolls sideways on every screen size, with the "New category" button fixed after them (icon only on phones).
-- Quick Capture is a floating input at the bottom of every page, on all screen sizes. The burgundy "Quick capture" button in the desktop top row moves the cursor to it. It has two modes: "Ask" (default, talk to Sura, who can also save items) and "Capture" (goes to the Inbox as written, sorted later).
+- Quick Capture is a floating input at the bottom of every page, on all screen sizes, except while a note is open. The burgundy "Quick capture" button in the desktop top row moves the cursor to it. It has two modes: "Ask" (default, talk to Sura, who can also save items) and "Capture" (goes to the Inbox as written, sorted later).
 - Buttons, inputs and nav rows are pills; cards use `rounded-2xl`.
 - Type scale (px): 12 `text-xs`, 13 `text-sm` (body), 15 `text-section` (section titles), 16 `text-base` (typed text on iPhone and iPad only, so they do not zoom in), 18 `text-heading`, 22 `text-2xl` (page and hero titles), 32 `text-title` (login and register), 44 `text-display`. One `h1` per page.
 - Pages use a 12-column grid inside a `@container`; breakpoints follow the content width, not the screen.

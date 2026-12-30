@@ -4,6 +4,7 @@ import {
   House,
   Inbox,
   MessageCircle,
+  NotebookPen,
   RotateCcw,
   Settings,
 } from 'lucide-react'
@@ -16,6 +17,7 @@ export const navGroups = [
       { to: '/', labelKey: 'nav.home', icon: House },
       { to: '/inbox', labelKey: 'nav.inbox', icon: Inbox },
       { to: '/knowledge', labelKey: 'nav.knowledge', icon: BookOpen },
+      { to: '/notes', labelKey: 'nav.notes', icon: NotebookPen },
       { to: '/companion', labelKey: 'nav.companion', icon: MessageCircle },
     ],
   },
@@ -41,3 +43,8 @@ export const navItems: NavItem[] = [
   ...navGroups.flatMap<NavItem>((group) => group.items),
   settingsItem,
 ]
+
+/** Also true for the pages inside a section, such as /notes/123 */
+export function isInSection(to: string, pathname: string) {
+  return pathname === to || (to !== '/' && pathname.startsWith(`${to}/`))
+}

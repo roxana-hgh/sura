@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { ChoiceChip } from '@/components/common/ChoiceChip'
 import { FormField } from '@/components/common/FormField'
 import { Button } from '@/components/ui/button'
 import {
@@ -11,9 +12,9 @@ import {
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { categoryColorClasses } from '../lib/category-colors'
 import type { KnowledgeCategory } from '../lib/knowledge'
 import { itemSchema, type ItemValues } from '../schemas/item.schema'
-import { CategoryChip } from './CategoryChip'
 import { ExampleFields } from './ExampleFields'
 import { ItemMoreOptions } from './ItemMoreOptions'
 
@@ -103,12 +104,12 @@ export function ItemForm({
           </FieldLegend>
           <div className="flex flex-wrap gap-2 md:gap-1.5">
             {categories.map(({ id, name, color }) => (
-              <CategoryChip
+              <ChoiceChip
                 key={id}
                 type="checkbox"
                 compact
                 label={name}
-                color={color}
+                dotClass={categoryColorClasses[color].dot}
                 value={id}
                 {...register('categoryIds')}
               />

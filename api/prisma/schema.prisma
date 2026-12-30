@@ -45,6 +45,8 @@ model User {
 
   knowledgeCategories KnowledgeCategory[]
   knowledgeItems      KnowledgeItem[]
+  noteFolders         NoteFolder[]
+  notes               Note[]
 
   @@map("users")
 }
@@ -155,7 +157,7 @@ model KnowledgeItem {
   meaning       String?
   /// In the user's own language
   translation   String?
-  /// Rich text as a Tiptap document, see richTextSchema in the API
+  /// Rich text as a Tiptap document, see src/lib/rich-text.ts
   explanation   Json?
   examples      KnowledgeExample[]
   type          KnowledgeType?
@@ -172,6 +174,7 @@ model KnowledgeItem {
   userId        String
   user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   categories    KnowledgeCategory[]
+  notes         Note[]
 
   @@index([userId, createdAt])
   @@map("knowledge_items")
@@ -192,4 +195,40 @@ model KnowledgeExample {
 
   @@index([itemId, position])
   @@map("knowledge_examples")
+}
+
+// Folders are one level deep: there are no folders inside folders.
+model NoteFolder {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notes     Note[]
+
+  @@unique([userId, name])
+  @@map("note_folders")
+}
+
+// The user's own text. It is in one folder or none, and can be linked to many
+// knowledge items. Deleting the folder or an item never deletes the note.
+model Note {
+  id        String          @id @default(uuid(7)) @db.Uuid
+  title     String          @default("")
+  /// Rich text as a Tiptap document, see src/lib/rich-text.ts
+  content   Json?
+  /// Only the words of the content, for the search and the preview
+  text      String          @default("")
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @default(now()) @updatedAt
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId  String?         @db.Uuid
+  folder    NoteFolder?     @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  items     KnowledgeItem[]
+
+  @@index([userId, updatedAt])
+  @@index([folderId])
+  @@map("notes")
 }

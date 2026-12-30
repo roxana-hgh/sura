@@ -13,6 +13,7 @@ import type { KnowledgeCategory, KnowledgeItem } from '../lib/knowledge'
 import { valuesFromItem, type ItemValues } from '../schemas/item.schema'
 import { CategoryTags } from './CategoryTags'
 import { ItemForm } from './ItemForm'
+import { ItemNotes } from './ItemNotes'
 import { RichTextView } from './RichText'
 
 type Props = {
@@ -184,6 +185,9 @@ function ItemDetails({ item }: { item: KnowledgeItem }) {
           </ul>
         </Detail>
       )}
+      <Detail label={t('knowledge.item.notes')}>
+        <ItemNotes itemId={item.id} />
+      </Detail>
     </div>
   )
 }

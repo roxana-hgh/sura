@@ -1,11 +1,11 @@
 import { z } from 'zod'
-import { richTextSchema } from './rich-text.schema.js'
 import {
   CategoryColor,
   CefrLevel,
   KnowledgeType,
   PartOfSpeech,
 } from '../../generated/prisma/enums.js'
+import { smallRichTextSchema } from '../../lib/rich-text.js'
 
 export const idSchema = z.uuid()
 
@@ -33,7 +33,7 @@ export const itemSchema = z.object({
   term: z.string().trim().min(1).max(500),
   meaning: optionalText(5000),
   translation: optionalText(5000),
-  explanation: richTextSchema.nullish(),
+  explanation: smallRichTextSchema(30_000).nullish(),
   examples: z.array(exampleSchema).max(50),
   type: z.enum(KnowledgeType).nullish(),
   partOfSpeech: z.enum(PartOfSpeech).nullish(),

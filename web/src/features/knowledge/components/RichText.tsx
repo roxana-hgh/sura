@@ -15,11 +15,11 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/ui/button'
-import type { RichTextNode } from '../lib/rich-text'
+import { EditorButton } from '@/components/common/EditorButton'
+import type { RichTextNode } from '@/lib/rich-text'
 
 // Only the main tools. The API refuses everything else, see
-// api/src/modules/knowledge/rich-text.schema.ts
+// api/src/lib/rich-text.ts
 const extensions = [
   StarterKit.configure({
     blockquote: false,
@@ -133,24 +133,18 @@ function Toolbar({ editor }: { editor: Editor }) {
   return (
     <div
       role="group"
-      aria-label={t('knowledge.editor.tools')}
+      aria-label={t('editor.tools')}
       className="flex gap-0.5 border-b px-2 py-1 md:px-2.5"
     >
       {tools.map(({ name, icon: Icon, toggle }) => (
-        <Button
+        <EditorButton
           key={name}
-          variant="ghost"
-          size="icon-sm"
-          title={t(`knowledge.editor.${name}`)}
-          aria-label={t(`knowledge.editor.${name}`)}
+          label={t(`editor.${name}`)}
           aria-pressed={active.includes(name)}
-          className="text-muted-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground max-md:size-9"
-          // Keeps the selected text and, on phones, the keyboard
-          onMouseDown={(event) => event.preventDefault()}
           onClick={() => toggle(editor)}
         >
           <Icon aria-hidden="true" />
-        </Button>
+        </EditorButton>
       ))}
     </div>
   )

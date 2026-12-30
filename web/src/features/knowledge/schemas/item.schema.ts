@@ -1,12 +1,12 @@
 import { z } from 'zod'
 import { cefrLevels } from '@/lib/profile-options'
+import { isTooLong, type RichTextNode } from '@/lib/rich-text'
 import {
   canHavePartOfSpeech,
   knowledgeTypes,
   partsOfSpeech,
   type KnowledgeItem,
 } from '../lib/knowledge'
-import { isTooLong, type RichTextNode } from '../lib/rich-text'
 
 /** The same limit as in the API */
 export const maxExamples = 50
@@ -32,7 +32,7 @@ export const itemSchema = z.object({
   // Comes from the editor, so only its size can be wrong
   explanation: z
     .custom<RichTextNode | null>()
-    .refine((value) => !isTooLong(value)),
+    .refine((value) => !isTooLong(value, 30_000)),
   examples: z.array(exampleSchema),
   type: z.enum(knowledgeTypes).nullable(),
   partOfSpeech: z.enum(partsOfSpeech).nullable(),

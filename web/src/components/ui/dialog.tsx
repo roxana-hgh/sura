@@ -4,6 +4,7 @@ import { cn } from "cn"
 import { useTranslation } from "react-i18next"
 
 import { Button } from "@/components/ui/button"
+import { usePageScrollLock } from "@/lib/use-page-scroll-lock"
 import { XIcon } from "lucide-react"
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -26,6 +27,8 @@ function DialogOverlay({
   className,
   ...props
 }: DialogPrimitive.Backdrop.Props) {
+  usePageScrollLock()
+
   return (
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
