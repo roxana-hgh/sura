@@ -26,6 +26,7 @@ const itemFields = {
   partOfSpeech: true,
   pronunciation: true,
   level: true,
+  createdAt: true,
   categories: { select: { id: true } },
 } satisfies Prisma.KnowledgeItemSelect
 
