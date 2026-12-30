@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Pencil, Plus, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -27,7 +28,9 @@ export function KnowledgeLibrary({ items, categories }: Props) {
   const { t } = useTranslation()
   const actions = useKnowledgeActions()
   const [query, setQuery] = useState('')
-  const [chosen, setChosen] = useState<string | null>(null)
+  // Home links here with a category already chosen
+  const { state } = useLocation() as { state: { categoryId?: string } | null }
+  const [chosen, setChosen] = useState(state?.categoryId ?? null)
 
   const category = categories.find(({ id }) => id === chosen)
   const hasUncategorized = items.some((item) => item.categoryIds.length === 0)

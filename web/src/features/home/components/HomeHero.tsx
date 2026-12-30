@@ -1,12 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 import sura from '@/assets/mascot/sura-wave.webp'
 import suraDepth from '@/assets/mascot/sura-wave-depth.webp'
 import { Mascot3D } from '@/components/common/Mascot3D'
-import { buttonVariants } from '@/components/ui/button'
 import { useCurrentUser } from '@/features/auth/hooks/use-current-user'
 import { cn } from '@/lib/utils'
-import { dueItems } from '@/mocks/home'
+import { HeroAction } from './HeroAction'
 
 type Props = { className?: string }
 
@@ -42,15 +40,7 @@ export function HomeHero({ className }: Props) {
           <p className="mt-1.5 text-sm text-pretty text-hero-foreground/80">
             {t('home.hero.subtitle')}
           </p>
-          <Link
-            to="/review"
-            className={cn(
-              buttonVariants(),
-              'relative mt-3.5 h-8 bg-card dark:bg-hero-foreground dark:text-background dark:hover:bg-hero-foreground/90 px-3.5 text-xs after:absolute after:-inset-1.5 text-foreground hover:bg-accent focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-hero',
-            )}
-          >
-            {t('home.hero.review', { count: dueItems.length })}
-          </Link>
+          <HeroAction />
         </div>
 
         {/* Clips the legs at the bottom edge, while the head rises above the

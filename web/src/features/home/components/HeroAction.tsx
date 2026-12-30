@@ -1,0 +1,32 @@
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { useCaptures } from '@/features/captures/hooks/use-captures'
+import { focusQuickCapture } from '@/features/captures/lib/focus-quick-capture'
+import { cn } from '@/lib/utils'
+
+const className =
+  'relative mt-3.5 h-8 bg-card dark:bg-hero-foreground dark:text-background dark:hover:bg-hero-foreground/90 px-3.5 text-xs after:absolute after:-inset-1.5 text-foreground hover:bg-accent focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-hero'
+
+/** The next useful thing: empty the Inbox, or else save something new */
+export function HeroAction() {
+  const { t } = useTranslation()
+  const { data: captures, isPending } = useCaptures()
+
+  if (captures?.length) {
+    return (
+      <Link to="/inbox" className={cn(buttonVariants(), className)}>
+        {t('home.hero.sort', { count: captures.length })}
+      </Link>
+    )
+  }
+  return (
+    <Button
+      onClick={focusQuickCapture}
+      // Keeps its place until we know which of the two it is
+      className={cn(className, isPending && 'invisible')}
+    >
+      {t('home.hero.add')}
+    </Button>
+  )
+}

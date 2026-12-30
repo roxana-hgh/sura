@@ -87,8 +87,6 @@
     "title": "Notifications",
     "open_one": "Notifications, {{count}} new",
     "open_other": "Notifications, {{count}} new",
-    "due_one": "{{count}} item is ready to review",
-    "due_other": "{{count}} items are ready to review",
     "inbox_one": "{{count}} text in your Inbox",
     "inbox_other": "{{count}} texts in your Inbox",
     "empty": "You are all caught up."
@@ -343,8 +341,9 @@
       "greeting": "Hello, {{name}}",
       "title": "Let's keep your English growing.",
       "subtitle": "A few minutes with your saved words is enough.",
-      "review_one": "Review {{count}} item",
-      "review_other": "Review {{count}} items"
+      "sort_one": "Sort {{count}} text",
+      "sort_other": "Sort {{count}} texts",
+      "add": "Add something new"
     },
     "profile": {
       "label": "Your profile",
@@ -358,6 +357,23 @@
     },
     "due": {
       "title": "Ready to review"
+    },
+    "recent": {
+      "title": "Recently added",
+      "open": "Open Knowledge",
+      "empty": "Nothing saved yet. Type a word or phrase in the bar below to add your first one."
+    },
+    "library": {
+      "title": "Your library",
+      "total_one": "item saved",
+      "total_other": "items saved"
+    },
+    "revisit": {
+      "title": "Word to revisit",
+      "question": "Do you remember what it means?",
+      "show": "Show meaning",
+      "hide": "Hide meaning",
+      "empty": "Items with a meaning come back here, one each day."
     },
     "latest": {
       "title": "Latest captures",

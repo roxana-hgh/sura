@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 import { Panel } from '@/components/common/Panel'
 import { ShortDate } from '@/components/common/ShortDate'
-import { buttonVariants } from '@/components/ui/button'
 import { useCaptures } from '@/features/captures/hooks/use-captures'
+import { PanelLink } from './PanelLink'
 
 const shown = 4
 
@@ -22,17 +21,7 @@ export function LatestCaptures({ className }: Props) {
     <Panel
       title={t('home.latest.title')}
       className={className}
-      action={
-        <Link
-          to="/inbox"
-          className={buttonVariants({
-            variant: 'ghost',
-            className: '-my-2 -me-4 text-muted-foreground',
-          })}
-        >
-          {t('home.latest.open')}
-        </Link>
-      }
+      action={<PanelLink to="/inbox">{t('home.latest.open')}</PanelLink>}
     >
       <ul className="divide-y empty:hidden">
         {captures?.slice(0, shown).map(({ id, text, createdAt }) => (
