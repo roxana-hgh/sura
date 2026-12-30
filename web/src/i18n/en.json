@@ -385,6 +385,11 @@
     "latest": {
       "title": "Latest captures",
       "open": "Open Inbox"
+    },
+    "notes": {
+      "title": "Recent notes",
+      "open": "Open Notes",
+      "empty": "No notes yet. Your last ones will be here."
     }
   },
   "pages": {

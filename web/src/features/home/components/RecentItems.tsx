@@ -7,7 +7,7 @@ import {
   useKnowledge,
   useKnowledgeActions,
 } from '@/features/knowledge/hooks/use-knowledge'
-import { KnowledgeStatus } from './KnowledgeStatus'
+import { KnowledgeSkeleton } from './KnowledgeSkeleton'
 import { PanelLink } from './PanelLink'
 
 // Brings the text editor with it, so it loads after the page
@@ -23,12 +23,12 @@ type Props = { className?: string }
 
 export function RecentItems({ className }: Props) {
   const { t } = useTranslation()
-  const { items, categories, isError, retry } = useKnowledge()
+  const { items, categories } = useKnowledge()
   const actions = useKnowledgeActions()
 
   function content() {
     if (!items || !categories) {
-      return <KnowledgeStatus isError={isError} onRetry={retry} />
+      return <KnowledgeSkeleton rows={5} />
     }
     if (items.length === 0) {
       return (

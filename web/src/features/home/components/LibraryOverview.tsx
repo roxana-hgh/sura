@@ -4,7 +4,7 @@ import { Panel } from '@/components/common/Panel'
 import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import { categoryColorClasses } from '@/features/knowledge/lib/category-colors'
 import { cn } from '@/lib/utils'
-import { KnowledgeStatus } from './KnowledgeStatus'
+import { KnowledgeSkeleton } from './KnowledgeSkeleton'
 
 const shown = 5
 
@@ -13,11 +13,11 @@ type Props = { className?: string }
 /** How many items there are, and the categories with the most of them */
 export function LibraryOverview({ className }: Props) {
   const { t } = useTranslation()
-  const { items, categories, isError, retry } = useKnowledge()
+  const { items, categories } = useKnowledge()
 
   function content() {
     if (!items || !categories) {
-      return <KnowledgeStatus isError={isError} onRetry={retry} />
+      return <KnowledgeSkeleton rows={5} />
     }
     const biggest = categories
       .map((category) => ({

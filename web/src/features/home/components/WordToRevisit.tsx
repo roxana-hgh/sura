@@ -6,18 +6,18 @@ import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import type { KnowledgeItem } from '@/features/knowledge/lib/knowledge'
 import { cn } from '@/lib/utils'
 import { wordOfTheDay } from '../lib/word-of-the-day'
-import { KnowledgeStatus } from './KnowledgeStatus'
+import { KnowledgeSkeleton } from './KnowledgeSkeleton'
 
 type Props = { className?: string }
 
 /** One saved item a day. The user first tries to remember what it means. */
 export function WordToRevisit({ className }: Props) {
   const { t } = useTranslation()
-  const { items, isError, retry } = useKnowledge()
+  const { items } = useKnowledge()
 
   function content() {
     if (!items) {
-      return <KnowledgeStatus rows={2} isError={isError} onRetry={retry} />
+      return <KnowledgeSkeleton rows={2} />
     }
     // Without a meaning there is nothing to remember
     const item = wordOfTheDay(

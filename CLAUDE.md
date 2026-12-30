@@ -29,7 +29,7 @@ AI, one step at a time. 1. Client in `api/src/ai/` (done). 2. `POST /api/knowled
 
 Inbox, one step at a time. 1. `Capture` model and `/api/captures`: list, create, delete; the text can never be changed (done). 2. Inbox mode, the Inbox page, and real captures on Home, in the sidebar, notifications and search (done). 3. Sorting a capture into My Knowledge with Sura or by hand: `POST /api/knowledge/items` with a `captureId` saves the item and sets `sortedAt` in one transaction, so the text leaves the Inbox but stays in the database, linked to the item (waiting for review).
 
-Home dashboard, one step at a time. 1. "Recently added" and "Your library" panels; a category there opens My Knowledge with it chosen (done). 2. "Word to revisit" and a hero button for a real task (Inbox or Quick Capture) instead of the mock review count, which is also gone from the sidebar and notifications until Review is built (done). 3. `createdAt` of items in the API, the "Your growth" chart and a real streak: both count the days with a new item, in the time zone of the user (waiting for review). 4. "Recent notes", then mobile, dark mode and empty states.
+Home dashboard, one step at a time. 1. "Recently added" and "Your library" panels; a category there opens My Knowledge with it chosen (done). 2. "Word to revisit" and a hero button for a real task (Inbox or Quick Capture) instead of the mock review count, which is also gone from the sidebar and notifications until Review is built (done). 3. `createdAt` of items in the API, the "Your growth" chart and a real streak: both count the days with a new item, in the time zone of the user (done). 4. "Recent notes", then mobile, dark mode and empty states (waiting for review).
 
 ## Technical decisions
 

@@ -1,26 +1,14 @@
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 
 type Props = {
-  isError: boolean
-  onRetry: () => void
   /** How many gray rows hold the place */
-  rows?: number
+  rows: number
 }
 
-/** Inside a Home panel, as long as the knowledge is not there */
-export function KnowledgeStatus({ isError, onRetry, rows = 5 }: Props) {
+/** Inside a Home panel, until the knowledge is there */
+export function KnowledgeSkeleton({ rows }: Props) {
   const { t } = useTranslation()
-
-  if (isError) {
-    return (
-      <div role="alert" className="py-2 text-sm text-muted-foreground">
-        <p className="mb-3">{t('knowledge.loadFailed')}</p>
-        <Button onClick={onRetry}>{t('common.retry')}</Button>
-      </div>
-    )
-  }
 
   // Keeps its place at once, but is only visible when loading is slow
   return (

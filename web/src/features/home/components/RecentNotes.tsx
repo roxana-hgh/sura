@@ -1,0 +1,56 @@
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
+import { Panel } from '@/components/common/Panel'
+import { ShortDate } from '@/components/common/ShortDate'
+import { useNotes } from '@/features/notes/hooks/use-notes'
+import { PanelLink } from './PanelLink'
+
+const shown = 4
+
+type Props = { className?: string }
+
+/** The notes the user worked on last, to go on with them */
+export function RecentNotes({ className }: Props) {
+  const { t } = useTranslation()
+  const { data: notes, isError } = useNotes()
+
+  function message() {
+    if (notes) return notes.length === 0 ? t('home.notes.empty') : null
+    return isError ? t('notes.loadFailed') : t('common.loading')
+  }
+
+  return (
+    <Panel
+      title={t('home.notes.title')}
+      className={className}
+      action={<PanelLink to="/notes">{t('home.notes.open')}</PanelLink>}
+    >
+      <ul className="-mx-2.5 -mb-2 empty:hidden">
+        {notes?.slice(0, shown).map(({ id, title, preview, updatedAt }) => (
+          <li key={id}>
+            <Link
+              to={`/notes/${id}`}
+              className="flex items-center justify-between gap-4 rounded-xl px-2.5 py-2.25 text-sm transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring active:bg-secondary"
+            >
+              {/* A note without a title is known by its first words */}
+              <span dir="auto" className="min-w-0 truncate">
+                {title || preview || (
+                  <span className="text-muted-foreground">
+                    {t('notes.untitled')}
+                  </span>
+                )}
+              </span>
+              <ShortDate
+                value={updatedAt}
+                className="shrink-0 text-xs text-muted-foreground"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p role="status" className="text-sm text-muted-foreground empty:hidden">
+        {message()}
+      </p>
+    </Panel>
+  )
+}

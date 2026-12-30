@@ -8,7 +8,7 @@ import {
 import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import { cn } from '@/lib/utils'
 import { addedPerDay } from '../lib/activity'
-import { KnowledgeStatus } from './KnowledgeStatus'
+import { KnowledgeSkeleton } from './KnowledgeSkeleton'
 
 const days = 14
 
@@ -17,7 +17,7 @@ type Props = { className?: string }
 /** New items per day, with today as the only burgundy column */
 export function GrowthChart({ className }: Props) {
   const { t, i18n } = useTranslation()
-  const { items, isError, retry } = useKnowledge()
+  const { items } = useKnowledge()
   const shortDay = new Intl.DateTimeFormat(i18n.language, { weekday: 'narrow' })
   const longDay = new Intl.DateTimeFormat(i18n.language, {
     weekday: 'short',
@@ -27,7 +27,7 @@ export function GrowthChart({ className }: Props) {
 
   function content() {
     if (!items) {
-      return <KnowledgeStatus rows={3} isError={isError} onRetry={retry} />
+      return <KnowledgeSkeleton rows={3} />
     }
     const chart = addedPerDay(items, days)
     const total = chart.reduce((sum, { count }) => sum + count, 0)
