@@ -155,10 +155,21 @@ function ItemDetails({ item }: { item: KnowledgeItem }) {
       )}
       {item.examples.length > 0 && (
         <Detail label={t('knowledge.item.examples')}>
-          <ul className="space-y-2">
-            {item.examples.map((example, index) => (
-              <li key={index} lang="en" dir="auto" className="italic">
-                {example}
+          <ul className="space-y-3">
+            {item.examples.map(({ text, translation, note }, index) => (
+              <li key={index} className="space-y-0.5 border-s-2 ps-3">
+                <p lang="en" dir="auto" className="whitespace-pre-line italic">
+                  {text}
+                </p>
+                {translation && <p dir="auto">{translation}</p>}
+                {note && (
+                  <p
+                    dir="auto"
+                    className="text-sm whitespace-pre-line text-muted-foreground"
+                  >
+                    {note}
+                  </p>
+                )}
               </li>
             ))}
           </ul>

@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea'
 import type { KnowledgeCategory } from '../lib/knowledge'
 import { itemSchema, type ItemValues } from '../schemas/item.schema'
 import { CategoryChip } from './CategoryChip'
+import { ExampleFields } from './ExampleFields'
 import { ItemMoreOptions } from './ItemMoreOptions'
 
 const inputClass = 'md:h-9'
@@ -144,20 +145,7 @@ export function ItemForm({
             />
           )}
         </FormField>
-        <FormField
-          label={t('knowledge.item.examples')}
-          hint={t('knowledge.item.examplesHint')}
-          error={errors.examples && t('knowledge.item.examplesTooLong')}
-        >
-          {(props) => (
-            <Textarea
-              dir="auto"
-              className={textareaClass}
-              {...props}
-              {...register('examples')}
-            />
-          )}
-        </FormField>
+        <ExampleFields control={control} register={register} errors={errors} />
         <ItemMoreOptions
           control={control}
           register={register}

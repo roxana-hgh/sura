@@ -15,7 +15,7 @@ type Props = {
 // The term is the only strong text. Everything that explains it is gray and
 // sits below the line. A click anywhere on the card opens the item.
 export function KnowledgeCard({ item, categories, onUpdate, onDelete }: Props) {
-  const example = item.examples[0]
+  const example = item.examples[0]?.text
   const hasDetails = item.meaning || item.translation || example
 
   return (

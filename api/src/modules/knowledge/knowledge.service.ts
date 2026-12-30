@@ -13,13 +13,16 @@ const itemFields = {
   term: true,
   meaning: true,
   translation: true,
-  examples: true,
+  examples: {
+    select: { text: true, translation: true, note: true },
+    orderBy: { position: 'asc' },
+  },
   type: true,
   partOfSpeech: true,
   pronunciation: true,
   level: true,
   categories: { select: { id: true } },
-} as const
+} satisfies Prisma.KnowledgeItemSelect
 
 type ItemRow = Prisma.KnowledgeItemGetPayload<{ select: typeof itemFields }>
 
@@ -87,13 +90,19 @@ export async function listItems(userId: string) {
   return items.map(toItem)
 }
 
+/** The place in the list becomes the position. */
+function toExampleRows(examples: ItemInput['examples']) {
+  return examples.map((example, position) => ({ ...example, position }))
+}
+
 export async function createItem(userId: string, input: ItemInput) {
-  const { categoryIds, ...fields } = input
+  const { categoryIds, examples, ...fields } = input
   await checkOwnsCategories(userId, categoryIds)
   const item = await prisma.knowledgeItem.create({
     data: {
       ...fields,
       userId,
+      examples: { create: toExampleRows(examples) },
       categories: { connect: categoryIds.map((id) => ({ id })) },
     },
     select: itemFields,
@@ -102,13 +111,14 @@ export async function createItem(userId: string, input: ItemInput) {
 }
 
 export async function updateItem(userId: string, id: string, input: ItemInput) {
-  const { categoryIds, ...fields } = input
+  const { categoryIds, examples, ...fields } = input
   await checkOwnsCategories(userId, categoryIds)
   const item = await prisma.knowledgeItem.update({
     where: { id, userId },
     data: {
       ...fields,
-      // set replaces the whole list
+      // Both replace the whole list, in one transaction
+      examples: { deleteMany: {}, create: toExampleRows(examples) },
       categories: {
         set: categoryIds.map((categoryId) => ({ id: categoryId })),
       },

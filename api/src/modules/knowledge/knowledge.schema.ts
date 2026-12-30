@@ -22,11 +22,17 @@ const optionalText = (max: number) =>
     .nullish()
     .transform((text) => text || null)
 
+const exampleSchema = z.object({
+  text: z.string().trim().min(1).max(1000),
+  translation: optionalText(1000),
+  note: optionalText(2000),
+})
+
 export const itemSchema = z.object({
   term: z.string().trim().min(1).max(500),
   meaning: optionalText(5000),
   translation: optionalText(5000),
-  examples: z.array(z.string().trim().min(1).max(1000)).max(50),
+  examples: z.array(exampleSchema).max(50),
   type: z.enum(KnowledgeType).nullish(),
   partOfSpeech: z.enum(PartOfSpeech).nullish(),
   pronunciation: optionalText(200),

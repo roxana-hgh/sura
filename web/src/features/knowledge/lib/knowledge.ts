@@ -27,6 +27,14 @@ export type KnowledgeCategory = {
   color: CategoryColor
 }
 
+export type KnowledgeExample = {
+  /** Can have more than one line */
+  text: string
+  /** In the user's own language */
+  translation: string | null
+  note: string | null
+}
+
 export type KnowledgeItem = {
   id: string
   term: string
@@ -35,7 +43,7 @@ export type KnowledgeItem = {
   meaning: string | null
   /** In the user's own language, for example Persian */
   translation: string | null
-  examples: string[]
+  examples: KnowledgeExample[]
   type: KnowledgeType | null
   partOfSpeech: PartOfSpeech | null
   pronunciation: string | null
@@ -53,7 +61,11 @@ export function matchesSearch(item: KnowledgeItem, query: string) {
     item.term,
     item.meaning ?? '',
     item.translation ?? '',
-    ...item.examples,
+    ...item.examples.flatMap(({ text, translation, note }) => [
+      text,
+      translation ?? '',
+      note ?? '',
+    ]),
   ].some((text) => text.toLowerCase().includes(term))
 }
 

@@ -155,7 +155,7 @@ model KnowledgeItem {
   meaning       String?
   /// In the user's own language
   translation   String?
-  examples      String[]
+  examples      KnowledgeExample[]
   type          KnowledgeType?
   /// For words only
   partOfSpeech  PartOfSpeech?
@@ -173,4 +173,21 @@ model KnowledgeItem {
 
   @@index([userId, createdAt])
   @@map("knowledge_items")
+}
+
+// One example of an item, in the order the user gave them.
+model KnowledgeExample {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  /// Can have more than one line
+  text        String
+  /// In the user's own language
+  translation String?
+  /// For example why this form is used here
+  note        String?
+  position    Int
+  itemId      String        @db.Uuid
+  item        KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([itemId, position])
+  @@map("knowledge_examples")
 }
