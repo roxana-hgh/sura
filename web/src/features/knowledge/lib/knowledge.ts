@@ -1,4 +1,24 @@
+import type { CefrLevel } from '@/lib/profile-options'
 import type { CategoryColor } from './category-colors'
+
+// The same values as the enums in api/prisma/schema.prisma.
+// Labels: knowledge.types.* and knowledge.partsOfSpeech.* in the i18n files.
+export const knowledgeTypes = ['word', 'phrase', 'sentence'] as const
+
+export const partsOfSpeech = [
+  'noun',
+  'verb',
+  'adjective',
+  'adverb',
+  'pronoun',
+  'preposition',
+  'conjunction',
+  'determiner',
+  'interjection',
+] as const
+
+export type KnowledgeType = (typeof knowledgeTypes)[number]
+export type PartOfSpeech = (typeof partsOfSpeech)[number]
 
 /** Made by the user, so the name is content and has no i18n key */
 export type KnowledgeCategory = {
@@ -16,6 +36,15 @@ export type KnowledgeItem = {
   /** In the user's own language, for example Persian */
   translation: string | null
   examples: string[]
+  type: KnowledgeType | null
+  partOfSpeech: PartOfSpeech | null
+  pronunciation: string | null
+  level: CefrLevel | null
+}
+
+/** Only a word has one. Without a type, the item may still be a word. */
+export function canHavePartOfSpeech(type: KnowledgeType | null) {
+  return type === null || type === 'word'
 }
 
 export function matchesSearch(item: KnowledgeItem, query: string) {

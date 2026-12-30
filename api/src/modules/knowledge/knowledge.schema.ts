@@ -1,5 +1,10 @@
 import { z } from 'zod'
-import { CategoryColor } from '../../generated/prisma/enums.js'
+import {
+  CategoryColor,
+  CefrLevel,
+  KnowledgeType,
+  PartOfSpeech,
+} from '../../generated/prisma/enums.js'
 
 export const idSchema = z.uuid()
 
@@ -22,6 +27,10 @@ export const itemSchema = z.object({
   meaning: optionalText(5000),
   translation: optionalText(5000),
   examples: z.array(z.string().trim().min(1).max(1000)).max(50),
+  type: z.enum(KnowledgeType).nullish(),
+  partOfSpeech: z.enum(PartOfSpeech).nullish(),
+  pronunciation: optionalText(200),
+  level: z.enum(CefrLevel).nullish(),
   // Without duplicates
   categoryIds: z
     .array(idSchema)

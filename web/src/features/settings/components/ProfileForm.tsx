@@ -4,6 +4,7 @@ import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { DateInput } from '@/components/common/DateInput'
 import { FormField } from '@/components/common/FormField'
+import { OptionalSelect } from '@/components/common/OptionalSelect'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useCurrentUser } from '@/features/auth/hooks/use-current-user'
@@ -14,7 +15,6 @@ import {
   profileSchema,
   type ProfileValues,
 } from '../schemas/profile.schema'
-import { OptionalSelect } from './OptionalSelect'
 
 const inputClass = 'md:h-11'
 

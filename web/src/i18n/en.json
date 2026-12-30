@@ -144,7 +144,14 @@
       "deleteDescription": "Its meaning and examples are deleted too. You cannot undo this.",
       "delete": "Delete item",
       "tooLong": "This text is too long.",
-      "examplesTooLong": "Use up to 50 examples, each up to 1000 characters."
+      "examplesTooLong": "Use up to 50 examples, each up to 1000 characters.",
+      "more": "More options",
+      "moreHint": "Type, level, pronunciation",
+      "type": "Type",
+      "level": "Level",
+      "pronunciation": "Pronunciation",
+      "pronunciationExample": "/rɪˈmembər/",
+      "partOfSpeech": "Part of speech"
     },
     "category": {
       "new": "New category",
@@ -169,6 +176,22 @@
       "blue": "Blue",
       "violet": "Violet",
       "gray": "Gray"
+    },
+    "types": {
+      "word": "Word",
+      "phrase": "Phrase",
+      "sentence": "Sentence"
+    },
+    "partsOfSpeech": {
+      "noun": "Noun",
+      "verb": "Verb",
+      "adjective": "Adjective",
+      "adverb": "Adverb",
+      "pronoun": "Pronoun",
+      "preposition": "Preposition",
+      "conjunction": "Conjunction",
+      "determiner": "Determiner",
+      "interjection": "Interjection"
     },
     "uncategorized": "No category",
     "loading": "Loading your knowledge",

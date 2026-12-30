@@ -23,7 +23,7 @@ Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Bette
 
 Profile is done: Settings has a form for name, date of birth, gender and English level (the email is read-only, no avatar yet). These are `additionalFields` of Better Auth on `User`, saved with `authClient.updateUser` and returned with the session. `birthDate` is always a plain `"1995-03-21"` string outside Prisma. Home shows the real level.
 
-Now (moved ahead of Capture Inbox): My Knowledge without AI, one step at a time. 1. List page with search and category filter, mock data (done). 2. Add form, and new categories with a name and a color (done). 3. Open, edit and delete items and categories (done). 4. `KnowledgeItem` and `KnowledgeCategory` models, and `/api/knowledge/items` and `/categories` (done). 5. Connect web to the API with TanStack Query and Axios, mock removed (waiting for review). 6. Rich text notes field (needs a package, discuss first). AI starts only after these work. See "Knowledge flow".
+Now (moved ahead of Capture Inbox): My Knowledge without AI, one step at a time. 1. List page with search and category filter, mock data (done). 2. Add form, and new categories with a name and a color (done). 3. Open, edit and delete items and categories (done). 4. `KnowledgeItem` and `KnowledgeCategory` models, and `/api/knowledge/items` and `/categories` (done). 5. Connect web to the API with TanStack Query and Axios, mock removed (waiting for review). 6. New item fields `type`, `partOfSpeech`, `pronunciation`, `level` under "More options" in the form, and `language` in the database only (waiting for review). 7. `KnowledgeExample` table (multi-line text, translation, note) instead of `examples String[]`, moving the existing examples. 8. Rich text editor (needs a package, discuss first) and the `explanation` field. 9. Notes. AI starts only after these work. See "Knowledge flow".
 
 ## Technical decisions
 
@@ -117,6 +117,10 @@ The main loop of the product:
 4. The user can edit everything: change the category, add examples, add a Persian meaning, delete the item. Edits work by hand (form with rich text) and later by asking the agent ("give me more examples").
 
 An item can be in several categories or in none. Deleting a category never deletes its items; they only lose it, and items left without one appear under "No category". Categories belong to the user: each has a name and one of the preset colors (`features/knowledge/lib/category-colors.ts`). Every user starts with seven: Vocabulary, Expressions, Phrasal verbs, Collocations, Grammar, Sentences, Mistakes. The color always appears next to the name, never alone. AI picks one or more from the user's own list.
+
+Item fields: the form shows term, categories, meanings and examples; everything less important goes under "More options". `type` is a fixed fact about the item, categories are the user's own sorting. Archiving waits until it has a UI.
+
+Notes (agreed, not built): an own section with rich text notes. A note is in one folder or none, and can be linked to many items, and an item to many notes (join table). Deleting a folder or an item never deletes its notes. Grammar becomes its own section with its own fields later and can have notes too; until then it stays a category here.
 
 Build order: manual UI, then API and database (create, read, update, delete), then AI.
 

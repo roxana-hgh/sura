@@ -76,6 +76,7 @@ export function ItemSheet({
               >
                 {item.term}
               </SheetTitle>
+              <ItemFacts item={item} />
               <CategoryTags
                 categories={categories.filter(({ id }) =>
                   item.categoryIds.includes(id),
@@ -109,6 +110,29 @@ export function ItemSheet({
         )}
       </SheetContent>
     </Sheet>
+  )
+}
+
+/** One quiet line below the term, for example "/rʌn/ · Word · Verb · A1" */
+function ItemFacts({ item }: { item: KnowledgeItem }) {
+  const { t } = useTranslation()
+  const facts = [
+    item.pronunciation,
+    item.type && t(`knowledge.types.${item.type}`),
+    item.partOfSpeech && t(`knowledge.partsOfSpeech.${item.partOfSpeech}`),
+    item.level,
+  ].filter(Boolean)
+  if (facts.length === 0) return null
+
+  return (
+    <ul className="flex flex-wrap gap-x-1.5 text-sm text-muted-foreground">
+      {facts.map((fact, index) => (
+        <li key={index} className="flex min-w-0 gap-1.5">
+          {index > 0 && <span aria-hidden="true">·</span>}
+          <bdi className="min-w-0 wrap-anywhere">{fact}</bdi>
+        </li>
+      ))}
+    </ul>
   )
 }
 

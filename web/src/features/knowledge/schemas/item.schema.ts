@@ -1,5 +1,11 @@
 import { z } from 'zod'
-import type { KnowledgeItem } from '../lib/knowledge'
+import { cefrLevels } from '@/lib/profile-options'
+import {
+  canHavePartOfSpeech,
+  knowledgeTypes,
+  partsOfSpeech,
+  type KnowledgeItem,
+} from '../lib/knowledge'
 
 function toLines(text: string) {
   return text
@@ -20,9 +26,25 @@ export const itemSchema = z.object({
     const lines = toLines(text)
     return lines.length <= 50 && lines.every((line) => line.length <= 1000)
   }),
+  type: z.enum(knowledgeTypes).nullable(),
+  partOfSpeech: z.enum(partsOfSpeech).nullable(),
+  pronunciation: z.string().trim().max(200),
+  level: z.enum(cefrLevels).nullable(),
 })
 
 export type ItemValues = z.infer<typeof itemSchema>
+
+export const emptyItemValues: ItemValues = {
+  term: '',
+  categoryIds: [],
+  meaning: '',
+  translation: '',
+  examples: '',
+  type: null,
+  partOfSpeech: null,
+  pronunciation: '',
+  level: null,
+}
 
 export function valuesFromItem(item: KnowledgeItem): ItemValues {
   return {
@@ -31,9 +53,18 @@ export function valuesFromItem(item: KnowledgeItem): ItemValues {
     meaning: item.meaning ?? '',
     translation: item.translation ?? '',
     examples: item.examples.join('\n'),
+    type: item.type,
+    partOfSpeech: item.partOfSpeech,
+    pronunciation: item.pronunciation ?? '',
+    level: item.level,
   }
 }
 
 export function itemFromValues(values: ItemValues): Omit<KnowledgeItem, 'id'> {
-  return { ...values, examples: toLines(values.examples) }
+  return {
+    ...values,
+    examples: toLines(values.examples),
+    // The form hides it for phrases and sentences, so do not save an old choice
+    partOfSpeech: canHavePartOfSpeech(values.type) ? values.partOfSpeech : null,
+  }
 }

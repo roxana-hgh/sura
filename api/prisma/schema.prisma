@@ -126,22 +126,50 @@ model KnowledgeCategory {
   @@map("knowledge_categories")
 }
 
+// What an item is. Unlike a category, the user cannot rename or delete it.
+enum KnowledgeType {
+  word
+  phrase
+  sentence
+}
+
+enum PartOfSpeech {
+  noun
+  verb
+  adjective
+  adverb
+  pronoun
+  preposition
+  conjunction
+  determiner
+  interjection
+}
+
 // A word, phrase, sentence or grammar point. It can be in many categories or in
 // none: Prisma keeps the pairs in a join table, so deleting a category only
 // deletes its pairs, never the items.
 model KnowledgeItem {
-  id          String              @id @default(uuid(7)) @db.Uuid
-  term        String
+  id            String              @id @default(uuid(7)) @db.Uuid
+  term          String
   /// In English
-  meaning     String?
+  meaning       String?
   /// In the user's own language
-  translation String?
-  examples    String[]
-  createdAt   DateTime            @default(now())
-  updatedAt   DateTime            @default(now()) @updatedAt
-  userId      String
-  user        User                @relation(fields: [userId], references: [id], onDelete: Cascade)
-  categories  KnowledgeCategory[]
+  translation   String?
+  examples      String[]
+  type          KnowledgeType?
+  /// For words only
+  partOfSpeech  PartOfSpeech?
+  /// IPA or plain text
+  pronunciation String?
+  /// How advanced the item is, not how hard this user finds it
+  level         CefrLevel?
+  /// Code of the language being learned. Only English for now.
+  language      String              @default("en")
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @default(now()) @updatedAt
+  userId        String
+  user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categories    KnowledgeCategory[]
 
   @@index([userId, createdAt])
   @@map("knowledge_items")

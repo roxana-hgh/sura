@@ -14,6 +14,10 @@ const itemFields = {
   meaning: true,
   translation: true,
   examples: true,
+  type: true,
+  partOfSpeech: true,
+  pronunciation: true,
+  level: true,
   categories: { select: { id: true } },
 } as const
 

@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea'
 import type { KnowledgeCategory } from '../lib/knowledge'
 import { itemSchema, type ItemValues } from '../schemas/item.schema'
 import { CategoryChip } from './CategoryChip'
+import { ItemMoreOptions } from './ItemMoreOptions'
 
 const inputClass = 'md:h-11'
 const textareaClass = 'min-h-16 resize-none md:min-h-20'
@@ -36,6 +37,7 @@ export function ItemForm({
   const { t } = useTranslation()
   const {
     register,
+    control,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
@@ -157,6 +159,20 @@ export function ItemForm({
             />
           )}
         </FormField>
+        <ItemMoreOptions
+          control={control}
+          register={register}
+          // Open when editing an item that already uses one of these fields
+          defaultOpen={Boolean(
+            defaultValues.type ||
+            defaultValues.partOfSpeech ||
+            defaultValues.pronunciation ||
+            defaultValues.level,
+          )}
+          pronunciationError={
+            errors.pronunciation && t('knowledge.item.tooLong')
+          }
+        />
       </FieldGroup>
       <div className="border-t p-3 md:p-4">
         <p role="alert" className="mb-3 text-sm text-destructive empty:hidden">

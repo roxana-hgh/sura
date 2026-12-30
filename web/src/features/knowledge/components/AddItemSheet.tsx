@@ -10,7 +10,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet'
 import type { KnowledgeCategory } from '../lib/knowledge'
-import type { ItemValues } from '../schemas/item.schema'
+import { emptyItemValues, type ItemValues } from '../schemas/item.schema'
 import { ItemForm } from './ItemForm'
 
 type Props = {
@@ -46,11 +46,8 @@ export function AddItemSheet({
         <ItemForm
           categories={categories}
           defaultValues={{
-            term: '',
+            ...emptyItemValues,
             categoryIds: defaultCategoryIds,
-            meaning: '',
-            translation: '',
-            examples: '',
           }}
           submitLabel={t('knowledge.item.submit')}
           onSubmit={async (values) => {
