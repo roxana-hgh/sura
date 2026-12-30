@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChoiceChip } from '@/components/common/ChoiceChip'
 import { ScrollRow } from '@/components/common/ScrollRow'
-import { categoryColorClasses } from '../lib/category-colors'
+import { categoryColorClasses } from '@/lib/category-colors'
 import {
   uncategorized,
   type KnowledgeCategory,

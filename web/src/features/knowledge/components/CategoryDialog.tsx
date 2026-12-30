@@ -22,7 +22,7 @@ import {
   categoryColorClasses,
   categoryColors,
   type CategoryColor,
-} from '../lib/category-colors'
+} from '@/lib/category-colors'
 import type { KnowledgeCategory } from '../lib/knowledge'
 import { categorySchema, type CategoryValues } from '../schemas/category.schema'
 

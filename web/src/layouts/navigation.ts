@@ -7,6 +7,7 @@ import {
   NotebookPen,
   RotateCcw,
   Settings,
+  SpellCheck,
 } from 'lucide-react'
 
 // One source of truth for the sidebar and the topbar
@@ -17,6 +18,7 @@ export const navGroups = [
       { to: '/', labelKey: 'nav.home', icon: House },
       { to: '/inbox', labelKey: 'nav.inbox', icon: Inbox },
       { to: '/knowledge', labelKey: 'nav.knowledge', icon: BookOpen },
+      { to: '/grammar', labelKey: 'nav.grammar', icon: SpellCheck },
       { to: '/notes', labelKey: 'nav.notes', icon: NotebookPen },
       { to: '/companion', labelKey: 'nav.companion', icon: MessageCircle },
     ],

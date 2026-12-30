@@ -103,7 +103,7 @@ model Verification {
   @@map("verifications")
 }
 
-// Same names as the colors in web/src/features/knowledge/lib/category-colors.ts
+// Same names as the colors in web/src/lib/category-colors.ts
 enum CategoryColor {
   red
   orange

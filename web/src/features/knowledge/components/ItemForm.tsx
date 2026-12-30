@@ -14,7 +14,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useFillWithSura } from '../hooks/use-fill-with-sura'
-import { categoryColorClasses } from '../lib/category-colors'
+import { categoryColorClasses } from '@/lib/category-colors'
 import type { KnowledgeCategory } from '../lib/knowledge'
 import { itemSchema, type ItemValues } from '../schemas/item.schema'
 import { ExampleFields } from './ExampleFields'

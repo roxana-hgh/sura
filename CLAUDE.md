@@ -19,7 +19,7 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Capture bar (two modes, UI only, saving not connected), header (search, notifications, account menu), dark mode (Settings, Appearance), mobile layout, and Home (see "Home dashboard" below; the "Ready to review" box is hidden for now, `DueItems.tsx` is kept).
 
-Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Better Auth on `/api/auth/*`, `/login`, `/register`, route guards (`RequireAuth`, `GuestOnly`), sign out, and the real name and email. Nothing on screen comes from `mocks/` anymore. Protected endpoints use `middleware/require-auth.ts`; the user id comes only from the session, and every query filters by it.
+Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Better Auth on `/api/auth/*`, `/login`, `/register`, route guards (`RequireAuth`, `GuestOnly`), sign out, and the real name and email. Only the Grammar page still shows data from `mocks/` (`grammar.ts`). Protected endpoints use `middleware/require-auth.ts`; the user id comes only from the session, and every query filters by it.
 
 Profile is done: Settings has a form for name, date of birth, gender and English level (the email is read-only, no avatar yet). These are `additionalFields` of Better Auth on `User`, saved with `authClient.updateUser` and returned with the session. `birthDate` is always a plain `"1995-03-21"` string outside Prisma. Home shows the real level.
 
@@ -28,6 +28,8 @@ Now (moved ahead of Capture Inbox): My Knowledge without AI, one step at a time.
 AI, one step at a time. 1. Client in `api/src/ai/` (done). 2. `POST /api/knowledge/suggestions`, saves nothing (done). 3. "Fill with Sura" in the item form, fills only empty fields (waiting for review). 4. Quick Capture in "Sura" mode with a confirm card (waiting for review). 5. Daily limit per user, `AiUsage` table (waiting for review).
 
 Inbox, one step at a time. 1. `Capture` model and `/api/captures`: list, create, delete; the text can never be changed (done). 2. Inbox mode, the Inbox page, and real captures on Home, in the sidebar, notifications and search (done). 3. Sorting a capture into My Knowledge with Sura or by hand: `POST /api/knowledge/items` with a `captureId` saves the item and sets `sortedAt` in one transaction, so the text leaves the Inbox but stays in the database, linked to the item (waiting for review).
+
+Grammar, one step at a time. 1. List page `/grammar` with search, category and level filter, mock data (waiting for review). 2. Topic page `/grammar/:id`, read-only. 3. Add and edit form, and categories. 4. Models and `/api/grammar`, with starter categories. 5. Connect web to the API, mock removed; new users no longer get the Grammar category in My Knowledge, existing data is not touched. 6. Links to notes. 7. "Fill with Sura".
 
 Home dashboard, one step at a time. 1. "Recently added" and "Your library" panels; a category there opens My Knowledge with it chosen (done). 2. "Word to revisit" and a hero button for a real task (Inbox or Quick Capture) instead of the mock review count, which is also gone from the sidebar and notifications until Review is built (done). 3. `createdAt` of items in the API, the "Your growth" chart and a real streak: both count the days with a new item, in the time zone of the user (done; the chart is a heat map now). 4. "Recent notes", then mobile, dark mode and empty states (done). 5. New layout: no two rows after each other have the same shape (hero and word, four number tiles, heat map and recent items, three equal panels). The tiles replace the profile card, and "Your growth" is a heat map of 14 weeks (waiting for review).
 
@@ -70,7 +72,7 @@ Sura/
 │       ├── main.tsx
 │       ├── app/                 # router, providers
 │       ├── layouts/             # AppShell, Sidebar, Topbar, NotFoundPage
-│       ├── features/            # home, captures, knowledge, notes, companion, review, insights, settings, auth
+│       ├── features/            # home, captures, knowledge, grammar, notes, companion, review, insights, settings, auth
 │       │   └── <feature>/
 │       │       ├── pages/       # one file per route
 │       │       ├── components/  # used only by this feature
@@ -123,13 +125,15 @@ The main loop of the product:
 3. The item is stored in My Knowledge, where the user filters by category, opens an item and reviews its meaning and examples.
 4. The user can edit everything: change the category, add examples, add a Persian meaning, delete the item. Edits work by hand (form with rich text) and later by asking the agent ("give me more examples").
 
-An item can be in several categories or in none. Deleting a category never deletes its items; they only lose it, and items left without one appear under "No category". Categories belong to the user: each has a name and one of the preset colors (`features/knowledge/lib/category-colors.ts`). Every user starts with seven: Vocabulary, Expressions, Phrasal verbs, Collocations, Grammar, Sentences, Mistakes. The color always appears next to the name, never alone. AI picks one or more from the user's own list.
+An item can be in several categories or in none. Deleting a category never deletes its items; they only lose it, and items left without one appear under "No category". Categories belong to the user: each has a name and one of the preset colors (`src/lib/category-colors.ts`). Every user starts with seven: Vocabulary, Expressions, Phrasal verbs, Collocations, Grammar, Sentences, Mistakes. The color always appears next to the name, never alone. AI picks one or more from the user's own list.
 
 Item fields: the form shows term, categories, meanings and examples; everything less important goes under "More options". `type` is a fixed fact about the item, categories are the user's own sorting. Archiving waits until it has a UI.
 
 Rich text: Tiptap, stored as its JSON document (`Json` in Prisma), never as HTML. The API checks the document with a list of allowed nodes and marks (`api/src/lib/rich-text.ts`), and the web app shows it with a read-only editor. A new tool in the editor must be added in both places. Small fields such as `explanation` only get the main tools: bold, italic, underline, bullet and numbered list. Notes get the full editor (`features/notes/lib/note-extensions.ts`), like Samsung Notes: also headings, strikethrough, text and highlight colors, alignment, checklists, links, quotes, divider lines and collapsible parts. A color is saved by its name, so each theme has a readable version in `index.css`. Images wait until we choose where to store the files. Keep all `@tiptap/*` packages on the same version.
 
-Notes: an own section with rich text notes. A note is in one folder or none, and can be linked to many items, and an item to many notes (join table). Folders are one level deep. Notes save by themselves while typing (`note-saver.ts`), also before leaving the page, and a new note is only stored once something is written. The web app chooses its id. `PATCH /api/notes/:id` only changes the fields it gets. The list has a short preview, the content comes only with one note. Deleting a folder or an item never deletes its notes. Grammar becomes its own section with its own fields later and can have notes too; until then it stays a category here.
+Notes: an own section with rich text notes. A note is in one folder or none, and can be linked to many items, and an item to many notes (join table). Folders are one level deep. Notes save by themselves while typing (`note-saver.ts`), also before leaving the page, and a new note is only stored once something is written. The web app chooses its id. `PATCH /api/notes/:id` only changes the fields it gets. The list has a short preview, the content comes only with one note. Deleting a folder or an item never deletes its notes. Grammar is becoming its own section, see "Grammar".
+
+Grammar: an own section, a topic with its uses and examples. Agreed fields: `GrammarTopic` (`title`, and optional `summary`, `level`, `explanation` as small rich text, `categoryId`; linked to many notes), `GrammarPattern` (`label?`, `pattern`), `GrammarUsage` (`title`, `description?` as plain text) and `GrammarExample` (`text`, `wrong?` for a common mistake, `translation?`, `note?`, `usageId?`), the last three with a `position`. `GrammarCategory` has a name and a preset color; a topic is in one or none, and deleting a category keeps its topics. The web app sends examples inside their usage and the API sets `usageId`; deleting a usage deletes its examples, after a warning. No slug, status or source for now.
 
 Build order: manual UI, then API and database (create, read, update, delete), then AI.
 

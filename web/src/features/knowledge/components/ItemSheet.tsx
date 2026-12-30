@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/sheet'
 import type { KnowledgeCategory, KnowledgeItem } from '../lib/knowledge'
 import { valuesFromItem, type ItemValues } from '../schemas/item.schema'
-import { CategoryTags } from './CategoryTags'
+import { CategoryTags } from '@/components/common/CategoryTags'
 import { ItemForm } from './ItemForm'
 import { ItemNotes } from './ItemNotes'
 import { RichTextView } from './RichText'
@@ -86,7 +86,7 @@ export function ItemSheet({
                 trigger={
                   <Button
                     variant="ghost"
-                  
+
                     className="text-destructive hover:text-destructive"
                   >
                     <Trash2 aria-hidden="true" />

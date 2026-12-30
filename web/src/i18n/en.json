@@ -72,6 +72,7 @@
     "home": "Home",
     "inbox": "Inbox",
     "knowledge": "Knowledge",
+    "grammar": "Grammar",
     "notes": "Notes",
     "companion": "Companion",
     "review": "Review",
@@ -237,6 +238,17 @@
     "uncategorized": "No category",
     "loading": "Loading your knowledge",
     "loadFailed": "Could not load your knowledge. Check your connection and try again."
+  },
+  "grammar": {
+    "search": "Search your grammar",
+    "filter": "Category",
+    "all": "All",
+    "uncategorized": "No category",
+    "level": "Level",
+    "allLevels": "All levels",
+    "patterns": "Structure",
+    "empty": "No grammar topics yet.",
+    "noMatch": "Nothing matches. Try another word, category or level."
   },
   "editor": {
     "tools": "Text formatting",
@@ -411,6 +423,10 @@
     "knowledge": {
       "title": "My Knowledge",
       "description": "Your words, expressions, grammar and sentences."
+    },
+    "grammar": {
+      "title": "Grammar",
+      "description": "Rules and structures, each with its uses and examples."
     },
     "notes": {
       "title": "Notes",

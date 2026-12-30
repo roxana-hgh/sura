@@ -12,7 +12,7 @@ import {
   valuesFromItem,
   type ItemValues,
 } from '../schemas/item.schema'
-import { CategoryTags } from './CategoryTags'
+import { CategoryTags } from '@/components/common/CategoryTags'
 
 // Loaded when it is needed: the form brings the rich text editor with it
 const NewItemSheet = lazy(() =>

@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel } from '@/components/common/Panel'
 import { SheetTrigger } from '@/components/ui/sheet'
-import { CategoryTags } from '@/features/knowledge/components/CategoryTags'
+import { CategoryTags } from '@/components/common/CategoryTags'
 import {
   useKnowledge,
   useKnowledgeActions,

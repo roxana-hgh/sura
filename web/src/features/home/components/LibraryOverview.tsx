@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Panel } from '@/components/common/Panel'
 import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
-import { categoryColorClasses } from '@/features/knowledge/lib/category-colors'
+import { categoryColorClasses } from '@/lib/category-colors'
 import { cn } from '@/lib/utils'
 import { KnowledgeSkeleton } from './KnowledgeSkeleton'
 

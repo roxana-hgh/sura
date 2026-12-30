@@ -1,8 +1,10 @@
 import { cn } from '@/lib/utils'
-import { categoryColorClasses } from '../lib/category-colors'
-import type { KnowledgeCategory } from '../lib/knowledge'
+import { categoryColorClasses, type CategoryColor } from '@/lib/category-colors'
 
-type Props = { categories: KnowledgeCategory[]; className?: string }
+type Props = {
+  categories: { id: string; name: string; color: CategoryColor }[]
+  className?: string
+}
 
 export function CategoryTags({ categories, className }: Props) {
   if (categories.length === 0) return null

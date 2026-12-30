@@ -1,7 +1,7 @@
 import { SheetTrigger } from '@/components/ui/sheet'
 import type { KnowledgeCategory, KnowledgeItem } from '../lib/knowledge'
 import type { ItemValues } from '../schemas/item.schema'
-import { CategoryTags } from './CategoryTags'
+import { CategoryTags } from '@/components/common/CategoryTags'
 import { ItemSheet } from './ItemSheet'
 
 type Props = {
