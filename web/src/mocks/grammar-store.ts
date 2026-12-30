@@ -27,8 +27,6 @@ export function createMockTopic(input: Omit<GrammarTopic, 'id'>) {
   return id
 }
 
-export function updateMockTopic(id: string, input: Partial<GrammarTopic>) {
-  change(
-    topics.map((topic) => (topic.id === id ? { ...topic, ...input } : topic)),
-  )
+export function updateMockTopic(id: string, input: Omit<GrammarTopic, 'id'>) {
+  change(topics.map((topic) => (topic.id === id ? { ...input, id } : topic)))
 }

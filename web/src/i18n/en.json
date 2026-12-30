@@ -272,6 +272,7 @@
       "summary": "Summary",
       "summaryPlaceholder": "What it is for, in one line",
       "add": "Add topic",
+      "examples": "More examples",
       "tooLong": "This text is too long.",
       "leaveDescription": "Your changes are not saved and will be lost."
     },
@@ -288,6 +289,39 @@
       "affirmative": "Affirmative",
       "negative": "Negative",
       "question": "Question"
+    },
+    "usage": {
+      "hint": "The situations where you need it, each with its own examples.",
+      "add": "Add use",
+      "number": "Use {{number}}",
+      "title": "When",
+      "titlePlaceholder": "Life experiences",
+      "titleRequired": "Write when you use it, or remove this use.",
+      "description": "Description",
+      "remove": "Remove use {{number}}",
+      "removeTitle": "Remove this use?",
+      "removeDescription_one": "Its example is removed too.",
+      "removeDescription_other": "Its {{count}} examples are removed too.",
+      "removeConfirm": "Remove use"
+    },
+    "example": {
+      "add": "Add example",
+      "text": "Example {{number}}",
+      "textPlaceholder": "Write a correct sentence",
+      "textRequired": "Write the correct sentence too.",
+      "remove": "Remove example {{number}}",
+      "wrong": "Common mistake for example {{number}}",
+      "wrongPlaceholder": "The same sentence with the mistake",
+      "wrongAdd": "Add common mistake",
+      "wrongAddTo": "Add common mistake to example {{number}}",
+      "translation": "Translation of example {{number}}",
+      "translationPlaceholder": "Translation",
+      "translationAdd": "Add translation",
+      "translationAddTo": "Add translation to example {{number}}",
+      "note": "Note for example {{number}}",
+      "notePlaceholder": "Why or when you say it like this",
+      "noteAdd": "Add note",
+      "noteAddTo": "Add note to example {{number}}"
     },
     "empty": "No grammar topics yet. Use Add topic to write your first one.",
     "noMatch": "Nothing matches. Try another word, category or level."

@@ -13,7 +13,9 @@ import { Input } from '@/components/ui/input'
 import { cefrLevels } from '@/lib/profile-options'
 import type { GrammarCategory } from '../lib/grammar'
 import { topicSchema, type TopicValues } from '../schemas/topic.schema'
+import { ExampleFields } from './ExampleFields'
 import { PatternFields } from './PatternFields'
+import { UsageFields } from './UsageFields'
 
 type Props = {
   title: string
@@ -85,7 +87,7 @@ export function TopicForm({
         onSubmit={(event) => void handleSubmit(save)(event)}
         className="rounded-2xl border bg-card"
       >
-        <FieldGroup className="p-4 **:data-[slot=field-label]:text-xs md:p-6">
+        <FieldGroup className="p-4 [&_:is(input,textarea,button)]:scroll-mb-20 **:data-[slot=field-label]:text-xs md:p-6">
           <FormField
             label={t('grammar.form.title')}
             error={
@@ -193,8 +195,17 @@ export function TopicForm({
               />
             )}
           </FormField>
+          <UsageFields control={control} register={register} errors={errors} />
+          <ExampleFields
+            name="examples"
+            legend={t('grammar.form.examples')}
+            control={control}
+            register={register}
+            errors={errors.examples}
+          />
         </FieldGroup>
-        <div className="border-t px-4 py-3 md:px-6">
+        {/* The form can be long, so saving stays in reach */}
+        <div className="sticky bottom-0 z-10 rounded-b-2xl border-t bg-card px-4 py-3 md:px-6">
           <p
             role="alert"
             className="mb-3 text-sm text-destructive empty:hidden"

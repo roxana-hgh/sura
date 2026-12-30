@@ -18,13 +18,8 @@ export function useGrammarActions() {
   return {
     /** Returns the id of the new topic */
     async addTopic(values: TopicValues) {
-      return createMockTopic({
-        ...topicFromValues(values),
-        usages: [],
-        examples: [],
-      })
+      return createMockTopic(topicFromValues(values))
     },
-    /** The uses and examples are not in the form yet, so they stay */
     async updateTopic(id: string, values: TopicValues) {
       updateMockTopic(id, topicFromValues(values))
     },
