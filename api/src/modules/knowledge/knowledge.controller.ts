@@ -1,7 +1,13 @@
 import type { Request } from 'express'
 import type { AuthResponse } from '../../middleware/require-auth.js'
-import { categorySchema, idSchema, itemSchema } from './knowledge.schema.js'
+import {
+  categorySchema,
+  idSchema,
+  itemSchema,
+  suggestionSchema,
+} from './knowledge.schema.js'
 import * as knowledge from './knowledge.service.js'
+import * as suggestions from './suggestion.service.js'
 
 // Reads and checks the request, calls the service and answers. parse() throws
 // on bad input, and the error handler turns that into a 400.
@@ -25,6 +31,11 @@ export async function deleteCategory(req: Request, res: AuthResponse) {
   const id = idSchema.parse(req.params.id)
   await knowledge.deleteCategory(res.locals.userId, id)
   res.status(204).end()
+}
+
+export async function suggestItem(req: Request, res: AuthResponse) {
+  const { term } = suggestionSchema.parse(req.body)
+  res.json(await suggestions.suggestItem(res.locals.userId, term))
 }
 
 export async function listItems(_req: Request, res: AuthResponse) {

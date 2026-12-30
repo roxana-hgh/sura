@@ -46,5 +46,8 @@ export const itemSchema = z.object({
     .transform((ids) => [...new Set(ids)]),
 })
 
+// Only the term is needed to ask for a suggestion
+export const suggestionSchema = itemSchema.pick({ term: true })
+
 export type CategoryInput = z.infer<typeof categorySchema>
 export type ItemInput = z.infer<typeof itemSchema>

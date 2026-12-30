@@ -12,6 +12,9 @@ knowledgeRouter.post('/categories', controller.createCategory)
 knowledgeRouter.put('/categories/:id', controller.updateCategory)
 knowledgeRouter.delete('/categories/:id', controller.deleteCategory)
 
+// Asks the AI, saves nothing
+knowledgeRouter.post('/suggestions', controller.suggestItem)
+
 knowledgeRouter.get('/items', controller.listItems)
 knowledgeRouter.post('/items', controller.createItem)
 knowledgeRouter.put('/items/:id', controller.updateItem)

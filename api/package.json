@@ -10,6 +10,7 @@
     "start": "node --env-file-if-exists=.env dist/server.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "ai:check": "node --env-file-if-exists=.env --import tsx src/ai/check.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
