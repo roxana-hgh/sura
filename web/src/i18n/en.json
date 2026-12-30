@@ -345,15 +345,23 @@
       "sort_other": "Sort {{count}} texts",
       "add": "Add something new"
     },
-    "profile": {
-      "label": "Your profile",
-      "learning": "Learning {{language}}",
-      "setLevel": "Set your level",
-      "level": "Level",
-      "streak_one": "day in a row",
-      "streak_other": "days in a row",
+    "stats": {
+      "saved": "My Knowledge",
+      "items_one": "item",
+      "items_other": "items",
+      "lastDays": "{{count}} new in {{days}} days",
+      "streak": "Streak",
+      "days_one": "day in a row",
+      "days_other": "days in a row",
       "active": "{{day}}: added something",
-      "inactive": "{{day}}: nothing added"
+      "inactive": "{{day}}: nothing added",
+      "level": "Level",
+      "setLevel": "Set your level",
+      "inbox": "Inbox",
+      "texts_one": "text to sort",
+      "texts_other": "texts to sort",
+      "oldest": "Oldest from {{date}}",
+      "inboxEmpty": "All sorted"
     },
     "due": {
       "title": "Ready to review"
@@ -365,13 +373,16 @@
     },
     "library": {
       "title": "Your library",
-      "total_one": "item saved",
-      "total_other": "items saved"
+      "empty": "Your biggest categories show up here."
     },
     "growth": {
       "title": "Your growth",
-      "total_one": "item added in the last {{days}} days",
-      "total_other": "items added in the last {{days}} days",
+      "total_one": "item in {{weeks}} weeks",
+      "total_other": "items in {{weeks}} weeks",
+      "label_one": "You added something on {{count}} day in the last {{weeks}} weeks",
+      "label_other": "You added something on {{count}} days in the last {{weeks}} weeks",
+      "less": "Less",
+      "more": "More",
       "day_one": "{{day}}: {{count}} item",
       "day_other": "{{day}}: {{count}} items"
     },

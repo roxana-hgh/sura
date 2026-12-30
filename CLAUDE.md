@@ -17,9 +17,9 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 ## Current status
 
-Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Capture bar (two modes, UI only, saving not connected), header (search, notifications, account menu), dark mode (Settings, Appearance), mobile layout, and Home (hero with the waving 3D Sura, profile card with level and streak, latest captures; the "Ready to review" box is hidden for now, `DueItems.tsx` is kept).
+Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Capture bar (two modes, UI only, saving not connected), header (search, notifications, account menu), dark mode (Settings, Appearance), mobile layout, and Home (see "Home dashboard" below; the "Ready to review" box is hidden for now, `DueItems.tsx` is kept).
 
-Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Better Auth on `/api/auth/*`, `/login`, `/register`, route guards (`RequireAuth`, `GuestOnly`), sign out, and the real name and email. Only the learning language still comes from `mocks/`. Protected endpoints use `middleware/require-auth.ts`; the user id comes only from the session, and every query filters by it.
+Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Better Auth on `/api/auth/*`, `/login`, `/register`, route guards (`RequireAuth`, `GuestOnly`), sign out, and the real name and email. Nothing on screen comes from `mocks/` anymore. Protected endpoints use `middleware/require-auth.ts`; the user id comes only from the session, and every query filters by it.
 
 Profile is done: Settings has a form for name, date of birth, gender and English level (the email is read-only, no avatar yet). These are `additionalFields` of Better Auth on `User`, saved with `authClient.updateUser` and returned with the session. `birthDate` is always a plain `"1995-03-21"` string outside Prisma. Home shows the real level.
 
@@ -29,7 +29,7 @@ AI, one step at a time. 1. Client in `api/src/ai/` (done). 2. `POST /api/knowled
 
 Inbox, one step at a time. 1. `Capture` model and `/api/captures`: list, create, delete; the text can never be changed (done). 2. Inbox mode, the Inbox page, and real captures on Home, in the sidebar, notifications and search (done). 3. Sorting a capture into My Knowledge with Sura or by hand: `POST /api/knowledge/items` with a `captureId` saves the item and sets `sortedAt` in one transaction, so the text leaves the Inbox but stays in the database, linked to the item (waiting for review).
 
-Home dashboard, one step at a time. 1. "Recently added" and "Your library" panels; a category there opens My Knowledge with it chosen (done). 2. "Word to revisit" and a hero button for a real task (Inbox or Quick Capture) instead of the mock review count, which is also gone from the sidebar and notifications until Review is built (done). 3. `createdAt` of items in the API, the "Your growth" chart and a real streak: both count the days with a new item, in the time zone of the user (done). 4. "Recent notes", then mobile, dark mode and empty states (waiting for review).
+Home dashboard, one step at a time. 1. "Recently added" and "Your library" panels; a category there opens My Knowledge with it chosen (done). 2. "Word to revisit" and a hero button for a real task (Inbox or Quick Capture) instead of the mock review count, which is also gone from the sidebar and notifications until Review is built (done). 3. `createdAt` of items in the API, the "Your growth" chart and a real streak: both count the days with a new item, in the time zone of the user (done; the chart is a heat map now). 4. "Recent notes", then mobile, dark mode and empty states (done). 5. New layout: no two rows after each other have the same shape (hero and word, four number tiles, heat map and recent items, three equal panels). The tiles replace the profile card, and "Your growth" is a heat map of 14 weeks (waiting for review).
 
 ## Technical decisions
 
@@ -151,7 +151,7 @@ Reference: a clean, dense analytics dashboard (screenshots the user shared). Its
 - Mobile: the sidebar collapses, the top row sticks. Filter chips stay on one row that scrolls sideways on every screen size, with the "New category" button fixed after them (icon only on phones).
 - Quick Capture is a floating input at the bottom of every page, on all screen sizes, except while a note is open. The burgundy "Quick capture" button in the desktop top row moves the cursor to it. It has two modes: "Sura" (default: AI prepares an item and shows it in a card above the bar, where the user saves, edits or discards it; Edit opens the form with the text of the AI) and "Inbox" (by hand: the text goes to the Inbox as written, without AI, and the user sorts it there). Asking Sura questions comes with the Companion.
 - Buttons, inputs and nav rows are pills; cards use `rounded-2xl`.
-- Type scale (px): 12 `text-xs`, 13 `text-sm` (body), 15 `text-section` (section titles), 16 `text-base` (typed text on iPhone and iPad only, so they do not zoom in), 18 `text-heading`, 22 `text-2xl` (page and hero titles), 32 `text-title` (login and register), 44 `text-display`. One `h1` per page.
+- Type scale (px): 12 `text-xs`, 13 `text-sm` (body), 15 `text-section` (section titles), 16 `text-base` (typed text on iPhone and iPad only, so they do not zoom in), 18 `text-heading`, 22 `text-2xl` (page and hero titles), 32 `text-title` (login and register, Home hero and its big numbers), 44 `text-display`. One `h1` per page.
 - Pages use a 12-column grid inside a `@container`; breakpoints follow the content width, not the screen.
 
 - Dark mode: `.dark` on `<html>`, chosen in Settings and saved in `localStorage` (`src/lib/theme.ts`); light is the default. Its colors are in `src/index.css`. Always use tokens, and `accent-foreground` (not `primary`) for burgundy text and icons, so both themes stay readable.

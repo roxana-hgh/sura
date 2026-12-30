@@ -6,7 +6,7 @@ import { focusQuickCapture } from '@/features/captures/lib/focus-quick-capture'
 import { cn } from '@/lib/utils'
 
 const className =
-  'relative mt-3.5 h-8 bg-card dark:bg-hero-foreground dark:text-background dark:hover:bg-hero-foreground/90 px-3.5 text-xs after:absolute after:-inset-1.5 text-foreground hover:bg-accent focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-hero'
+  'relative mt-3.5 h-8 @xl:mt-5 @xl:h-9 @xl:px-4 @xl:text-sm bg-card dark:bg-hero-foreground dark:text-background dark:hover:bg-hero-foreground/90 px-3.5 text-xs after:absolute after:-inset-1.5 text-foreground hover:bg-accent focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-hero'
 
 /** The next useful thing: empty the Inbox, or else save something new */
 export function HeroAction() {

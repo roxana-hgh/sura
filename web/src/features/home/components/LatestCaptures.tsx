@@ -23,18 +23,18 @@ export function LatestCaptures({ className }: Props) {
       className={className}
       action={<PanelLink to="/inbox">{t('home.latest.open')}</PanelLink>}
     >
-      <ul className="divide-y empty:hidden">
+      <ul className="-mb-2 empty:hidden">
         {captures?.slice(0, shown).map(({ id, text, createdAt }) => (
-          <li
-            key={id}
-            className="flex items-center justify-between gap-4 py-2.25 last:pb-0"
-          >
-            <p dir="auto" className="min-w-0 truncate text-sm">
+          <li key={id} className="py-2">
+            <p
+              dir="auto"
+              className="w-fit max-w-full truncate text-sm font-medium"
+            >
               {text}
             </p>
             <ShortDate
               value={createdAt}
-              className="shrink-0 text-xs text-muted-foreground"
+              className="block text-sm text-muted-foreground"
             />
           </li>
         ))}

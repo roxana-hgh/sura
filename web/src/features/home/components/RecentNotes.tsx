@@ -30,10 +30,13 @@ export function RecentNotes({ className }: Props) {
           <li key={id}>
             <Link
               to={`/notes/${id}`}
-              className="flex items-center justify-between gap-4 rounded-xl px-2.5 py-2.25 text-sm transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring active:bg-secondary"
+              className="block rounded-xl px-2.5 py-2 transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring active:bg-secondary"
             >
               {/* A note without a title is known by its first words */}
-              <span dir="auto" className="min-w-0 truncate">
+              <span
+                dir="auto"
+                className="block w-fit max-w-full truncate text-sm font-medium"
+              >
                 {title || preview || (
                   <span className="text-muted-foreground">
                     {t('notes.untitled')}
@@ -42,7 +45,7 @@ export function RecentNotes({ className }: Props) {
               </span>
               <ShortDate
                 value={updatedAt}
-                className="shrink-0 text-xs text-muted-foreground"
+                className="block text-sm text-muted-foreground"
               />
             </Link>
           </li>
