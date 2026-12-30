@@ -16,7 +16,8 @@ import {
   SidebarRail,
   useSidebar,
 } from '@/components/ui/sidebar'
-import { navCounts } from '@/mocks/navigation'
+import { useCaptures } from '@/features/captures/hooks/use-captures'
+import { dueItems } from '@/mocks/home'
 import {
   isInSection,
   navGroups,
@@ -24,12 +25,13 @@ import {
   type NavItem,
 } from './navigation'
 
-function NavLinkItem({ to, labelKey, icon: Icon }: NavItem) {
+type NavLinkItemProps = NavItem & { count?: number }
+
+function NavLinkItem({ to, labelKey, icon: Icon, count }: NavLinkItemProps) {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const { setOpenMobile } = useSidebar()
   const isActive = isInSection(to, pathname)
-  const count = navCounts[to]
 
   return (
     <SidebarMenuItem>
@@ -62,6 +64,10 @@ function NavLinkItem({ to, labelKey, icon: Icon }: NavItem) {
 
 export function AppSidebar() {
   const { t, i18n } = useTranslation()
+  const counts: Record<string, number | undefined> = {
+    '/inbox': useCaptures().data?.length,
+    '/review': dueItems.length,
+  }
 
   return (
     <Sidebar collapsible="icon" side={i18n.dir() === 'rtl' ? 'right' : 'left'}>
@@ -90,7 +96,11 @@ export function AppSidebar() {
             <SidebarGroupContent>
               <SidebarMenu className="gap-0.5">
                 {group.items.map((item) => (
-                  <NavLinkItem key={item.to} {...item} />
+                  <NavLinkItem
+                    key={item.to}
+                    {...item}
+                    count={counts[item.to]}
+                  />
                 ))}
               </SidebarMenu>
             </SidebarGroupContent>

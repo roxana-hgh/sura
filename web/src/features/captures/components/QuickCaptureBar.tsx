@@ -10,7 +10,10 @@ import { ArrowUp, Inbox, Sparkles, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useAddCapture } from '../hooks/use-captures'
+import { maxCaptureLength } from '../lib/captures-api'
 import { focusQuickCapture, quickCaptureId } from '../lib/focus-quick-capture'
+import { maxTermLength, toTerm } from '../lib/to-term'
 
 // Not needed until something is sent
 const SuggestionCard = lazy(() =>
@@ -20,7 +23,7 @@ const SuggestionCard = lazy(() =>
 )
 
 // sura: AI prepares an item, and the user confirms it. inbox: the text goes to
-// the Inbox as written, and the user sorts it there. Not connected yet.
+// the Inbox as written, and the user sorts it there.
 const modes = [
   { id: 'sura', icon: Sparkles },
   { id: 'inbox', icon: Inbox },
@@ -29,9 +32,6 @@ const modes = [
 /** How long "Saved" stays. Other messages wait for the user. */
 const savedMessageMs = 4000
 
-/** The longest term that the API accepts */
-const maxTermLength = 500
-
 // Floats at the bottom of every page. It lives in AppShell, so a draft
 // survives moving between pages.
 export function QuickCaptureBar() {
@@ -39,13 +39,19 @@ export function QuickCaptureBar() {
   const [draft, setDraft] = useState('')
   const [mode, setMode] = useState<(typeof modes)[number]['id']>('sura')
   const [status, setStatus] = useState<
-    'notConnected' | 'tooLong' | 'saved' | null
+    'tooLong' | 'saved' | 'savedToInbox' | 'inboxFailed' | null
   >(null)
+  const addCapture = useAddCapture()
+  // The last text that did not reach the Inbox. Trying again uses the same id:
+  // maybe only the answer got lost, and then nothing is saved twice.
+  const [unsent, setUnsent] = useState<{ id: string; text: string } | null>(
+    null,
+  )
   // The text that Sura is preparing, shown in the card above the bar
   const [term, setTerm] = useState<string | null>(null)
 
   useEffect(() => {
-    if (status !== 'saved') return
+    if (status !== 'saved' && status !== 'savedToInbox') return
     const timer = setTimeout(() => setStatus(null), savedMessageMs)
     return () => clearTimeout(timer)
   }, [status])
@@ -53,11 +59,31 @@ export function QuickCaptureBar() {
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!draft.trim()) return focusQuickCapture()
-    if (mode === 'inbox') return setStatus('notConnected')
-    const text = draft.trim()
+    if (mode === 'inbox') return saveToInbox()
+    const text = toTerm(draft)
     if (text.length > maxTermLength) return setStatus('tooLong')
     setStatus(null)
     setTerm(text)
+  }
+
+  function saveToInbox() {
+    if (addCapture.isPending) return
+    if (draft.length > maxCaptureLength) return setStatus('tooLong')
+    const capture =
+      unsent?.text === draft ? unsent : { id: crypto.randomUUID(), text: draft }
+    setStatus(null)
+    addCapture.mutate(capture, {
+      onSuccess: () => {
+        setUnsent(null)
+        // Maybe the next text is already there
+        setDraft((text) => (text === capture.text ? '' : text))
+        setStatus('savedToInbox')
+      },
+      onError: () => {
+        setUnsent(capture)
+        setStatus('inboxFailed')
+      },
+    })
   }
 
   // Enter sends, Shift+Enter adds a line. isComposing: Enter is still choosing
@@ -86,7 +112,7 @@ export function QuickCaptureBar() {
               onSaved={() => {
                 setTerm(null)
                 // Maybe the next text is already there
-                setDraft((text) => (text.trim() === term ? '' : text))
+                setDraft((text) => (toTerm(text) === term ? '' : text))
                 setStatus('saved')
                 focusQuickCapture()
               }}
@@ -104,7 +130,10 @@ export function QuickCaptureBar() {
             role="status"
             className="px-3 pt-2 pb-1 text-sm text-muted-foreground empty:hidden"
           >
-            {status && t(`capture.${status}`)}
+            {status &&
+              t(`capture.${status}`, {
+                max: mode === 'inbox' ? maxCaptureLength : maxTermLength,
+              })}
           </p>
           {status && (
             <Button

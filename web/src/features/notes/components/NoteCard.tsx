@@ -1,6 +1,7 @@
 import { Folder, Link2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { ShortDate } from '@/components/common/ShortDate'
 import type { NoteSummary } from '../lib/notes'
 
 type Props = {
@@ -11,9 +12,7 @@ type Props = {
 
 /** A click anywhere on the card opens the note. */
 export function NoteCard({ note, folderName }: Props) {
-  const { t, i18n } = useTranslation()
-  const date = new Date(note.updatedAt)
-  const isThisYear = date.getFullYear() === new Date().getFullYear()
+  const { t } = useTranslation()
 
   return (
     <article className="relative flex h-full min-h-32 min-w-0 flex-col rounded-2xl border bg-card p-4.5 transition-colors hover:border-muted-foreground/40 has-focus-visible:ring-2 has-focus-visible:ring-ring">
@@ -38,13 +37,7 @@ export function NoteCard({ note, folderName }: Props) {
         </p>
       )}
       <p className="mt-auto flex items-center gap-3 pt-4 text-xs text-muted-foreground">
-        <time dateTime={note.updatedAt} className="shrink-0">
-          {new Intl.DateTimeFormat(i18n.language, {
-            day: 'numeric',
-            month: 'short',
-            year: isThisYear ? undefined : 'numeric',
-          }).format(date)}
-        </time>
+        <ShortDate value={note.updatedAt} className="shrink-0" />
         {folderName && (
           <span className="flex min-w-0 items-center gap-1">
             <Folder aria-hidden="true" className="size-3.5 shrink-0" />

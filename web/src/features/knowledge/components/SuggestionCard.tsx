@@ -21,12 +21,14 @@ const NewItemSheet = lazy(() =>
 
 type Props = {
   term: string
+  /** How to save the item. By default it is only added to My Knowledge. */
+  onCreate?: (values: ItemValues) => Promise<void>
   onDiscard: () => void
   onSaved: () => void
 }
 
 /** Sura prepares an item. The user saves, edits or discards it. */
-export function SuggestionCard({ term, onDiscard, onSaved }: Props) {
+export function SuggestionCard({ term, onCreate, onDiscard, onSaved }: Props) {
   const { t } = useTranslation()
   const suggestion = useSuggestion(term)
   const knowledge = useKnowledge()
@@ -54,7 +56,7 @@ export function SuggestionCard({ term, onDiscard, onSaved }: Props) {
     : { ...emptyItemValues, term }
 
   async function add(newValues: ItemValues) {
-    await addItem(newValues)
+    await (onCreate ?? addItem)(newValues)
     onSaved()
   }
 

@@ -14,7 +14,8 @@ export async function getItems() {
   return (await api.get<KnowledgeItem[]>(items)).data
 }
 
-export async function createItem(input: ItemInput) {
+/** With a captureId, that text leaves the Inbox at the same moment */
+export async function createItem(input: ItemInput & { captureId?: string }) {
   return (await api.post<KnowledgeItem>(items, input)).data
 }
 

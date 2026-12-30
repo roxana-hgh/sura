@@ -8,18 +8,18 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
-import { latestCaptures } from '@/mocks/home'
+import { useCaptures } from '@/features/captures/hooks/use-captures'
 import { navItems } from './navigation'
 
 const isMac = /mac|iphone|ipad/i.test(navigator.userAgent)
 
-// Finds pages and the latest captures. Phase 3 replaces the captures with a
-// real search in the API.
+// Finds pages and texts in the Inbox. Knowledge and notes are not in it yet.
 export function SearchDialog() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const { data: captures = [] } = useCaptures()
 
   function changeOpen(next: boolean) {
     setOpen(next)
@@ -47,7 +47,7 @@ export function SearchDialog() {
       text: t(labelKey),
     })),
     // Captures only show up once there is something to look for
-    ...(term ? latestCaptures : []).map(({ id, text }) => ({
+    ...(term ? captures : []).map(({ id, text }) => ({
       key: id,
       to: '/inbox',
       icon: TextQuote,

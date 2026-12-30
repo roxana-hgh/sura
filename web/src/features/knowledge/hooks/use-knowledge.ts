@@ -10,6 +10,13 @@ function useKnowledgeKey() {
   return ['knowledge', useCurrentUser().id]
 }
 
+export function useCategories() {
+  return useQuery({
+    queryKey: [...useKnowledgeKey(), 'categories'],
+    queryFn: knowledgeApi.getCategories,
+  })
+}
+
 /** Loads the items and categories. */
 export function useKnowledge() {
   const key = useKnowledgeKey()
@@ -17,10 +24,7 @@ export function useKnowledge() {
     queryKey: [...key, 'items'],
     queryFn: knowledgeApi.getItems,
   })
-  const categories = useQuery({
-    queryKey: [...key, 'categories'],
-    queryFn: knowledgeApi.getCategories,
-  })
+  const categories = useCategories()
 
   return {
     items: items.data,
@@ -48,8 +52,10 @@ export function useKnowledgeActions() {
   })
 
   return {
-    async addItem(values: ItemValues) {
-      await run(() => knowledgeApi.createItem(itemFromValues(values)))
+    async addItem(values: ItemValues, captureId?: string) {
+      await run(() =>
+        knowledgeApi.createItem({ ...itemFromValues(values), captureId }),
+      )
     },
     async updateItem(id: string, values: ItemValues) {
       await run(() => knowledgeApi.updateItem(id, itemFromValues(values)))

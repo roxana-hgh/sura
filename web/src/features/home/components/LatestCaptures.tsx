@@ -1,14 +1,22 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Panel } from '@/components/common/Panel'
+import { ShortDate } from '@/components/common/ShortDate'
 import { buttonVariants } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
-import { latestCaptures } from '@/mocks/home'
+import { useCaptures } from '@/features/captures/hooks/use-captures'
+
+const shown = 4
 
 type Props = { className?: string }
 
 export function LatestCaptures({ className }: Props) {
   const { t } = useTranslation()
+  const { data: captures, isError } = useCaptures()
+
+  function message() {
+    if (captures) return captures.length === 0 ? t('inbox.empty') : null
+    return isError ? t('inbox.loadFailed') : t('common.loading')
+  }
 
   return (
     <Panel
@@ -26,26 +34,25 @@ export function LatestCaptures({ className }: Props) {
         </Link>
       }
     >
-      <ul className="divide-y">
-        {latestCaptures.map(({ id, text, status }) => (
+      <ul className="divide-y empty:hidden">
+        {captures?.slice(0, shown).map(({ id, text, createdAt }) => (
           <li
             key={id}
-            className="py-2.25 last:pb-0 @2xl:flex @2xl:items-center @2xl:justify-between @2xl:gap-6"
+            className="flex items-center justify-between gap-4 py-2.25 last:pb-0"
           >
-            <p lang="en" className="truncate text-sm">
+            <p dir="auto" className="min-w-0 truncate text-sm">
               {text}
             </p>
-            <p
-              className={cn(
-                'mt-0.5 shrink-0 text-xs text-muted-foreground @2xl:mt-0',
-                status === 'failed' && 'font-medium text-highlight',
-              )}
-            >
-              {t(`captureStatus.${status}`)}
-            </p>
+            <ShortDate
+              value={createdAt}
+              className="shrink-0 text-xs text-muted-foreground"
+            />
           </li>
         ))}
       </ul>
+      <p role="status" className="text-sm text-muted-foreground empty:hidden">
+        {message()}
+      </p>
     </Panel>
   )
 }

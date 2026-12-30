@@ -9,19 +9,17 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { dueItems, latestCaptures, type CaptureStatus } from '@/mocks/home'
-
-const countCaptures = (status: CaptureStatus) =>
-  latestCaptures.filter((capture) => capture.status === status).length
+import { useCaptures } from '@/features/captures/hooks/use-captures'
+import { dueItems } from '@/mocks/home'
 
 export function NotificationsMenu() {
   const { t } = useTranslation()
+  const captures = useCaptures().data ?? []
 
   const notifications = (
     [
       { id: 'due', to: '/review', count: dueItems.length },
-      { id: 'pending', to: '/inbox', count: countCaptures('pendingReview') },
-      { id: 'failed', to: '/inbox', count: countCaptures('failed') },
+      { id: 'inbox', to: '/inbox', count: captures.length },
     ] as const
   ).filter(({ count }) => count > 0)
 

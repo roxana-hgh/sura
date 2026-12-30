@@ -89,10 +89,8 @@
     "open_other": "Notifications, {{count}} new",
     "due_one": "{{count}} item is ready to review",
     "due_other": "{{count}} items are ready to review",
-    "pending_one": "{{count}} capture needs your review",
-    "pending_other": "{{count}} captures need your review",
-    "failed_one": "{{count}} capture failed",
-    "failed_other": "{{count}} captures failed",
+    "inbox_one": "{{count}} text in your Inbox",
+    "inbox_other": "{{count}} texts in your Inbox",
     "empty": "You are all caught up."
   },
   "account": {
@@ -118,9 +116,19 @@
         "hint": "Goes to your Inbox as written. You sort it there yourself."
       }
     },
-    "notConnected": "The Inbox is not connected yet. Your text stays here until you reload the page.",
-    "tooLong": "This text is too long. Use up to 500 characters.",
+    "savedToInbox": "Saved to your Inbox.",
+    "inboxFailed": "Could not save. Your text is still here, so you can send it again.",
+    "tooLong": "This text is too long. Use up to {{max}} characters.",
     "saved": "Saved to My Knowledge."
+  },
+  "inbox": {
+    "empty": "Your Inbox is empty. Choose Inbox in the bar below to save something for later.",
+    "loadFailed": "Could not load your Inbox. Check your connection and try again.",
+    "withSura": "Prepare with Sura",
+    "addMyself": "Add myself",
+    "tooLong": "Too long for one item. Use Add myself and shorten it to {{max}} characters.",
+    "deleteTitle": "Delete this text?",
+    "deleteDescription": "You cannot undo this."
   },
   "knowledge": {
     "search": "Search your knowledge",
@@ -359,7 +367,7 @@
   "pages": {
     "inbox": {
       "title": "Capture Inbox",
-      "description": "Everything you saved and want to learn."
+      "description": "Texts you saved for later, exactly as you wrote them."
     },
     "knowledge": {
       "title": "My Knowledge",
@@ -440,10 +448,5 @@
       "light": "Light",
       "dark": "Dark"
     }
-  },
-  "captureStatus": {
-    "pendingReview": "Needs your review",
-    "processing": "Processing",
-    "failed": "Failed, try again"
   }
 }
