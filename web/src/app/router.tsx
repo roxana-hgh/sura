@@ -95,6 +95,22 @@ export const router = createBrowserRouter([
                     }),
                   },
                   {
+                    path: '/grammar/new',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/grammar/pages/NewTopicPage')
+                      ).NewTopicPage,
+                    }),
+                  },
+                  {
+                    path: '/grammar/:topicId/edit',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/grammar/pages/EditTopicPage')
+                      ).EditTopicPage,
+                    }),
+                  },
+                  {
                     path: '/notes',
                     lazy: async () => ({
                       Component: (

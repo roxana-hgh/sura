@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useMatch } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import logoMark from '@/assets/brand/logo-mark.webp'
 import {
   Breadcrumb,
@@ -16,11 +16,12 @@ import { AccountMenu } from './AccountMenu'
 import { isInSection, navGroups, navItems } from './navigation'
 import { NotificationsMenu } from './NotificationsMenu'
 import { SearchDialog } from './SearchDialog'
+import { useIsWriting } from './use-is-writing'
 
 export function Topbar() {
   const { t } = useTranslation()
   const { pathname } = useLocation()
-  const isWriting = useMatch('/notes/:noteId') !== null
+  const isWriting = useIsWriting()
 
   const current = navItems.find((item) => isInSection(item.to, pathname))
   const group = navGroups.find((g) =>

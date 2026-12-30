@@ -1,21 +1,17 @@
 import type { CSSProperties } from 'react'
-import {
-  Outlet,
-  ScrollRestoration,
-  useMatch,
-  useNavigation,
-} from 'react-router'
+import { Outlet, ScrollRestoration, useNavigation } from 'react-router'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { QuickCaptureBar } from '@/features/captures/components/QuickCaptureBar'
 import { AppSidebar } from './AppSidebar'
 import { Topbar } from './Topbar'
+import { useIsWriting } from './use-is-writing'
 
 // The shadcn sidebar writes this cookie; reading it keeps the choice on reload
 const startsOpen = !document.cookie.includes('sidebar_state=false')
 
 export function AppShell() {
-  const isWriting = useMatch('/notes/:noteId') !== null
+  const isWriting = useIsWriting()
   const isLoading = useNavigation().state === 'loading'
 
   return (
@@ -37,7 +33,7 @@ export function AppShell() {
           >
             <Outlet />
           </div>
-          {/* A note needs the whole screen. Hidden, not removed: it keeps a draft */}
+          {/* Writing needs the whole screen. Hidden, not removed: it keeps a draft */}
           <div className={isWriting ? 'hidden' : 'contents'}>
             <QuickCaptureBar />
           </div>

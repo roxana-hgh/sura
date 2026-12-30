@@ -16,7 +16,12 @@
     "deleting": "Deleting...",
     "retry": "Try again",
     "saveFailed": "Could not save. Check your connection and try again.",
-    "deleteFailed": "Could not delete. Check your connection and try again."
+    "deleteFailed": "Could not delete. Check your connection and try again.",
+    "leave": {
+      "title": "Leave without saving?",
+      "stay": "Stay here",
+      "leave": "Leave"
+    }
   },
   "auth": {
     "session": {
@@ -257,7 +262,34 @@
     "missing": "This topic does not exist",
     "backToAll": "All grammar topics",
     "back": "Back",
-    "empty": "No grammar topics yet.",
+    "add": "Add topic",
+    "form": {
+      "newTitle": "New grammar topic",
+      "editTitle": "Edit grammar topic",
+      "title": "Title",
+      "titlePlaceholder": "Present perfect",
+      "titleRequired": "Give the topic a title.",
+      "summary": "Summary",
+      "summaryPlaceholder": "What it is for, in one line",
+      "add": "Add topic",
+      "tooLong": "This text is too long.",
+      "leaveDescription": "Your changes are not saved and will be lost."
+    },
+    "pattern": {
+      "hint": "For example subject + have / has + V3. The name of a row is optional.",
+      "label": "Name of row {{number}}",
+      "labelPlaceholder": "Name",
+      "pattern": "Structure of row {{number}}",
+      "patternPlaceholder": "Structure",
+      "required": "Write the structure too, or remove this row.",
+      "add": "Add row",
+      "remove": "Remove row {{number}}",
+      "sentenceTypes": "Affirmative, negative, question",
+      "affirmative": "Affirmative",
+      "negative": "Negative",
+      "question": "Question"
+    },
+    "empty": "No grammar topics yet. Use Add topic to write your first one.",
     "noMatch": "Nothing matches. Try another word, category or level."
   },
   "editor": {
@@ -351,12 +383,7 @@
       "link": "Link items",
       "title": "Linked items"
     },
-    "leave": {
-      "title": "Leave without saving?",
-      "description": "Your last changes could not be saved and will be lost.",
-      "stay": "Stay here",
-      "leave": "Leave"
-    }
+    "leaveDescription": "Your last changes could not be saved and will be lost."
   },
   "home": {
     "hero": {

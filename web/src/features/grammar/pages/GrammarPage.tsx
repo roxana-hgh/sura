@@ -1,32 +1,33 @@
 import { useState } from 'react'
-import { Search } from 'lucide-react'
+import { Plus, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { ChoiceChip } from '@/components/common/ChoiceChip'
 import { OptionalSelect } from '@/components/common/OptionalSelect'
 import { PageHeader } from '@/components/common/PageHeader'
 import { ScrollRow } from '@/components/common/ScrollRow'
+import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { categoryColorClasses } from '@/lib/category-colors'
 import { cefrLevels } from '@/lib/profile-options'
-import { grammarCategories, grammarTopics } from '@/mocks/grammar'
 import { GrammarCard } from '../components/GrammarCard'
+import { useGrammar } from '../hooks/use-grammar'
 import { matchesSearch, uncategorized } from '../lib/grammar'
 
 export function GrammarPage() {
   const { t } = useTranslation()
   const [query, setQuery] = useState('')
-  const topics = grammarTopics
-  const categories = grammarCategories
+  const { topics, categories } = useGrammar()
 
   // In the address, so going back from a topic keeps the same filters
   const [params, setParams] = useSearchParams()
   const chosen = params.get('category')
   const level = cefrLevels.find((name) => name === params.get('level')) ?? null
   const hasUncategorized = topics.some((topic) => topic.categoryId === null)
+  const category = categories.find(({ id }) => id === chosen)
   // "All" when the address has a category that does not exist
   const filter =
-    categories.find(({ id }) => id === chosen)?.id ??
+    category?.id ??
     (chosen === uncategorized && hasUncategorized ? uncategorized : null)
 
   function choose(name: 'category' | 'level', value: string | null) {
@@ -64,6 +65,23 @@ export function GrammarPage() {
       <PageHeader
         title={t('pages.grammar.title')}
         description={t('pages.grammar.description')}
+        action={
+          <Button
+            nativeButton={false}
+            render={
+              <Link
+                to={{
+                  pathname: '/grammar/new',
+                  // The new topic starts in the category that is open
+                  search: category ? `category=${category.id}` : '',
+                }}
+              />
+            }
+          >
+            <Plus aria-hidden="true" />
+            {t('grammar.add')}
+          </Button>
+        }
       />
 
       <div className="mt-3 flex gap-2 md:mt-5">

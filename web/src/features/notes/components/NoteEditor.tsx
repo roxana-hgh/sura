@@ -3,6 +3,7 @@ import { EditorContent, useEditor } from '@tiptap/react'
 import { ArrowLeft, Folder, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { LeaveDialog } from '@/components/common/LeaveDialog'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -17,7 +18,6 @@ import { useFolders } from '../hooks/use-notes'
 import { noteExtensions } from '../lib/note-extensions'
 import type { SaveStatus } from '../lib/note-saver'
 import type { Note } from '../lib/notes'
-import { LeaveDialog } from './LeaveDialog'
 import { NoteItems } from './NoteItems'
 import { NoteToolbar } from './NoteToolbar'
 
@@ -132,7 +132,11 @@ export function NoteEditor({ note, isNew }: Props) {
 
       {blocker.state === 'blocked' &&
         (status === 'failed' || status === 'tooLong') && (
-          <LeaveDialog onStay={blocker.reset} onLeave={blocker.proceed} />
+          <LeaveDialog
+            description={t('notes.leaveDescription')}
+            onStay={blocker.reset}
+            onLeave={blocker.proceed}
+          />
         )}
     </article>
   )

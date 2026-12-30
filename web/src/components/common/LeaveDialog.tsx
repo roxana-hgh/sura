@@ -10,27 +10,29 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 
-type Props = { onStay: () => void; onLeave: () => void }
+type Props = {
+  description: string
+  onStay: () => void
+  onLeave: () => void
+}
 
-/** Asks before the user leaves a note that could not be saved */
-export function LeaveDialog({ onStay, onLeave }: Props) {
+/** Asks before the user leaves a page with changes that are not saved */
+export function LeaveDialog({ description, onStay, onLeave }: Props) {
   const { t } = useTranslation()
 
   return (
     <AlertDialog open onOpenChange={(open) => !open && onStay()}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t('notes.leave.title')}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {t('notes.leave.description')}
-          </AlertDialogDescription>
+          <AlertDialogTitle>{t('common.leave.title')}</AlertDialogTitle>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel variant="ghost">
-            {t('notes.leave.stay')}
+            {t('common.leave.stay')}
           </AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={onLeave}>
-            {t('notes.leave.leave')}
+            {t('common.leave.leave')}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
