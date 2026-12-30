@@ -48,6 +48,7 @@ model User {
   noteFolders         NoteFolder[]
   notes               Note[]
   aiUsage             AiUsage[]
+  captures            Capture[]
 
   @@map("users")
 }
@@ -232,6 +233,19 @@ model Note {
   @@index([userId, updatedAt])
   @@index([folderId])
   @@map("notes")
+}
+
+// Something in the Inbox, waiting to be sorted. The text is stored exactly as
+// the user wrote it and never changes.
+model Capture {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  text      String
+  createdAt DateTime @default(now())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("captures")
 }
 
 // How many AI requests a user made on one day (UTC), for the daily limit.

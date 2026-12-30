@@ -1,6 +1,7 @@
 import express from 'express'
 import { errorHandler } from './middleware/error-handler.js'
 import { authRouter } from './modules/auth/auth.routes.js'
+import { capturesRouter } from './modules/captures/captures.routes.js'
 import { healthRouter } from './modules/health/health.routes.js'
 import { knowledgeRouter } from './modules/knowledge/knowledge.routes.js'
 import { notesRouter } from './modules/notes/notes.routes.js'
@@ -16,6 +17,7 @@ app.use(authRouter)
 // Enough for the longest note
 app.use(express.json({ limit: '1mb' }))
 app.use(healthRouter)
+app.use('/api/captures', capturesRouter)
 app.use('/api/knowledge', knowledgeRouter)
 app.use('/api/notes', notesRouter)
 
