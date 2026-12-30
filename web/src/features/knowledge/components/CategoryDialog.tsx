@@ -181,7 +181,7 @@ function CategoryForm({ category, categories, onSave, children }: FormProps) {
       </FormField>
 
       <FieldSet className="gap-0">
-        <FieldLegend variant="label">
+        <FieldLegend variant="label" className="px-3.5 md:px-4">
           {t('knowledge.category.color')}
         </FieldLegend>
         {/* One row: the full width on phones, side by side from sm */}

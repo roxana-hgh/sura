@@ -91,7 +91,10 @@ export function ItemForm({
           className="min-w-0 gap-1.5"
           aria-describedby="item-categories-note"
         >
-          <FieldLegend variant="label" className="mb-0 max-md:mb-1.5">
+          <FieldLegend
+            variant="label"
+            className="mb-0 px-3.5 max-md:mb-1.5 md:px-4"
+          >
             {t('knowledge.item.categories')}
           </FieldLegend>
           <div className="flex flex-wrap gap-1.5 md:gap-2">
@@ -106,7 +109,10 @@ export function ItemForm({
               />
             ))}
           </div>
-          <FieldDescription id="item-categories-note" className="text-xs">
+          <FieldDescription
+            id="item-categories-note"
+            className="px-3.5 text-xs md:px-4"
+          >
             {t('knowledge.item.categoriesHint')}
           </FieldDescription>
         </FieldSet>

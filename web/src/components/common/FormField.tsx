@@ -5,6 +5,7 @@ import {
   FieldError,
   FieldLabel,
 } from '@/components/ui/field'
+import { cn } from '@/lib/utils'
 
 type ControlProps = {
   id: string
@@ -21,6 +22,10 @@ type Props = {
   children: (props: ControlProps) => ReactNode
 }
 
+// The padding of Input, so the label and notes start where the typed text does.
+// At the edge of a pill they would look shifted outwards.
+const textInset = 'px-3.5 md:px-4'
+
 /** One labelled control of a form, made of the shadcn field parts. */
 export function FormField({ label, hint, error, children }: Props) {
   const id = useId()
@@ -28,7 +33,7 @@ export function FormField({ label, hint, error, children }: Props) {
 
   return (
     <Field className="gap-1.5">
-      <FieldLabel htmlFor={id} className="max-md:text-xs">
+      <FieldLabel htmlFor={id} className={cn('max-md:text-xs', textInset)}>
         {label}
       </FieldLabel>
       {children({
@@ -37,12 +42,12 @@ export function FormField({ label, hint, error, children }: Props) {
         'aria-describedby': error || hint ? noteId : undefined,
       })}
       {error ? (
-        <FieldError id={noteId} className="text-xs">
+        <FieldError id={noteId} className={cn('text-xs', textInset)}>
           {error}
         </FieldError>
       ) : (
         hint && (
-          <FieldDescription id={noteId} className="text-xs">
+          <FieldDescription id={noteId} className={cn('text-xs', textInset)}>
             {hint}
           </FieldDescription>
         )
