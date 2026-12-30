@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Navigate, Outlet, useLocation } from 'react-router'
-import logoMark from '@/assets/brand/logo-mark.webp'
+import { SplashScreen } from '@/components/common/SplashScreen'
 import { Button } from '@/components/ui/button'
 import { authClient } from '../lib/auth-client'
 
@@ -15,19 +15,7 @@ export function RequireAuth() {
 
   if (data) return <Outlet />
 
-  if (isPending) {
-    return (
-      <div role="status" className="grid min-h-svh place-items-center">
-        <span className="sr-only">{t('auth.session.checking')}</span>
-        {/* Appears only when the check is slow */}
-        <img
-          src={logoMark}
-          alt=""
-          className="size-12 animate-in object-contain delay-500 duration-300 fill-mode-both fade-in-0"
-        />
-      </div>
-    )
-  }
+  if (isPending) return <SplashScreen />
 
   // The API is unreachable, so we do not know if the user is signed in
   if (error) {
@@ -46,5 +34,11 @@ export function RequireAuth() {
     )
   }
 
-  return <Navigate to="/login" replace state={{ from: location }} />
+  return (
+    <>
+      {/* The login page may still have to load */}
+      <SplashScreen />
+      <Navigate to="/login" replace state={{ from: location }} />
+    </>
+  )
 }

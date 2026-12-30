@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { Outlet } from 'react-router'
+import { Outlet, useNavigation } from 'react-router'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { QuickCaptureBar } from '@/features/captures/components/QuickCaptureBar'
@@ -10,6 +10,8 @@ import { Topbar } from './Topbar'
 const startsOpen = !document.cookie.includes('sidebar_state=false')
 
 export function AppShell() {
+  const isLoading = useNavigation().state === 'loading'
+
   return (
     <TooltipProvider>
       <SidebarProvider
@@ -19,7 +21,12 @@ export function AppShell() {
         <AppSidebar />
         <SidebarInset className="min-w-0">
           <Topbar />
-          <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-3 md:px-8 md:py-6">
+          {/* The old page stays until the next one is loaded. It fades only when
+              that is slow */}
+          <div
+            aria-busy={isLoading}
+            className="mx-auto w-full max-w-6xl flex-1 px-4 py-3 transition-opacity aria-busy:opacity-50 aria-busy:delay-300 md:px-8 md:py-6"
+          >
             <Outlet />
           </div>
           <QuickCaptureBar />

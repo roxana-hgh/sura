@@ -23,7 +23,7 @@ Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Bette
 
 Profile is done: Settings has a form for name, date of birth, gender and English level (the email is read-only, no avatar yet). These are `additionalFields` of Better Auth on `User`, saved with `authClient.updateUser` and returned with the session. `birthDate` is always a plain `"1995-03-21"` string outside Prisma. Home shows the real level.
 
-Now (moved ahead of Capture Inbox): My Knowledge without AI, one step at a time. 1. List page with search and category filter, mock data (done). 2. Add form, and new categories with a name and a color (done). 3. Open, edit and delete items and categories (done). 4. `KnowledgeItem` and `KnowledgeCategory` models, and `/api/knowledge/items` and `/categories` (done). 5. Connect web to the API with TanStack Query and Axios, mock removed (waiting for review). 6. New item fields `type`, `partOfSpeech`, `pronunciation`, `level` under "More options" in the form, and `language` in the database only (done). 7. `KnowledgeExample` table (multi-line text, translation, note) instead of `examples String[]`, moving the existing examples (done). 8. Small rich text editor (Tiptap) and the `explanation` field (waiting for review). 9. Notes, with a full editor. AI starts only after these work. See "Knowledge flow".
+Now (moved ahead of Capture Inbox): My Knowledge without AI, one step at a time. 1. List page with search and category filter, mock data (done). 2. Add form, and new categories with a name and a color (done). 3. Open, edit and delete items and categories (done). 4. `KnowledgeItem` and `KnowledgeCategory` models, and `/api/knowledge/items` and `/categories` (done). 5. Connect web to the API with TanStack Query and Axios, mock removed (waiting for review). 6. New item fields `type`, `partOfSpeech`, `pronunciation`, `level` under "More options" in the form, and `language` in the database only (done). 7. `KnowledgeExample` table (multi-line text, translation, note) instead of `examples String[]`, moving the existing examples (done). 8. Small rich text editor (Tiptap) and the `explanation` field (done). 9. Notes, with a full editor. AI starts only after these work. See "Knowledge flow".
 
 ## Technical decisions
 
@@ -104,7 +104,7 @@ Both apps are split by feature:
 
 - Code used by one feature stays in that feature's folder. Move it to `components/common`, `lib` or `middleware` only when a second feature needs it.
 - Create a subfolder or file only when it has content; small modules do not need all four files.
-- Web: `app/router.tsx` only maps routes to feature pages. Use relative imports inside a feature and `@/` for everything outside it.
+- Web: `app/router.tsx` only maps routes to feature pages. Each page and layout loads with `lazy`, so it is a separate file in the build; `ErrorPage` shows when that fails. Use relative imports inside a feature and `@/` for everything outside it.
 - API: `app.ts` only mounts module routers. The `auth` module has no controller or service, because Better Auth provides them; its config is `modules/auth/auth.ts`.
 
 ## Knowledge flow

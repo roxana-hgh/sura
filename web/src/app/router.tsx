@@ -1,46 +1,120 @@
 import { createBrowserRouter } from 'react-router'
-import { AppShell } from '@/layouts/AppShell'
-import { AuthLayout } from '@/layouts/AuthLayout'
+import { SplashScreen } from '@/components/common/SplashScreen'
 import { GuestOnly } from '@/features/auth/components/GuestOnly'
 import { RequireAuth } from '@/features/auth/components/RequireAuth'
-import { LoginPage } from '@/features/auth/pages/LoginPage'
-import { RegisterPage } from '@/features/auth/pages/RegisterPage'
-import { CompanionPage } from '@/features/companion/pages/CompanionPage'
-import { HomePage } from '@/features/home/pages/HomePage'
-import { InboxPage } from '@/features/captures/pages/InboxPage'
-import { InsightsPage } from '@/features/insights/pages/InsightsPage'
-import { KnowledgePage } from '@/features/knowledge/pages/KnowledgePage'
+import { ErrorPage } from '@/layouts/ErrorPage'
 import { NotFoundPage } from '@/layouts/NotFoundPage'
-import { ReviewPage } from '@/features/review/pages/ReviewPage'
-import { SettingsPage } from '@/features/settings/pages/SettingsPage'
 
+// Every layout and page is its own file in the build, and the browser loads it
+// when the user first goes there. Never import a page directly here: that would
+// put it, and all its packages, into the first download again.
 export const router = createBrowserRouter([
   {
-    Component: GuestOnly,
+    // While the first page loads
+    HydrateFallback: SplashScreen,
+    // When a layout cannot be loaded
+    ErrorBoundary: ErrorPage,
     children: [
       {
-        Component: AuthLayout,
+        Component: GuestOnly,
         children: [
-          { path: '/login', Component: LoginPage },
-          { path: '/register', Component: RegisterPage },
+          {
+            lazy: async () => ({
+              Component: (await import('@/layouts/AuthLayout')).AuthLayout,
+            }),
+            children: [
+              {
+                path: '/login',
+                lazy: async () => ({
+                  Component: (await import('@/features/auth/pages/LoginPage'))
+                    .LoginPage,
+                }),
+              },
+              {
+                path: '/register',
+                lazy: async () => ({
+                  Component: (
+                    await import('@/features/auth/pages/RegisterPage')
+                  ).RegisterPage,
+                }),
+              },
+            ],
+          },
         ],
       },
-    ],
-  },
-  {
-    Component: RequireAuth,
-    children: [
       {
-        Component: AppShell,
+        Component: RequireAuth,
         children: [
-          { path: '/', Component: HomePage },
-          { path: '/inbox', Component: InboxPage },
-          { path: '/knowledge', Component: KnowledgePage },
-          { path: '/companion', Component: CompanionPage },
-          { path: '/review', Component: ReviewPage },
-          { path: '/insights', Component: InsightsPage },
-          { path: '/settings', Component: SettingsPage },
-          { path: '*', Component: NotFoundPage },
+          {
+            lazy: async () => ({
+              Component: (await import('@/layouts/AppShell')).AppShell,
+            }),
+            children: [
+              {
+                // When a page fails, the sidebar and header stay
+                ErrorBoundary: ErrorPage,
+                children: [
+                  {
+                    path: '/',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/home/pages/HomePage')
+                      ).HomePage,
+                    }),
+                  },
+                  {
+                    path: '/inbox',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/captures/pages/InboxPage')
+                      ).InboxPage,
+                    }),
+                  },
+                  {
+                    path: '/knowledge',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/knowledge/pages/KnowledgePage')
+                      ).KnowledgePage,
+                    }),
+                  },
+                  {
+                    path: '/companion',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/companion/pages/CompanionPage')
+                      ).CompanionPage,
+                    }),
+                  },
+                  {
+                    path: '/review',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/review/pages/ReviewPage')
+                      ).ReviewPage,
+                    }),
+                  },
+                  {
+                    path: '/insights',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/insights/pages/InsightsPage')
+                      ).InsightsPage,
+                    }),
+                  },
+                  {
+                    path: '/settings',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/settings/pages/SettingsPage')
+                      ).SettingsPage,
+                    }),
+                  },
+                  { path: '*', Component: NotFoundPage },
+                ],
+              },
+            ],
+          },
         ],
       },
     ],

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
+import { SplashScreen } from '@/components/common/SplashScreen'
 import { authClient } from '../lib/auth-client'
 
 /**
@@ -15,6 +16,14 @@ export function GuestOnly() {
   const [checked, setChecked] = useState(false)
   if (!isPending && !checked) setChecked(true)
 
-  if (data) return <Navigate to={location.state?.from ?? '/'} replace />
-  return checked ? <Outlet /> : null
+  if (data) {
+    return (
+      <>
+        {/* The app may still have to load */}
+        <SplashScreen />
+        <Navigate to={location.state?.from ?? '/'} replace />
+      </>
+    )
+  }
+  return checked ? <Outlet /> : <SplashScreen />
 }
