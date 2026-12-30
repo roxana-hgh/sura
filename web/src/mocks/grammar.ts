@@ -1,7 +1,9 @@
 import type {
   GrammarCategory,
-  GrammarTopicSummary,
+  GrammarExample,
+  GrammarTopic,
 } from '@/features/grammar/lib/grammar'
+import type { RichTextNode } from '@/lib/rich-text'
 
 // Temporary data, until the Grammar page is connected to the API.
 export const grammarCategories: GrammarCategory[] = [
@@ -11,7 +13,31 @@ export const grammarCategories: GrammarCategory[] = [
   { id: 'articles', name: 'Articles', color: 'teal' },
 ]
 
-export const grammarTopics: GrammarTopicSummary[] = [
+function example(
+  text: string,
+  details: Partial<GrammarExample> = {},
+): GrammarExample {
+  return { text, wrong: null, translation: null, note: null, ...details }
+}
+
+/** One paragraph */
+function richText(parts: (string | { bold: string })[]): RichTextNode {
+  return {
+    type: 'doc',
+    content: [
+      {
+        type: 'paragraph',
+        content: parts.map((part) =>
+          typeof part === 'string'
+            ? { type: 'text', text: part }
+            : { type: 'text', text: part.bold, marks: [{ type: 'bold' }] },
+        ),
+      },
+    ],
+  }
+}
+
+export const grammarTopics: GrammarTopic[] = [
   {
     id: 'present-perfect',
     title: 'Present perfect',
@@ -22,6 +48,52 @@ export const grammarTopics: GrammarTopicSummary[] = [
       { label: 'Affirmative', pattern: 'subject + have / has + V3' },
       { label: 'Negative', pattern: 'subject + have / has + not + V3' },
       { label: 'Question', pattern: 'have / has + subject + V3?' },
+    ],
+    explanation: richText([
+      'Use it when the result or the experience matters now, not the exact time. With a finished time such as ',
+      { bold: 'yesterday' },
+      ' or ',
+      { bold: 'in 2019' },
+      ', use the past simple.',
+    ]),
+    usages: [
+      {
+        title: 'Life experiences',
+        description:
+          'Something happened at some time in your life. When is not important.',
+        examples: [
+          example('I have been to Istanbul twice.', {
+            translation: 'من دو بار به استانبول رفته‌ام.',
+          }),
+          example('Have you ever eaten sushi?'),
+        ],
+      },
+      {
+        title: 'Recent events',
+        description: 'Often with just, already or yet.',
+        examples: [
+          example('She has just left the office.', {
+            note: '“Just” goes between have / has and the verb.',
+          }),
+        ],
+      },
+      {
+        title: 'Unfinished time',
+        description:
+          'It started in the past and is still true. Often with for or since.',
+        examples: [
+          example('I have lived here since 2020.', {
+            wrong: 'I live here since 2020.',
+            translation: 'از سال ۲۰۲۰ اینجا زندگی می‌کنم.',
+          }),
+        ],
+      },
+    ],
+    examples: [
+      example('I saw him yesterday.', {
+        wrong: 'I have seen him yesterday.',
+        note: '“Yesterday” is a finished time, so the past simple is needed.',
+      }),
     ],
   },
   {
@@ -34,6 +106,27 @@ export const grammarTopics: GrammarTopicSummary[] = [
       { label: 'If clause', pattern: 'if + past simple' },
       { label: 'Main clause', pattern: 'would + verb' },
     ],
+    explanation: richText([
+      'The past form does not mean the past here. It shows that the situation is not real.',
+    ]),
+    usages: [
+      {
+        title: 'Imaginary situations',
+        description: null,
+        examples: [
+          example('If I had more time, I would travel more.', {
+            wrong: 'If I would have more time, I would travel more.',
+            note: 'No “would” in the if clause.',
+          }),
+        ],
+      },
+      {
+        title: 'Advice',
+        description: 'With “If I were you”.',
+        examples: [example('If I were you, I would talk to her.')],
+      },
+    ],
+    examples: [],
   },
   {
     id: 'past-modals',
@@ -42,6 +135,13 @@ export const grammarTopics: GrammarTopicSummary[] = [
     level: 'B2',
     categoryId: 'modals',
     patterns: [{ label: null, pattern: 'modal + have + V3' }],
+    explanation: null,
+    usages: [],
+    examples: [
+      example('He must have forgotten. He is never late.'),
+      example('She might have missed the bus.'),
+      example('They can’t have seen us. It was too dark.'),
+    ],
   },
   {
     id: 'a-an-the',
@@ -50,6 +150,9 @@ export const grammarTopics: GrammarTopicSummary[] = [
     level: 'A2',
     categoryId: 'articles',
     patterns: [],
+    explanation: null,
+    usages: [],
+    examples: [],
   },
   {
     id: 'used-to',
@@ -61,6 +164,9 @@ export const grammarTopics: GrammarTopicSummary[] = [
       { label: 'Past habit', pattern: 'used to + verb' },
       { label: 'Familiar', pattern: 'be used to + noun / -ing' },
     ],
+    explanation: null,
+    usages: [],
+    examples: [],
   },
   // Only a title: everything else is optional
   {
@@ -70,5 +176,8 @@ export const grammarTopics: GrammarTopicSummary[] = [
     level: null,
     categoryId: null,
     patterns: [],
+    explanation: null,
+    usages: [],
+    examples: [],
   },
 ]

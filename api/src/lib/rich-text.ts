@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 // Checks the Tiptap documents of the two editors in the web app: the small one
-// (features/knowledge/components/RichText.tsx) and the full one of the notes
+// (components/common/RichText.tsx) and the full one of the notes
 // (features/notes/lib/note-extensions.ts). Other nodes and marks are refused,
 // and unknown attributes are dropped. A new tool there must be added here too.
 

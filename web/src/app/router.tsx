@@ -87,6 +87,14 @@ export const router = createBrowserRouter([
                     }),
                   },
                   {
+                    path: '/grammar/:topicId',
+                    lazy: async () => ({
+                      Component: (
+                        await import('@/features/grammar/pages/GrammarTopicPage')
+                      ).GrammarTopicPage,
+                    }),
+                  },
+                  {
                     path: '/notes',
                     lazy: async () => ({
                       Component: (

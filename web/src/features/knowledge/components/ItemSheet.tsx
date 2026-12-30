@@ -14,7 +14,7 @@ import { valuesFromItem, type ItemValues } from '../schemas/item.schema'
 import { CategoryTags } from '@/components/common/CategoryTags'
 import { ItemForm } from './ItemForm'
 import { ItemNotes } from './ItemNotes'
-import { RichTextView } from './RichText'
+import { RichTextView } from '@/components/common/RichText'
 
 type Props = {
   item: KnowledgeItem

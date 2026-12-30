@@ -1,5 +1,6 @@
 import type { CategoryColor } from '@/lib/category-colors'
 import type { CefrLevel } from '@/lib/profile-options'
+import type { RichTextNode } from '@/lib/rich-text'
 
 /** Made by the user, so the name is content and has no i18n key */
 export type GrammarCategory = {
@@ -26,6 +27,30 @@ export type GrammarTopicSummary = {
   /** A topic is in one category or none */
   categoryId: string | null
   patterns: GrammarPattern[]
+}
+
+export type GrammarExample = {
+  /** The correct sentence. Can have more than one line */
+  text: string
+  /** The same sentence with a common mistake */
+  wrong: string | null
+  /** In the user's own language */
+  translation: string | null
+  note: string | null
+}
+
+/** One situation where the topic is used, for example "Life experiences" */
+export type GrammarUsage = {
+  title: string
+  description: string | null
+  examples: GrammarExample[]
+}
+
+export type GrammarTopic = GrammarTopicSummary & {
+  explanation: RichTextNode | null
+  usages: GrammarUsage[]
+  /** Examples that belong to no usage */
+  examples: GrammarExample[]
 }
 
 export function matchesSearch(topic: GrammarTopicSummary, query: string) {

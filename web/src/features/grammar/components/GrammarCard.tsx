@@ -1,31 +1,30 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { CategoryTags } from '@/components/common/CategoryTags'
 import type { GrammarCategory, GrammarTopicSummary } from '../lib/grammar'
+import { LevelBadge } from './LevelBadge'
 
 type Props = { topic: GrammarTopicSummary; category?: GrammarCategory }
 
+/** A click anywhere on the card opens the topic. */
 export function GrammarCard({ topic, category }: Props) {
   const { t } = useTranslation()
   const { title, summary, level, patterns } = topic
 
   return (
-    <article className="flex h-full min-w-0 flex-col rounded-2xl border bg-card p-4.5">
+    <article className="relative flex h-full min-w-0 flex-col rounded-2xl border bg-card p-4.5 transition-colors hover:border-muted-foreground/40 has-focus-visible:ring-2 has-focus-visible:ring-ring">
       <div className="flex items-start justify-between gap-3">
-        <h2
-          dir="auto"
-          className="min-w-0 font-heading text-heading font-bold tracking-tight wrap-break-word"
-        >
-          {title}
-        </h2>
-        {level && (
-          <span
-            title={t(`levels.${level}`)}
-            className="mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-xs font-medium text-muted-foreground"
+        <h2 className="min-w-0 flex-1 font-heading text-heading font-bold tracking-tight wrap-break-word">
+          {/* after: stretches the link over the whole card */}
+          <Link
+            to={`/grammar/${topic.id}`}
+            dir="auto"
+            className="block outline-none after:absolute after:inset-0 after:rounded-2xl"
           >
-            <span className="sr-only">{t('grammar.level')} </span>
-            {level}
-          </span>
-        )}
+            {title}
+          </Link>
+        </h2>
+        {level && <LevelBadge level={level} />}
       </div>
       {summary && (
         <p

@@ -34,7 +34,10 @@ export function NotesPage() {
   const filter = folder?.id ?? (chosen === noFolder ? noFolder : null)
 
   function choose(next: string | null) {
-    setParams(next ? { folder: next } : {}, { replace: true })
+    setParams(next ? { folder: next } : {}, {
+      replace: true,
+      preventScrollReset: true,
+    })
   }
 
   const found = notes.data ?? []

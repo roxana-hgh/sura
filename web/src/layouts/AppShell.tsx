@@ -1,5 +1,10 @@
 import type { CSSProperties } from 'react'
-import { Outlet, useMatch, useNavigation } from 'react-router'
+import {
+  Outlet,
+  ScrollRestoration,
+  useMatch,
+  useNavigation,
+} from 'react-router'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { QuickCaptureBar } from '@/features/captures/components/QuickCaptureBar'
@@ -15,6 +20,8 @@ export function AppShell() {
 
   return (
     <TooltipProvider>
+      {/* A new page starts at the top, and going back returns to the old place */}
+      <ScrollRestoration />
       <SidebarProvider
         defaultOpen={startsOpen}
         style={{ '--sidebar-width': '15rem' } as CSSProperties}

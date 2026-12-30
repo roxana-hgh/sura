@@ -37,7 +37,7 @@ export function GrammarPage() {
         else next.delete(name)
         return next
       },
-      { replace: true },
+      { replace: true, preventScrollReset: true },
     )
   }
 

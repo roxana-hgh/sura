@@ -24,7 +24,7 @@ import {
   partsOfSpeech,
 } from '../lib/knowledge'
 import type { ItemValues } from '../schemas/item.schema'
-import { RichTextEditor } from './RichText'
+import { RichTextEditor } from '@/components/common/RichText'
 
 type Props = {
   control: Control<ItemValues>

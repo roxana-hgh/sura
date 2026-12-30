@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
 import { ArrowLeft, Folder, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useNavigate } from 'react-router'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import {
@@ -12,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { useGoBack } from '@/lib/use-go-back'
 import { useNoteSaver } from '../hooks/use-note-saver'
 import { useFolders } from '../hooks/use-notes'
 import { noteExtensions } from '../lib/note-extensions'
@@ -26,8 +26,7 @@ type Props = { note: Note; isNew: boolean }
 /** One open note. There is no save button: every change is saved by itself. */
 export function NoteEditor({ note, isNew }: Props) {
   const { t } = useTranslation()
-  const navigate = useNavigate()
-  const { key: locationKey } = useLocation()
+  const goBack = useGoBack('/notes')
   const { saver, status, blocker } = useNoteSaver(note, isNew)
   const [title, setTitle] = useState(note.title)
   const [folderId, setFolderId] = useState(note.folderId)
@@ -50,12 +49,6 @@ export function NoteEditor({ note, isNew }: Props) {
     onUpdate: ({ editor }) =>
       saver.change({ content: editor.isEmpty ? null : editor.getJSON() }),
   })
-
-  function goBack() {
-    // "default": this is the first page of the visit
-    if (locationKey === 'default') void navigate('/notes')
-    else void navigate(-1)
-  }
 
   return (
     <article className="mx-auto max-w-3xl">
