@@ -1,18 +1,24 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
 import { useGoBack } from '@/lib/use-go-back'
+import { TopicFallback } from '../components/TopicFallback'
 import { TopicForm } from '../components/TopicForm'
-import { useGrammar, useGrammarActions } from '../hooks/use-grammar'
+import { useCategories, useGrammarActions } from '../hooks/use-grammar'
 import { emptyTopicValues } from '../schemas/topic.schema'
 
 export function NewTopicPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const goBack = useGoBack('/grammar')
-  const { categories } = useGrammar()
+  const { data: categories, error, refetch } = useCategories()
   const actions = useGrammarActions()
-  // The category that was open in the list
   const [params] = useSearchParams()
+
+  if (!categories) {
+    return <TopicFallback error={error} onRetry={() => void refetch()} />
+  }
+
+  // The category that was open in the list
   const category = categories.find(({ id }) => id === params.get('category'))
 
   return (

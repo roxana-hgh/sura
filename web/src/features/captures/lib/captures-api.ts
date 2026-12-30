@@ -1,4 +1,4 @@
-import { api, errorStatus } from '@/lib/api'
+import { api, remove } from '@/lib/api'
 
 /** A text in the Inbox, exactly as the user wrote it */
 export type Capture = {
@@ -18,11 +18,6 @@ export async function createCapture(input: { id: string; text: string }) {
   return (await api.post<Capture>('/captures', input)).data
 }
 
-export async function deleteCapture(id: string) {
-  try {
-    await api.delete(`/captures/${id}`)
-  } catch (error) {
-    // Already deleted, for example in another tab: that is what we wanted
-    if (errorStatus(error) !== 404) throw error
-  }
+export function deleteCapture(id: string) {
+  return remove(`/captures/${id}`)
 }

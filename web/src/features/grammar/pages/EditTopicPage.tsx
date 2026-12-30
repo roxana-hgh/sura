@@ -1,31 +1,46 @@
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import { useGoBack } from '@/lib/use-go-back'
+import { TopicFallback } from '../components/TopicFallback'
 import { TopicForm } from '../components/TopicForm'
-import { TopicMissing } from '../components/TopicMissing'
-import { useGrammar, useGrammarActions } from '../hooks/use-grammar'
+import {
+  useCategories,
+  useGrammarActions,
+  useTopicToEdit,
+} from '../hooks/use-grammar'
 import { valuesFromTopic } from '../schemas/topic.schema'
 
 export function EditTopicPage() {
   const { t } = useTranslation()
   const { topicId = '' } = useParams()
   const goBack = useGoBack(`/grammar/${topicId}`)
-  const { topics, categories } = useGrammar()
+  const topic = useTopicToEdit(topicId)
+  const categories = useCategories()
   const actions = useGrammarActions()
-  const topic = topics.find(({ id }) => id === topicId)
 
-  if (!topic) return <TopicMissing />
+  // Data first: a failed reload in the background must not close the form
+  if (!topic.data || !categories.data) {
+    return (
+      <TopicFallback
+        error={topic.error ?? categories.error}
+        onRetry={() => {
+          if (topic.isError) void topic.refetch()
+          if (categories.isError) void categories.refetch()
+        }}
+      />
+    )
+  }
 
   return (
     <TopicForm
-      key={topic.id}
+      key={topicId}
       title={t('grammar.form.editTitle')}
-      categories={categories}
-      defaultValues={valuesFromTopic(topic)}
+      categories={categories.data}
+      defaultValues={valuesFromTopic(topic.data)}
       submitLabel={t('common.save')}
       onSubmit={async (values) => {
-        await actions.updateTopic(topic.id, values)
-        return topic.id
+        await actions.updateTopic(topicId, values)
+        return topicId
       }}
       onSaved={goBack}
       onCancel={goBack}

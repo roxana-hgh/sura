@@ -10,6 +10,7 @@ import { RichTextEditor } from '@/components/common/RichText'
 import { Button } from '@/components/ui/button'
 import { FieldGroup } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import { errorCode } from '@/lib/api'
 import { cefrLevels } from '@/lib/profile-options'
 import type { GrammarCategory } from '../lib/grammar'
 import { topicSchema, type TopicValues } from '../schemas/topic.schema'
@@ -45,12 +46,18 @@ export function TopicForm({
     control,
     handleSubmit,
     setError,
+    setValue,
     formState: { errors, isSubmitting, isDirty },
   } = useForm<TopicValues>({
     resolver: zodResolver(topicSchema),
     defaultValues,
   })
   const isSaved = useRef(false)
+
+  // A category can disappear while the form is open, for example when it is
+  // deleted in another tab
+  const existing = (id: string | null) =>
+    categories.some((category) => category.id === id) ? id : null
 
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
@@ -69,11 +76,19 @@ export function TopicForm({
 
   async function save(values: TopicValues) {
     try {
-      const id = await onSubmit(values)
+      const id = await onSubmit({
+        ...values,
+        categoryId: existing(values.categoryId),
+      })
       isSaved.current = true
       onSaved(id)
-    } catch {
-      setError('root', { type: 'failed' })
+    } catch (error) {
+      if (errorCode(error) === 'UNKNOWN_CATEGORY') {
+        setValue('categoryId', null)
+        setError('root', { type: 'category' })
+      } else {
+        setError('root', { type: 'failed' })
+      }
     }
   }
 
@@ -137,7 +152,7 @@ export function TopicForm({
                       className="md:h-9"
                       {...props}
                       emptyLabel={t('grammar.uncategorized')}
-                      value={field.value}
+                      value={existing(field.value)}
                       onChange={field.onChange}
                       options={categories.map(({ id, name }) => ({
                         value: id,
@@ -210,7 +225,12 @@ export function TopicForm({
             role="alert"
             className="mb-3 text-sm text-destructive empty:hidden"
           >
-            {errors.root && t('common.saveFailed')}
+            {errors.root &&
+              t(
+                errors.root.type === 'category'
+                  ? 'grammar.form.categoryGone'
+                  : 'common.saveFailed',
+              )}
           </p>
           <div className="flex justify-end gap-2">
             <Button variant="ghost" onClick={onCancel}>

@@ -260,6 +260,9 @@
     "correct": "Correct:",
     "noDetails": "This topic has no details yet.",
     "missing": "This topic does not exist",
+    "loading": "Loading your grammar",
+    "loadFailed": "Could not load your grammar. Check your connection and try again.",
+    "openFailed": "Could not open this page. Check your connection and try again.",
     "backToAll": "All grammar topics",
     "back": "Back",
     "add": "Add topic",
@@ -274,6 +277,7 @@
       "add": "Add topic",
       "examples": "More examples",
       "tooLong": "This text is too long.",
+      "categoryGone": "This category no longer exists. Choose another one, or save again without a category.",
       "leaveDescription": "Your changes are not saved and will be lost."
     },
     "pattern": {

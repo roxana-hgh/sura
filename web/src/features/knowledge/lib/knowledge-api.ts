@@ -1,4 +1,4 @@
-import { api, errorStatus } from '@/lib/api'
+import { api, remove } from '@/lib/api'
 import type { CategoryValues } from '@/lib/category.schema'
 import type { KnowledgeCategory, KnowledgeItem } from './knowledge'
 
@@ -51,13 +51,4 @@ export async function updateCategory(id: string, input: CategoryValues) {
 
 export function deleteCategory(id: string) {
   return remove(`${categories}/${id}`)
-}
-
-async function remove(path: string) {
-  try {
-    await api.delete(path)
-  } catch (error) {
-    // Already deleted, for example in another tab: that is what we wanted
-    if (errorStatus(error) !== 404) throw error
-  }
 }

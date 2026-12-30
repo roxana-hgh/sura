@@ -1,4 +1,4 @@
-import { api, errorStatus } from '@/lib/api'
+import { api, remove } from '@/lib/api'
 import type { FolderValues } from '../schemas/folder.schema'
 import type { Note, NoteChanges, NoteFolder, NoteSummary } from './notes'
 
@@ -37,13 +37,4 @@ export async function updateFolder(id: string, input: FolderValues) {
 
 export function deleteFolder(id: string) {
   return remove(`/notes/folders/${id}`)
-}
-
-async function remove(path: string) {
-  try {
-    await api.delete(path)
-  } catch (error) {
-    // Already deleted, for example in another tab: that is what we wanted
-    if (errorStatus(error) !== 404) throw error
-  }
 }

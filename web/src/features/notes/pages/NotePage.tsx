@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { errorStatus } from '@/lib/api'
+import { isMissing } from '@/lib/api'
 import { NoteEditor } from '../components/NoteEditor'
 import { useNote } from '../hooks/use-note'
 
@@ -15,15 +15,13 @@ export function NotePage() {
   if (data) return <NoteEditor key={noteId} {...data} />
 
   if (error) {
-    const status = errorStatus(error)
-    // 400: the id in the address is not a real one
-    const isMissing = status === 404 || status === 400
+    const missing = isMissing(error)
     return (
       <div role="alert" className="px-5 py-24 text-center">
         <h1 className="mb-5 font-heading text-2xl font-semibold tracking-tight text-balance">
-          {t(isMissing ? 'notes.missing' : 'notes.openFailed')}
+          {t(missing ? 'notes.missing' : 'notes.openFailed')}
         </h1>
-        {isMissing ? (
+        {missing ? (
           <Button size="lg" nativeButton={false} render={<Link to="/notes" />}>
             {t('notes.backToAll')}
           </Button>

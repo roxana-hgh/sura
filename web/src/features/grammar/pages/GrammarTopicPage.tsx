@@ -4,23 +4,31 @@ import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { Button } from '@/components/ui/button'
+import { isMissing } from '@/lib/api'
 import { useGoBack } from '@/lib/use-go-back'
 import { GrammarTopicView } from '../components/GrammarTopicView'
-import { TopicMissing } from '../components/TopicMissing'
-import { useGrammar, useGrammarActions } from '../hooks/use-grammar'
+import { TopicFallback } from '../components/TopicFallback'
+import {
+  useCategories,
+  useGrammarActions,
+  useTopic,
+} from '../hooks/use-grammar'
 
 export function GrammarTopicPage() {
   const { t } = useTranslation()
-  const { topicId } = useParams()
+  const { topicId = '' } = useParams()
   const goBack = useGoBack('/grammar')
-  const { topics, categories } = useGrammar()
+  const { data: topic, error, refetch } = useTopic(topicId)
+  const { data: categories = [] } = useCategories()
   const actions = useGrammarActions()
   const [deletedId, setDeletedId] = useState<string | null>(null)
-  const topic = topics.find(({ id }) => id === topicId)
 
   // Nothing for the moment before the list opens, not "does not exist"
   if (topicId === deletedId) return null
-  if (!topic) return <TopicMissing />
+  // Missing, also when an old copy is still here: deleted in another tab
+  if (!topic || isMissing(error)) {
+    return <TopicFallback error={error} onRetry={() => void refetch()} />
+  }
 
   return (
     <div className="mx-auto max-w-3xl">
