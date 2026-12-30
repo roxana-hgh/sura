@@ -66,7 +66,7 @@ export function SearchDialog() {
     <Dialog open={open} onOpenChange={changeOpen}>
       <DialogTrigger
         aria-label={t('search.label')}
-        className="flex size-11 items-center justify-center gap-2 rounded-full text-sm text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring md:size-9 lg:h-9 lg:w-64 lg:justify-start lg:border lg:bg-card lg:ps-3 lg:pe-1.5"
+        className="flex size-9 items-center justify-center gap-2 rounded-full text-sm text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring lg:h-9 lg:w-64 lg:justify-start lg:border lg:bg-card lg:ps-3 lg:pe-1.5"
       >
         <Search aria-hidden="true" className="size-4.5 shrink-0 lg:size-4" />
         <span className="max-lg:hidden">{t('search.placeholder')}</span>
@@ -97,7 +97,7 @@ export function SearchDialog() {
             placeholder={t('search.placeholder')}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm"
+            className="h-11 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground md:h-12"
           />
         </form>
         <ul className="max-h-80 overflow-y-auto p-2">
@@ -106,7 +106,7 @@ export function SearchDialog() {
               <Link
                 to={to}
                 onClick={() => setOpen(false)}
-                className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm outline-none hover:bg-muted focus-visible:bg-accent focus-visible:text-accent-foreground md:min-h-9"
+                className="flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm outline-none hover:bg-muted focus-visible:bg-accent focus-visible:text-accent-foreground md:min-h-9"
               >
                 <Icon
                   aria-hidden="true"

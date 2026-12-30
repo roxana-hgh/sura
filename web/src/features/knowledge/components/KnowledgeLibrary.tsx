@@ -16,9 +16,9 @@ import {
   type KnowledgeItem,
 } from '../lib/knowledge'
 
-// Round and icon-only on phones, with a touch area of 44px
+// Round and icon-only on phones, with a touch area of 40px
 const smallAction =
-  'relative text-muted-foreground max-md:size-9 max-md:px-0 max-md:after:absolute max-md:after:-inset-1'
+  'relative text-muted-foreground max-md:size-8 max-md:px-0 max-md:after:absolute max-md:after:-inset-1'
 
 type Props = { items: KnowledgeItem[]; categories: KnowledgeCategory[] }
 
@@ -87,7 +87,7 @@ export function KnowledgeLibrary({ items, categories }: Props) {
           placeholder={t('knowledge.search')}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          className="h-11 bg-card px-10.5 dark:bg-card"
+          className="bg-card md:h-11 px-10.5 dark:bg-card"
         />
       </div>
 

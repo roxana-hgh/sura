@@ -31,7 +31,7 @@ function NavLinkItem({ to, labelKey, icon: Icon }: NavItem) {
       <SidebarMenuButton
         isActive={isActive}
         tooltip={t(labelKey)}
-        className="group/link h-11 rounded-full md:h-8 text-muted-foreground active:scale-[0.98] data-active:font-semibold"
+        className="group/link h-10 rounded-full md:h-8 text-muted-foreground active:scale-[0.98] data-active:font-semibold"
         render={
           <Link
             to={to}
@@ -47,7 +47,7 @@ function NavLinkItem({ to, labelKey, icon: Icon }: NavItem) {
         <span>{t(labelKey)}</span>
       </SidebarMenuButton>
       {count ? (
-        <SidebarMenuBadge className="top-3! end-2 md:top-1.5! rounded-full bg-muted px-1.5 text-muted-foreground peer-data-active/menu-button:bg-card">
+        <SidebarMenuBadge className="top-2.5! end-2 md:top-1.5! rounded-full bg-muted px-1.5 text-muted-foreground peer-data-active/menu-button:bg-card">
           {count}
         </SidebarMenuBadge>
       ) : null}

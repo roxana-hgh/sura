@@ -64,16 +64,11 @@ export function ConfirmDialog({
           {status === 'failed' && t('common.deleteFailed')}
         </p>
         <AlertDialogFooter>
-          <AlertDialogCancel
-            variant="ghost"
-            className="max-md:h-11"
-            disabled={busy}
-          >
+          <AlertDialogCancel variant="ghost" disabled={busy}>
             {t('common.cancel')}
           </AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
-            className="max-md:h-11"
             disabled={busy}
             onClick={confirm}
           >

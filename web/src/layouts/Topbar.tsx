@@ -28,7 +28,7 @@ export function Topbar() {
     <header className="sticky top-0 z-30 flex h-14 items-center gap-1 border-b bg-background/90 px-2 backdrop-blur-md md:gap-2 md:px-4">
       <SidebarTrigger
         aria-label={t('nav.toggle')}
-        className="size-11 text-muted-foreground md:size-9"
+        className="size-9 text-muted-foreground"
       />
       {/* On phones the sidebar is hidden, so the brand moves here */}
       <Link
@@ -55,7 +55,7 @@ export function Topbar() {
           </BreadcrumbList>
         </Breadcrumb>
       ) : null}
-      <div className="ms-auto flex items-center md:gap-1.5">
+      <div className="ms-auto flex items-center gap-0.5 md:gap-1.5">
         <SearchDialog />
         {/* Not on phones: there the bar itself is always in reach */}
         <Button onClick={focusQuickCapture} className="h-8 max-md:hidden">

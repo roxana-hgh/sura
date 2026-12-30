@@ -13,7 +13,7 @@ import {
 import { useCurrentUser } from '@/features/auth/hooks/use-current-user'
 import { authClient } from '@/features/auth/lib/auth-client'
 
-const itemClass = 'min-h-11 gap-2.5 rounded-xl px-2.5 md:min-h-9'
+const itemClass = 'min-h-10 gap-2.5 rounded-xl px-2.5 md:min-h-9'
 
 export function AccountMenu() {
   const { t } = useTranslation()
@@ -34,7 +34,7 @@ export function AccountMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t('account.open')}
-        className="grid size-11 place-items-center rounded-full outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted md:size-9"
+        className="grid size-9 place-items-center rounded-full outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted"
       >
         <UserAvatar name={user.name} className="size-7 text-xs" />
       </DropdownMenuTrigger>

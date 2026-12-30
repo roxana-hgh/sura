@@ -21,7 +21,7 @@ export function KnowledgePage() {
         description={t('pages.knowledge.description')}
         action={
           // Holds the place of the real button
-          <Button disabled className="max-md:h-11">
+          <Button disabled>
             <Plus aria-hidden="true" />
             {t('knowledge.item.add')}
           </Button>
@@ -32,9 +32,7 @@ export function KnowledgePage() {
           <p className="mb-4 text-sm text-muted-foreground">
             {t('knowledge.loadFailed')}
           </p>
-          <Button className="max-md:h-11" onClick={retry}>
-            {t('common.retry')}
-          </Button>
+          <Button onClick={retry}>{t('common.retry')}</Button>
         </div>
       ) : (
         <KnowledgeSkeleton />
@@ -53,8 +51,8 @@ function KnowledgeSkeleton() {
       className="mt-3 animate-in delay-300 duration-300 fill-mode-both fade-in-0 md:mt-5"
     >
       <span className="sr-only">{t('knowledge.loading')}</span>
-      <Skeleton className="h-11 rounded-full" />
-      <Skeleton className="mt-3 h-9 w-3/4 rounded-full" />
+      <Skeleton className="h-10 rounded-full md:h-11" />
+      <Skeleton className="mt-3 h-8 w-3/4 rounded-full md:h-9" />
       <div className="mt-4 grid gap-3.5 md:mt-6 @xl:grid-cols-2 @4xl:grid-cols-3">
         {[1, 2, 3].map((key) => (
           <Skeleton key={key} className="h-48 rounded-2xl" />

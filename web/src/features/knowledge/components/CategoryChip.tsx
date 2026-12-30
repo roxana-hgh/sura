@@ -14,12 +14,12 @@ type Props = Omit<ComponentProps<'input'>, 'type' | 'color'> & {
 }
 
 /**
- * A radio button or checkbox that looks like a chip. It looks 36px high, but
- * after: makes the touch area 44px.
+ * A radio button or checkbox that looks like a chip. after: makes the
+ * touch area 8px higher than it looks.
  */
 export function CategoryChip({ type, label, color, count, ...props }: Props) {
   return (
-    <label className="relative flex h-9 max-w-60 shrink-0 cursor-pointer items-center gap-2 rounded-full border bg-card px-3.5 text-sm font-medium select-none after:absolute after:inset-x-0 after:-inset-y-1 hover:bg-muted has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background md:px-4">
+    <label className="relative flex h-8 max-w-60 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border bg-card px-3 text-xs font-medium select-none after:absolute after:inset-x-0 after:-inset-y-1 hover:bg-muted has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background md:h-9 md:gap-2 md:px-4 md:text-sm">
       <input type={type} className="sr-only" {...props} />
       {color && (
         <span

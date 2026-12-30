@@ -32,13 +32,13 @@ export function AddItemSheet({
   return (
     // A click outside does not close it, so a half-written item is not lost
     <Sheet open={open} onOpenChange={setOpen} disablePointerDismissal>
-      <SheetTrigger render={<Button className="max-md:h-11" />}>
+      <SheetTrigger render={<Button />}>
         <Plus aria-hidden="true" />
         {t('knowledge.item.add')}
       </SheetTrigger>
       <SheetContent className="gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md">
-        <SheetHeader className="border-b px-5 pe-12">
-          <SheetTitle className="text-heading font-semibold tracking-tight">
+        <SheetHeader className="border-b pe-12 md:ps-5">
+          <SheetTitle className="text-heading max-md:text-base font-semibold tracking-tight">
             {t('knowledge.item.title')}
           </SheetTitle>
         </SheetHeader>

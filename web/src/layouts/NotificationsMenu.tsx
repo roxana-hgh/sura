@@ -29,13 +29,13 @@ export function NotificationsMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t('notifications.open', { count: notifications.length })}
-        className="relative grid size-11 place-items-center rounded-full text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted md:size-9"
+        className="relative grid size-9 place-items-center rounded-full text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted"
       >
         <Bell aria-hidden="true" className="size-4.5" />
         {notifications.length > 0 ? (
           <span
             aria-hidden="true"
-            className="absolute end-1.5 top-1.5 grid size-4 place-items-center rounded-full bg-highlight text-[0.625rem] leading-none font-semibold text-highlight-foreground ring-2 ring-background md:end-0.5 md:top-0.5"
+            className="absolute end-0.5 top-0.5 grid size-4 place-items-center rounded-full bg-highlight text-[0.625rem] leading-none font-semibold text-highlight-foreground ring-2 ring-background"
           >
             {notifications.length}
           </span>
@@ -53,7 +53,7 @@ export function NotificationsMenu() {
           {notifications.map(({ id, to, count }) => (
             <DropdownMenuItem
               key={id}
-              className="min-h-11 rounded-xl px-2.5 md:min-h-9"
+              className="min-h-10 rounded-xl px-2.5 md:min-h-9"
               render={<Link to={to} />}
             >
               {t(`notifications.${id}`, { count })}

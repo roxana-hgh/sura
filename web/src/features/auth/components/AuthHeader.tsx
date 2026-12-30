@@ -7,7 +7,7 @@ export function AuthHeader({ title, description }: Props) {
   return (
     <div className="mb-6 flex items-end justify-between gap-4 lg:mb-7">
       <div className="min-w-0">
-        <h1 className="font-heading text-title font-semibold tracking-tight text-balance">
+        <h1 className="font-heading text-title max-md:text-2xl font-semibold tracking-tight text-balance">
           {title}
         </h1>
         <p className="mt-2 text-sm text-pretty text-muted-foreground">

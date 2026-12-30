@@ -57,7 +57,7 @@ export function CategoryDialog({
       {/* Near the top, so the phone keyboard does not cover it */}
       <DialogContent
         showCloseButton={false}
-        className="top-[12vh] translate-y-0"
+        className="top-[12vh] translate-y-0 max-md:gap-3 max-md:p-4"
       >
         <DialogHeader>
           <DialogTitle>
@@ -78,7 +78,7 @@ export function CategoryDialog({
               trigger={
                 <Button
                   variant="ghost"
-                  className="-ms-3 me-auto text-destructive hover:text-destructive max-md:h-11"
+                  className="-ms-3 me-auto text-destructive hover:text-destructive max-md:px-3"
                 >
                   {t('common.delete')}
                 </Button>
@@ -156,7 +156,7 @@ function CategoryForm({ category, categories, onSave, children }: FormProps) {
     <form
       noValidate
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-5"
+      className="flex flex-col gap-4 md:gap-5"
     >
       <FormField
         label={t('knowledge.category.name')}
@@ -173,7 +173,7 @@ function CategoryForm({ category, categories, onSave, children }: FormProps) {
           <Input
             dir="auto"
             autoComplete="off"
-            className="h-11 pointer-coarse:text-base"
+            className="md:h-11"
             {...props}
             {...register('name')}
           />
@@ -184,12 +184,13 @@ function CategoryForm({ category, categories, onSave, children }: FormProps) {
         <FieldLegend variant="label">
           {t('knowledge.category.color')}
         </FieldLegend>
-        <div className="-ms-1.5 grid w-fit grid-cols-4 sm:grid-cols-8">
+        {/* One row: the full width on phones, side by side from sm */}
+        <div className="-mx-1.5 grid grid-cols-8 sm:me-0 sm:w-fit">
           {categoryColors.map((color) => (
             <label
               key={color}
               title={t(`knowledge.colors.${color}`)}
-              className="relative grid size-11 cursor-pointer place-items-center sm:size-10"
+              className="relative grid h-9 cursor-pointer place-items-center sm:size-10"
             >
               <input
                 type="radio"
@@ -200,7 +201,7 @@ function CategoryForm({ category, categories, onSave, children }: FormProps) {
               />
               <span
                 className={cn(
-                  'size-7 rounded-full ring-offset-2 ring-offset-popover peer-checked:ring-2 peer-checked:ring-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-5 peer-focus-visible:outline-ring',
+                  'size-6 rounded-full sm:size-7 ring-offset-2 ring-offset-popover peer-checked:ring-2 peer-checked:ring-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-5 peer-focus-visible:outline-ring',
                   categoryColorClasses[color].dot,
                 )}
               />
@@ -215,11 +216,11 @@ function CategoryForm({ category, categories, onSave, children }: FormProps) {
       <DialogFooter>
         {children}
         <DialogClose
-          render={<Button variant="ghost" className="max-md:h-11" />}
+          render={<Button variant="ghost" className="max-md:px-3" />}
         >
           {t('common.cancel')}
         </DialogClose>
-        <Button type="submit" className="max-md:h-11" disabled={isSubmitting}>
+        <Button type="submit" disabled={isSubmitting}>
           {isSubmitting
             ? t('common.saving')
             : t(category ? 'common.save' : 'knowledge.category.submit')}

@@ -204,4 +204,19 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+  /* Tailwind 4 leaves buttons with the default arrow */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+/* iPhone and iPad zoom the page in when a focused field has text below 16px.
+   Only their browsers support this property. Outside the layers, so it wins
+   over the text-* classes */
+@supports (-webkit-touch-callout: none) {
+  input,
+  textarea {
+    font-size: 1rem;
+  }
 }

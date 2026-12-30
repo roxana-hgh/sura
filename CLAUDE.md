@@ -135,7 +135,7 @@ Reference: a clean, dense analytics dashboard (screenshots the user shared). Its
 - Mobile: the sidebar collapses, the top row sticks. Filter chips stay on one row that scrolls sideways on every screen size, with the "New category" button fixed after them (icon only on phones).
 - Quick Capture is a floating input at the bottom of every page, on all screen sizes. The burgundy "Quick capture" button in the desktop top row moves the cursor to it. It has two modes: "Ask" (default, talk to Sura, who can also save items) and "Capture" (goes to the Inbox as written, sorted later).
 - Buttons, inputs and nav rows are pills; cards use `rounded-2xl`.
-- Type scale (px): 12 `text-xs`, 13 `text-sm` (body), 15 `text-section` (section titles), 16 `text-base` (inputs on phones), 18 `text-heading`, 22 `text-2xl` (page and hero titles), 32 `text-title` (login and register), 44 `text-display`. One `h1` per page.
+- Type scale (px): 12 `text-xs`, 13 `text-sm` (body), 15 `text-section` (section titles), 16 `text-base` (typed text on iPhone and iPad only, so they do not zoom in), 18 `text-heading`, 22 `text-2xl` (page and hero titles), 32 `text-title` (login and register), 44 `text-display`. One `h1` per page.
 - Pages use a 12-column grid inside a `@container`; breakpoints follow the content width, not the screen.
 
 - Dark mode: `.dark` on `<html>`, chosen in Settings and saved in `localStorage` (`src/lib/theme.ts`); light is the default. Its colors are in `src/index.css`. Always use tokens, and `accent-foreground` (not `primary`) for burgundy text and icons, so both themes stay readable.

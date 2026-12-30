@@ -19,7 +19,7 @@ export function LatestCaptures({ className }: Props) {
           to="/inbox"
           className={buttonVariants({
             variant: 'ghost',
-            className: '-my-2 -me-4 text-muted-foreground max-md:h-11',
+            className: '-my-2 -me-4 text-muted-foreground',
           })}
         >
           {t('home.latest.open')}

@@ -37,10 +37,10 @@ export function QuickCaptureBar() {
   }
 
   return (
-    <div className="pointer-events-none sticky bottom-0 z-20 bg-linear-to-t from-background via-background/80 to-transparent px-4 pt-8 pb-4 md:pb-3">
+    <div className="pointer-events-none sticky bottom-0 z-20 bg-linear-to-t from-background via-background/80 to-transparent px-3 pt-6 pb-3 md:px-4 md:pt-8">
       <form
         onSubmit={handleSubmit}
-        className="pointer-events-auto mx-auto w-full max-w-2xl rounded-[1.625rem] bg-card p-2 shadow-float ring-1 ring-primary/25 dark:ring-primary/60 transition-[box-shadow,translate] duration-200 ease-fluid focus-within:-translate-y-1 focus-within:ring-2 focus-within:ring-ring motion-reduce:transition-none"
+        className="pointer-events-auto mx-auto w-full max-w-2xl rounded-2xl md:rounded-[1.625rem] bg-card p-1.5 shadow-float ring-1 ring-primary/25 dark:ring-primary/60 transition-[box-shadow,translate] duration-200 ease-fluid focus-within:-translate-y-1 focus-within:ring-2 focus-within:ring-ring motion-reduce:transition-none md:p-2"
       >
         <p
           role="status"
@@ -59,7 +59,7 @@ export function QuickCaptureBar() {
             setSubmitted(false)
           }}
           onKeyDown={handleKeyDown}
-          className="field-sizing-content block max-h-40 w-full resize-none bg-transparent px-3 pt-2 pb-3 text-base leading-6 outline-none placeholder:text-muted-foreground md:text-sm md:leading-6"
+          className="field-sizing-content block max-h-40 w-full resize-none bg-transparent px-2.5 pt-1.5 pb-3 text-sm leading-5 outline-none placeholder:text-muted-foreground md:px-3 md:pt-2 md:leading-6"
         />
         <div className="flex items-center justify-between">
           {/* Radio buttons that look like tabs: arrow keys switch the mode */}
@@ -75,7 +75,7 @@ export function QuickCaptureBar() {
             {modes.map(({ id, icon: Icon }) => (
               <label
                 key={id}
-                className="relative flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap text-muted-foreground select-none has-checked:text-accent-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring md:h-8"
+                className="relative flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2 text-xs font-medium whitespace-nowrap text-muted-foreground select-none has-checked:text-accent-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring md:px-3"
               >
                 <input
                   type="radio"
@@ -97,7 +97,7 @@ export function QuickCaptureBar() {
           <Button
             type="submit"
             aria-label={t(`capture.modes.${mode}.submit`)}
-            className="size-11 md:size-9"
+            className="size-9"
           >
             <ArrowUp aria-hidden="true" className="size-4.5" />
           </Button>

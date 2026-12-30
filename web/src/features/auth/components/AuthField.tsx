@@ -27,11 +27,7 @@ export function AuthField({ label, hint, error, type, dir, ...props }: Props) {
           <Input
             {...controlProps}
             type={isPassword && visible ? 'text' : type}
-            // 16px on touch screens, or iOS zooms in on focus
-            className={cn(
-              'h-11 bg-card pointer-coarse:text-base',
-              isPassword && 'pe-12',
-            )}
+            className={cn('bg-card md:h-11', isPassword && 'pe-12')}
             {...props}
           />
           {isPassword && (
@@ -40,7 +36,7 @@ export function AuthField({ label, hint, error, type, dir, ...props }: Props) {
               aria-label={t('auth.showPassword')}
               aria-pressed={visible}
               onClick={() => setVisible(!visible)}
-              className="absolute end-0 top-0 grid size-11 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="absolute end-0 top-0 grid size-10 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:size-11"
             >
               <ToggleIcon aria-hidden="true" className="size-4" />
             </button>

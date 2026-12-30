@@ -28,7 +28,9 @@ export function FormField({ label, hint, error, children }: Props) {
 
   return (
     <Field className="gap-1.5">
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <FieldLabel htmlFor={id} className="max-md:text-xs">
+        {label}
+      </FieldLabel>
       {children({
         id,
         'aria-invalid': error ? true : undefined,

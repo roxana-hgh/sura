@@ -51,8 +51,8 @@ export function ItemSheet({
       <SheetContent className="gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md">
         {editing ? (
           <>
-            <SheetHeader className="border-b px-5 pe-12">
-              <SheetTitle className="text-heading font-semibold tracking-tight">
+            <SheetHeader className="border-b pe-12 md:ps-5">
+              <SheetTitle className="text-heading max-md:text-base font-semibold tracking-tight">
                 {t('knowledge.item.editTitle')}
               </SheetTitle>
             </SheetHeader>
@@ -68,11 +68,11 @@ export function ItemSheet({
           </>
         ) : (
           <>
-            <SheetHeader className="gap-3 border-b p-5 pe-12">
+            <SheetHeader className="gap-2 border-b pe-12 md:gap-3 md:py-5 md:ps-5">
               <SheetTitle
                 lang="en"
                 dir="auto"
-                className="text-2xl font-bold tracking-tight wrap-break-word"
+                className="text-2xl max-md:text-heading font-bold tracking-tight wrap-break-word"
               >
                 {item.term}
               </SheetTitle>
@@ -83,7 +83,7 @@ export function ItemSheet({
               />
             </SheetHeader>
             <ItemDetails item={item} />
-            <div className="flex justify-between gap-2 border-t p-4">
+            <div className="flex justify-between gap-2 border-t p-3 md:p-4">
               <ConfirmDialog
                 trigger={
                   <Button
@@ -118,7 +118,7 @@ function ItemDetails({ item }: { item: KnowledgeItem }) {
     !item.meaning && !item.translation && item.examples.length === 0
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5">
+    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 md:gap-5 md:p-5">
       {isEmpty && (
         <p className="text-muted-foreground">{t('knowledge.item.noDetails')}</p>
       )}
@@ -155,7 +155,7 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
       <h3 className="mb-1 text-xs font-medium text-muted-foreground">
         {label}
       </h3>
-      <div className="text-base wrap-break-word">{children}</div>
+      <div className="text-sm wrap-break-word md:text-base">{children}</div>
     </section>
   )
 }

@@ -15,8 +15,8 @@ import type { KnowledgeCategory } from '../lib/knowledge'
 import { itemSchema, type ItemValues } from '../schemas/item.schema'
 import { CategoryChip } from './CategoryChip'
 
-const inputClass = 'h-11 pointer-coarse:text-base'
-const textareaClass = 'min-h-20 resize-none pointer-coarse:text-base'
+const inputClass = 'md:h-11'
+const textareaClass = 'min-h-16 resize-none md:min-h-20'
 
 type Props = {
   categories: KnowledgeCategory[]
@@ -64,7 +64,7 @@ export function ItemForm({
       onSubmit={handleSubmit(save)}
       className="flex min-h-0 flex-1 flex-col"
     >
-      <FieldGroup className="min-h-0 flex-1 overflow-y-auto p-5">
+      <FieldGroup className="min-h-0 flex-1 gap-4 overflow-y-auto p-4 md:gap-5 md:p-5">
         <FormField
           label={t('knowledge.item.term')}
           error={
@@ -81,7 +81,7 @@ export function ItemForm({
               autoFocus
               dir="auto"
               autoComplete="off"
-              className="h-12 text-lg font-semibold md:text-lg"
+              className="text-base font-semibold md:h-12 md:text-lg"
               {...props}
               {...register('term')}
             />
@@ -91,10 +91,10 @@ export function ItemForm({
           className="min-w-0 gap-1.5"
           aria-describedby="item-categories-note"
         >
-          <FieldLegend variant="label" className="mb-0">
+          <FieldLegend variant="label" className="mb-0 max-md:mb-1.5">
             {t('knowledge.item.categories')}
           </FieldLegend>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 md:gap-2">
             {categories.map(({ id, name, color }) => (
               <CategoryChip
                 key={id}
@@ -152,7 +152,7 @@ export function ItemForm({
           )}
         </FormField>
       </FieldGroup>
-      <div className="border-t p-4">
+      <div className="border-t p-3 md:p-4">
         <p role="alert" className="mb-3 text-sm text-destructive empty:hidden">
           {errors.root && t('common.saveFailed')}
         </p>
