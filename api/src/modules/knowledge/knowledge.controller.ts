@@ -1,7 +1,7 @@
 import type { Request } from 'express'
+import { categorySchema } from '../../lib/schemas.js'
 import type { AuthResponse } from '../../middleware/require-auth.js'
 import {
-  categorySchema,
   idSchema,
   itemSchema,
   newItemSchema,

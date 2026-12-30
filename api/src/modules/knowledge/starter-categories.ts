@@ -1,5 +1,5 @@
 import { prisma } from '../../lib/prisma.js'
-import type { CategoryInput } from './knowledge.schema.js'
+import type { CategoryInput } from '../../lib/schemas.js'
 
 const starterCategories: CategoryInput[] = [
   { name: 'Vocabulary', color: 'blue' },

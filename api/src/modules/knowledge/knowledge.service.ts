@@ -1,11 +1,8 @@
 import { Prisma } from '../../generated/prisma/client.js'
 import { HttpError } from '../../lib/http-error.js'
 import { prisma } from '../../lib/prisma.js'
-import type {
-  CategoryInput,
-  ItemInput,
-  NewItemInput,
-} from './knowledge.schema.js'
+import type { CategoryInput } from '../../lib/schemas.js'
+import type { ItemInput, NewItemInput } from './knowledge.schema.js'
 
 // Every query here has the userId in it, so nobody can read or change the
 // records of another user. For them such a record simply does not exist (404).

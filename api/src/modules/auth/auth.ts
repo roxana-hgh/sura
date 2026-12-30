@@ -4,6 +4,7 @@ import { APIError } from 'better-auth/api'
 import { env } from '../../config/env.js'
 import { CefrLevel, Gender } from '../../generated/prisma/enums.js'
 import { prisma } from '../../lib/prisma.js'
+import { createStarterGrammarCategories } from '../grammar/starter-categories.js'
 import { createStarterCategories } from '../knowledge/starter-categories.js'
 import {
   birthDateSchema,
@@ -62,7 +63,10 @@ export const auth = betterAuth({
       create: {
         after: async ({ id }) => {
           try {
-            await createStarterCategories(id)
+            await Promise.all([
+              createStarterCategories(id),
+              createStarterGrammarCategories(id),
+            ])
           } catch (error) {
             // The account works without them, so signing up must not fail here
             console.error('Could not create the starting categories', error)
