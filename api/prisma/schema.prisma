@@ -8,6 +8,21 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Gender {
+  female
+  male
+  other
+}
+
+enum CefrLevel {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
 // The four models below follow the schema of Better Auth 1.7, which creates the ids.
 // Do not rename or remove their fields without changing the Better Auth config too.
 
@@ -21,6 +36,12 @@ model User {
   updatedAt     DateTime  @default(now()) @updatedAt
   sessions      Session[]
   accounts      Account[]
+
+  // Our own fields, all optional. Better Auth knows them as additionalFields.
+  birthDate DateTime?  @db.Date
+  gender    Gender?
+  /// Chosen by the user, not measured
+  level     CefrLevel?
 
   knowledgeCategories KnowledgeCategory[]
   knowledgeItems      KnowledgeItem[]
