@@ -2,10 +2,10 @@ import { api, errorStatus } from '@/lib/api'
 import type { CategoryValues } from '../schemas/category.schema'
 import type { KnowledgeCategory, KnowledgeItem } from './knowledge'
 
-export type ItemInput = Omit<KnowledgeItem, 'id'>
+export type ItemInput = Omit<KnowledgeItem, 'id' | 'createdAt'>
 
 /** What the AI suggests for a term */
-export type Suggestion = Omit<KnowledgeItem, 'id' | 'term' | 'explanation'>
+export type Suggestion = Omit<ItemInput, 'term' | 'explanation'>
 
 const items = '/knowledge/items'
 const categories = '/knowledge/categories'

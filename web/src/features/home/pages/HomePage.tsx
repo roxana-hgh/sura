@@ -1,3 +1,4 @@
+import { GrowthChart } from '../components/GrowthChart'
 import { HomeHero } from '../components/HomeHero'
 import { LatestCaptures } from '../components/LatestCaptures'
 import { LibraryOverview } from '../components/LibraryOverview'
@@ -13,10 +14,11 @@ export function HomePage() {
       <div className="grid grid-cols-12 gap-3.5">
         <HomeHero className="col-span-12 @4xl:col-span-8" />
         <ProfileCard className="col-span-12 @4xl:col-span-4" />
+        <GrowthChart className="col-span-12 @4xl:col-span-8" />
+        <WordToRevisit className="col-span-12 @4xl:col-span-4" />
         <RecentItems className="col-span-12 @4xl:col-span-8" />
         <LibraryOverview className="col-span-12 @4xl:col-span-4" />
-        <LatestCaptures className="col-span-12 @4xl:col-span-8" />
-        <WordToRevisit className="col-span-12 @4xl:col-span-4" />
+        <LatestCaptures className="col-span-12" />
       </div>
     </div>
   )

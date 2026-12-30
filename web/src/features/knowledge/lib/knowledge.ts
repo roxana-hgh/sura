@@ -51,6 +51,8 @@ export type KnowledgeItem = {
   partOfSpeech: PartOfSpeech | null
   pronunciation: string | null
   level: CefrLevel | null
+  /** Set by the API */
+  createdAt: string
 }
 
 /** Only a word has one. Without a type, the item may still be a word. */

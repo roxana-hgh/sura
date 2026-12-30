@@ -45,7 +45,6 @@ export function SuggestionCard({ term, onCreate, onDiscard, onSaved }: Props) {
   const values: ItemValues = suggestion.data
     ? valuesFromItem({
         ...suggestion.data,
-        id: '',
         term,
         explanation: null,
         // One can be deleted since the answer came

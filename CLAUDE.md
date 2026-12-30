@@ -19,7 +19,7 @@ Where they differ, this file wins. Build order: structure and packages → initi
 
 Phase 0 and Phase 1 steps 1–4 are done. Waiting for review: floating Quick Capture bar (two modes, UI only, saving not connected), header (search, notifications, account menu), dark mode (Settings, Appearance), mobile layout, and Home (hero with the waving 3D Sura, profile card with level and streak, latest captures; the "Ready to review" box is hidden for now, `DueItems.tsx` is kept).
 
-Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Better Auth on `/api/auth/*`, `/login`, `/register`, route guards (`RequireAuth`, `GuestOnly`), sign out, and the real name and email. Streak and due items still come from `mocks/`. Protected endpoints use `middleware/require-auth.ts`; the user id comes only from the session, and every query filters by it.
+Auth is done: Prisma with `User`, `Session`, `Account` and `Verification`, Better Auth on `/api/auth/*`, `/login`, `/register`, route guards (`RequireAuth`, `GuestOnly`), sign out, and the real name and email. Only the learning language still comes from `mocks/`. Protected endpoints use `middleware/require-auth.ts`; the user id comes only from the session, and every query filters by it.
 
 Profile is done: Settings has a form for name, date of birth, gender and English level (the email is read-only, no avatar yet). These are `additionalFields` of Better Auth on `User`, saved with `authClient.updateUser` and returned with the session. `birthDate` is always a plain `"1995-03-21"` string outside Prisma. Home shows the real level.
 
@@ -29,7 +29,7 @@ AI, one step at a time. 1. Client in `api/src/ai/` (done). 2. `POST /api/knowled
 
 Inbox, one step at a time. 1. `Capture` model and `/api/captures`: list, create, delete; the text can never be changed (done). 2. Inbox mode, the Inbox page, and real captures on Home, in the sidebar, notifications and search (done). 3. Sorting a capture into My Knowledge with Sura or by hand: `POST /api/knowledge/items` with a `captureId` saves the item and sets `sortedAt` in one transaction, so the text leaves the Inbox but stays in the database, linked to the item (waiting for review).
 
-Home dashboard, one step at a time. 1. "Recently added" and "Your library" panels; a category there opens My Knowledge with it chosen (done). 2. "Word to revisit" and a hero button for a real task (Inbox or Quick Capture) instead of the mock review count, which is also gone from the sidebar and notifications until Review is built (waiting for review). 3. `createdAt` of items in the API, the "Your growth" chart and a real streak. 4. "Recent notes", then mobile, dark mode and empty states.
+Home dashboard, one step at a time. 1. "Recently added" and "Your library" panels; a category there opens My Knowledge with it chosen (done). 2. "Word to revisit" and a hero button for a real task (Inbox or Quick Capture) instead of the mock review count, which is also gone from the sidebar and notifications until Review is built (done). 3. `createdAt` of items in the API, the "Your growth" chart and a real streak: both count the days with a new item, in the time zone of the user (waiting for review). 4. "Recent notes", then mobile, dark mode and empty states.
 
 ## Technical decisions
 
