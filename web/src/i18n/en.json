@@ -492,9 +492,10 @@
       "hide": "Hide meaning",
       "empty": "Items with a meaning come back here, one each day."
     },
-    "latest": {
-      "title": "Latest captures",
-      "open": "Open Inbox"
+    "grammar": {
+      "title": "Recent grammar",
+      "open": "Open Grammar",
+      "empty": "No grammar topics yet. Your newest ones will be here."
     },
     "notes": {
       "title": "Recent notes",

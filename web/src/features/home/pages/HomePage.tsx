@@ -2,8 +2,8 @@ import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import { GrowthHeatmap } from '../components/GrowthHeatmap'
 import { HomeHero } from '../components/HomeHero'
 import { KnowledgeError } from '../components/KnowledgeError'
-import { LatestCaptures } from '../components/LatestCaptures'
 import { LibraryOverview } from '../components/LibraryOverview'
+import { RecentGrammar } from '../components/RecentGrammar'
 import { RecentItems } from '../components/RecentItems'
 import { RecentNotes } from '../components/RecentNotes'
 import { StatTiles } from '../components/StatTiles'
@@ -38,7 +38,7 @@ export function HomePage() {
         {hasCharts && <GrowthHeatmap className={narrow} />}
         {!hasFailed && <RecentItems className={hasCharts ? wide : narrow} />}
         {hasCharts && <LibraryOverview className={narrow} />}
-        <LatestCaptures className={list} />
+        <RecentGrammar className={list} />
         <RecentNotes className={list} />
       </div>
     </div>
