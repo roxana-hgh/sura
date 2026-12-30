@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { withDailyLimit } from '../../ai/daily-limit.js'
 import { generateObject } from '../../ai/generate-object.js'
 import {
   CefrLevel,
@@ -37,7 +38,7 @@ Fill in:
 - partOfSpeech: only for a single word, otherwise null.
 - pronunciation: IPA between slashes for a word or phrase, null for a sentence.
 - level: your estimate of the CEFR level.
-- categories: the names from the given list that really fit, usually one, copied exactly. Leave it empty when none fits.
+- categories: the one name from the given list that fits best, copied exactly. Add a second one only when it fits just as well. Leave it empty when none fits.
 
 Write plain text only, without Markdown.`
 
@@ -45,14 +46,16 @@ Write plain text only, without Markdown.`
 export async function suggestItem(userId: string, term: string) {
   const categories = await listCategories(userId)
 
-  const answer = await generateObject({
-    system: instructions,
-    prompt: JSON.stringify({
-      text: term,
-      categories: categories.map(({ name }) => name),
+  const answer = await withDailyLimit(userId, () =>
+    generateObject({
+      system: instructions,
+      prompt: JSON.stringify({
+        text: term,
+        categories: categories.map(({ name }) => name),
+      }),
+      schema: answerSchema,
     }),
-    schema: answerSchema,
-  })
+  )
 
   // Names that the user does not have are ignored
   const chosen = new Set(

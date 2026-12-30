@@ -15,8 +15,14 @@ const envSchema = z.object({
   // The address the browser uses. Requests from other origins are rejected.
   BETTER_AUTH_URL: z.url({ protocol: /^https?$/ }),
   // AI is optional: the app also starts without these keys.
+  // Requests per user per day.
+  AI_DAILY_LIMIT: z.coerce.number().int().min(0).default(15),
   GROQ_API_KEY: optionalKey,
   GROQ_MODEL: z.string().min(1).default('openai/gpt-oss-120b'),
+  // Both are needed for Cloudflare Workers AI.
+  CLOUDFLARE_ACCOUNT_ID: optionalKey,
+  CLOUDFLARE_API_TOKEN: optionalKey,
+  CLOUDFLARE_MODEL: z.string().min(1).default('@cf/openai/gpt-oss-120b'),
   OPENROUTER_API_KEY: optionalKey,
   // Separated by commas, tried in this order. Free models are often busy.
   OPENROUTER_MODELS: z

@@ -13,7 +13,7 @@ export type AiProvider = {
 // Test a model before adding it: Nemotron writes broken Persian that way.
 const modelsWithoutThinking = ['particle-ai/particle-1:free']
 
-// Both speak the same "chat completions" format, so one client is enough.
+// All speak the same "chat completions" format, so one client is enough.
 // The order matters: the next one is only used when the one before it fails.
 export const aiProviders: AiProvider[] = []
 
@@ -23,6 +23,17 @@ if (env.GROQ_API_KEY) {
     url: 'https://api.groq.com/openai/v1/chat/completions',
     apiKey: env.GROQ_API_KEY,
     model: env.GROQ_MODEL,
+  })
+}
+
+if (env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_API_TOKEN) {
+  aiProviders.push({
+    name: 'cloudflare',
+    url: `https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions`,
+    apiKey: env.CLOUDFLARE_API_TOKEN,
+    model: env.CLOUDFLARE_MODEL,
+    // The default is 256, which cuts the answer off in the middle
+    extraBody: { max_tokens: 4000 },
   })
 }
 

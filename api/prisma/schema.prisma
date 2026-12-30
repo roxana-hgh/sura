@@ -47,6 +47,7 @@ model User {
   knowledgeItems      KnowledgeItem[]
   noteFolders         NoteFolder[]
   notes               Note[]
+  aiUsage             AiUsage[]
 
   @@map("users")
 }
@@ -231,4 +232,15 @@ model Note {
   @@index([userId, updatedAt])
   @@index([folderId])
   @@map("notes")
+}
+
+// How many AI requests a user made on one day (UTC), for the daily limit.
+model AiUsage {
+  day    DateTime @db.Date
+  count  Int      @default(0)
+  userId String
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, day])
+  @@map("ai_usage")
 }
