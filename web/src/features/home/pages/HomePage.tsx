@@ -1,3 +1,4 @@
+import { useTopics } from '@/features/grammar/hooks/use-grammar'
 import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import { GrowthHeatmap } from '../components/GrowthHeatmap'
 import { HomeHero } from '../components/HomeHero'
@@ -19,9 +20,10 @@ const quarter = 'col-span-6 @3xl:col-span-3'
 // can be open or collapsed.
 export function HomePage() {
   const { items, categories, isError, retry } = useKnowledge()
+  const { data: topics } = useTopics()
   const hasFailed = isError && !(items && categories)
   // A new user has nothing to count yet
-  const hasCharts = !hasFailed && items?.length !== 0
+  const hasCharts = !hasFailed && (items?.length !== 0 || topics?.length !== 0)
   const list = hasFailed ? 'col-span-12 @2xl:col-span-6' : narrow
 
   return (

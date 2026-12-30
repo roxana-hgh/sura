@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import type { UseFormReturn } from 'react-hook-form'
-import { suggestTopic, type TopicInput } from '../lib/grammar-api'
+import type { TopicInput } from '../lib/grammar'
+import { suggestTopic } from '../lib/grammar-api'
 import {
   hasContent,
   valuesFromTopic,
@@ -24,7 +25,7 @@ function fillEmptyFields(
   suggestion: Omit<TopicInput, 'title'>,
 ) {
   const values = getValues()
-  const suggested = valuesFromTopic({ ...suggestion, id: '', title: '' })
+  const suggested = valuesFromTopic({ ...suggestion, title: '' })
   const filled: (keyof TopicValues)[] = []
 
   function fill<

@@ -476,14 +476,12 @@
     },
     "growth": {
       "title": "Your growth",
-      "total_one": "item in {{weeks}} weeks",
-      "total_other": "items in {{weeks}} weeks",
+      "total": "added in {{weeks}} weeks",
       "label_one": "You added something on {{count}} day in the last {{weeks}} weeks",
       "label_other": "You added something on {{count}} days in the last {{weeks}} weeks",
       "less": "Less",
       "more": "More",
-      "day_one": "{{day}}: {{count}} item",
-      "day_other": "{{day}}: {{count}} items"
+      "day": "{{day}}: {{count}} added"
     },
     "revisit": {
       "title": "Word to revisit",

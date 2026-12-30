@@ -4,9 +4,8 @@ import type {
   GrammarCategory,
   GrammarTopic,
   GrammarTopicSummary,
+  TopicInput,
 } from './grammar'
-
-export type TopicInput = Omit<GrammarTopic, 'id'>
 
 const topics = '/grammar/topics'
 const categories = '/grammar/categories'

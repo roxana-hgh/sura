@@ -27,6 +27,7 @@ export type GrammarTopicSummary = {
   /** A topic is in one category or none */
   categoryId: string | null
   patterns: GrammarPattern[]
+  createdAt: string
 }
 
 export type GrammarExample = {
@@ -52,6 +53,9 @@ export type GrammarTopic = GrammarTopicSummary & {
   /** Examples that belong to no usage */
   examples: GrammarExample[]
 }
+
+/** What the user fills in */
+export type TopicInput = Omit<GrammarTopic, 'id' | 'createdAt'>
 
 export function matchesSearch(topic: GrammarTopicSummary, query: string) {
   const term = query.trim().toLowerCase()

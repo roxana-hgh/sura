@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { cefrLevels } from '@/lib/profile-options'
 import { isTooLong, type RichTextNode } from '@/lib/rich-text'
-import type { GrammarExample, GrammarTopic } from '../lib/grammar'
+import type { GrammarExample, TopicInput } from '../lib/grammar'
 
 export const maxPatterns = 20
 export const maxUsages = 20
@@ -80,7 +80,7 @@ export const emptyTopicValues: TopicValues = {
   examples: [],
 }
 
-export function valuesFromTopic(topic: GrammarTopic): TopicValues {
+export function valuesFromTopic(topic: TopicInput): TopicValues {
   return {
     title: topic.title,
     summary: topic.summary ?? '',
@@ -112,7 +112,7 @@ function valuesFromExample(example: GrammarExample): ExampleValues {
 }
 
 /** Leaves out the empty rows. Empty text is saved as null */
-export function topicFromValues(values: TopicValues): Omit<GrammarTopic, 'id'> {
+export function topicFromValues(values: TopicValues): TopicInput {
   return {
     ...values,
     summary: values.summary || null,

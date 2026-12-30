@@ -13,6 +13,7 @@ import { useCaptures } from '@/features/captures/hooks/use-captures'
 import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import { cefrLevels } from '@/lib/profile-options'
 import { cn } from '@/lib/utils'
+import { useAdditions } from '../hooks/use-additions'
 import { addedPerDay, countStreak } from '../lib/activity'
 
 const week = 7
@@ -24,6 +25,7 @@ export function StatTiles({ className }: Props) {
   const { t, i18n } = useTranslation()
   const { level } = useCurrentUser()
   const { items, isError } = useKnowledge()
+  const { added, isError: addedFailed } = useAdditions()
   const { data: captures } = useCaptures()
 
   const longDay = new Intl.DateTimeFormat(i18n.language, { weekday: 'long' })
@@ -31,9 +33,12 @@ export function StatTiles({ className }: Props) {
     day: 'numeric',
     month: 'short',
   })
-  const days = addedPerDay(items ?? [], week)
-  const added = days.reduce((sum, { count }) => sum + count, 0)
-  const streak = countStreak(items ?? [])
+  const newItems = addedPerDay(items ?? [], week).reduce(
+    (sum, { count }) => sum + count,
+    0,
+  )
+  const days = addedPerDay(added ?? [], week)
+  const streak = countStreak(added ?? [])
   // Nothing while loading, a dash when it failed
   const missing = isError ? '–' : undefined
   // The newest is first
@@ -49,16 +54,16 @@ export function StatTiles({ className }: Props) {
         value={items?.length ?? missing}
         unit={t('home.stats.items', { count: items?.length ?? 0 })}
       >
-        {items && t('home.stats.lastDays', { count: added, days: week })}
+        {items && t('home.stats.lastDays', { count: newItems, days: week })}
       </Tile>
       <Tile
         className={className}
         icon={Flame}
         label={t('home.stats.streak')}
-        value={items ? streak : missing}
+        value={added ? streak : addedFailed ? '–' : undefined}
         unit={t('home.stats.days', { count: streak })}
       >
-        {items && (
+        {added && (
           <ol className="flex gap-1">
             {days.map(({ date, count }) => (
               <li

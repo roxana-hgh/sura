@@ -1,12 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { Panel } from '@/components/common/Panel'
+import { Button } from '@/components/ui/button'
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
-import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import { cn } from '@/lib/utils'
+import { useAdditions } from '../hooks/use-additions'
 import { addedPerDay, type Day } from '../lib/activity'
 import { KnowledgeSkeleton } from './KnowledgeSkeleton'
 
@@ -23,7 +24,7 @@ const shades = [
   'bg-primary',
 ]
 
-/** 1, 2, 3 to 4, and 5 or more items each have their own shade */
+/** 1, 2, 3 to 4, and 5 or more additions each have their own shade */
 function shadeOf(count: number) {
   if (count >= 5) return shades[4]
   return shades[Math.min(count, 3)]
@@ -40,10 +41,10 @@ function monthStarts(days: Day[]) {
 
 type Props = { className?: string }
 
-/** New items per day. A column is seven days, and today is the last square. */
+/** New items and grammar topics per day. A column is seven days, and today is the last square. */
 export function GrowthHeatmap({ className }: Props) {
   const { t, i18n } = useTranslation()
-  const { items } = useKnowledge()
+  const { added, isError, retryTopics } = useAdditions()
   const month = new Intl.DateTimeFormat(i18n.language, { month: 'short' })
   const longDay = new Intl.DateTimeFormat(i18n.language, {
     weekday: 'short',
@@ -52,11 +53,22 @@ export function GrowthHeatmap({ className }: Props) {
   })
 
   function content() {
-    if (!items) return <KnowledgeSkeleton rows={4} />
+    if (isError) {
+      // Only the grammar: without knowledge, Home does not show this panel
+      return (
+        <div role="alert">
+          <p className="mb-3 text-sm text-muted-foreground">
+            {t('grammar.loadFailed')}
+          </p>
+          <Button onClick={retryTopics}>{t('common.retry')}</Button>
+        </div>
+      )
+    }
+    if (!added) return <KnowledgeSkeleton rows={4} />
 
-    const days = addedPerDay(items, weeks * 7)
+    const days = addedPerDay(added, weeks * 7)
     const total = days.reduce((sum, { count }) => sum + count, 0)
-    const summary = t('home.growth.total', { count: total, weeks })
+    const summary = t('home.growth.total', { weeks })
 
     return (
       <>
