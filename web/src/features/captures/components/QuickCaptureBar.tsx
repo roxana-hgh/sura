@@ -1,30 +1,63 @@
-import { useState, type KeyboardEvent, type SubmitEvent } from 'react'
-import { ArrowUp, Inbox, MessageSquare } from 'lucide-react'
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useState,
+  type KeyboardEvent,
+  type SubmitEvent,
+} from 'react'
+import { ArrowUp, Inbox, Sparkles, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { focusQuickCapture, quickCaptureId } from '../lib/focus-quick-capture'
 
-// ask: talk to Sura, who can also save items for you. capture: the text goes to
-// the Inbox as written and is sorted later. Only the UI exists for now.
+// Not needed until something is sent
+const SuggestionCard = lazy(() =>
+  import('@/features/knowledge/components/SuggestionCard').then((module) => ({
+    default: module.SuggestionCard,
+  })),
+)
+
+// sura: AI prepares an item, and the user confirms it. inbox: the text goes to
+// the Inbox as written, and the user sorts it there. Not connected yet.
 const modes = [
-  { id: 'ask', icon: MessageSquare },
-  { id: 'capture', icon: Inbox },
+  { id: 'sura', icon: Sparkles },
+  { id: 'inbox', icon: Inbox },
 ] as const
+
+/** How long "Saved" stays. Other messages wait for the user. */
+const savedMessageMs = 4000
+
+/** The longest term that the API accepts */
+const maxTermLength = 500
 
 // Floats at the bottom of every page. It lives in AppShell, so a draft
 // survives moving between pages.
 export function QuickCaptureBar() {
   const { t } = useTranslation()
   const [draft, setDraft] = useState('')
-  const [mode, setMode] = useState<(typeof modes)[number]['id']>('ask')
-  const [submitted, setSubmitted] = useState(false)
+  const [mode, setMode] = useState<(typeof modes)[number]['id']>('sura')
+  const [status, setStatus] = useState<
+    'notConnected' | 'tooLong' | 'saved' | null
+  >(null)
+  // The text that Sura is preparing, shown in the card above the bar
+  const [term, setTerm] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (status !== 'saved') return
+    const timer = setTimeout(() => setStatus(null), savedMessageMs)
+    return () => clearTimeout(timer)
+  }, [status])
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!draft.trim()) return focusQuickCapture()
-    // Phase 3 sends the draft to the API. Until then, never claim it was saved.
-    setSubmitted(true)
+    if (mode === 'inbox') return setStatus('notConnected')
+    const text = draft.trim()
+    if (text.length > maxTermLength) return setStatus('tooLong')
+    setStatus(null)
+    setTerm(text)
   }
 
   // Enter sends, Shift+Enter adds a line. isComposing: Enter is still choosing
@@ -38,16 +71,57 @@ export function QuickCaptureBar() {
 
   return (
     <div className="pointer-events-none sticky bottom-0 z-20 bg-linear-to-t from-background via-background/80 to-transparent px-3 pt-6 pb-3 md:px-4 md:pt-8">
+      {term !== null && (
+        <Suspense>
+          <div className="pointer-events-auto mx-auto mb-3 w-full max-w-2xl">
+            <SuggestionCard
+              // A new text starts with a new card
+              key={term}
+              term={term}
+              // The draft stays, so it can be changed and sent again
+              onDiscard={() => {
+                setTerm(null)
+                focusQuickCapture()
+              }}
+              onSaved={() => {
+                setTerm(null)
+                // Maybe the next text is already there
+                setDraft((text) => (text.trim() === term ? '' : text))
+                setStatus('saved')
+                focusQuickCapture()
+              }}
+            />
+          </div>
+        </Suspense>
+      )}
       <form
         onSubmit={handleSubmit}
         className="pointer-events-auto mx-auto w-full max-w-2xl rounded-2xl md:rounded-[1.625rem] bg-card p-1.5 shadow-float ring-1 ring-primary/25 dark:ring-primary/60 transition-[box-shadow,translate] duration-200 ease-fluid focus-within:-translate-y-1 focus-within:ring-2 focus-within:ring-ring motion-reduce:transition-none md:p-2"
       >
-        <p
-          role="status"
-          className="px-3 pt-2 pb-1 text-sm text-muted-foreground empty:hidden"
-        >
-          {submitted ? t('capture.notConnected') : null}
-        </p>
+        <div className="flex items-start justify-between gap-2">
+          {/* Stays in the page, so screen readers announce the change */}
+          <p
+            role="status"
+            className="px-3 pt-2 pb-1 text-sm text-muted-foreground empty:hidden"
+          >
+            {status && t(`capture.${status}`)}
+          </p>
+          {status && (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              title={t('common.close')}
+              aria-label={t('common.close')}
+              className="mt-1 me-1 text-muted-foreground"
+              onClick={() => {
+                setStatus(null)
+                focusQuickCapture()
+              }}
+            >
+              <X aria-hidden="true" />
+            </Button>
+          )}
+        </div>
         <textarea
           id={quickCaptureId}
           rows={1}
@@ -56,7 +130,7 @@ export function QuickCaptureBar() {
           value={draft}
           onChange={(event) => {
             setDraft(event.target.value)
-            setSubmitted(false)
+            setStatus(null)
           }}
           onKeyDown={handleKeyDown}
           className="field-sizing-content block max-h-40 w-full resize-none bg-transparent px-2.5 pt-1.5 pb-3 text-sm leading-5 outline-none placeholder:text-muted-foreground md:px-3 md:pt-2 md:leading-6"
@@ -69,7 +143,7 @@ export function QuickCaptureBar() {
               aria-hidden="true"
               className={cn(
                 'absolute inset-y-0.5 start-0.5 w-[calc(50%-0.125rem)] rounded-full bg-card shadow-sm dark:bg-secondary transition-transform duration-200 ease-fluid motion-reduce:transition-none',
-                mode === 'capture' && 'translate-x-full rtl:-translate-x-full',
+                mode === 'inbox' && 'translate-x-full rtl:-translate-x-full',
               )}
             />
             {modes.map(({ id, icon: Icon }) => (
@@ -84,7 +158,7 @@ export function QuickCaptureBar() {
                   checked={mode === id}
                   onChange={() => {
                     setMode(id)
-                    setSubmitted(false)
+                    setStatus(null)
                   }}
                   className="sr-only"
                 />

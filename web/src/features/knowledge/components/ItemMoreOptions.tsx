@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { ChevronDown } from 'lucide-react'
 import {
   Controller,
@@ -29,7 +29,8 @@ import { RichTextEditor } from './RichText'
 type Props = {
   control: Control<ItemValues>
   register: UseFormRegister<ItemValues>
-  defaultOpen: boolean
+  open: boolean
+  onOpenChange: (open: boolean) => void
   errors: FieldErrors<ItemValues>
 }
 
@@ -37,18 +38,18 @@ type Props = {
 export function ItemMoreOptions({
   control,
   register,
-  defaultOpen,
+  open,
+  onOpenChange,
   errors,
 }: Props) {
   const { t } = useTranslation()
-  const [open, setOpen] = useState(defaultOpen)
   const content = useRef<HTMLDivElement>(null)
   const hasPartOfSpeech = canHavePartOfSpeech(
     useWatch({ control, name: 'type' }),
   )
 
   function changeOpen(next: boolean) {
-    setOpen(next)
+    onOpenChange(next)
     // The fields open below the visible part of the panel, so scroll to them
     if (next) {
       requestAnimationFrame(() =>

@@ -4,6 +4,9 @@ import type { KnowledgeCategory, KnowledgeItem } from './knowledge'
 
 export type ItemInput = Omit<KnowledgeItem, 'id'>
 
+/** What the AI suggests for a term */
+export type Suggestion = Omit<KnowledgeItem, 'id' | 'term' | 'explanation'>
+
 const items = '/knowledge/items'
 const categories = '/knowledge/categories'
 
@@ -21,6 +24,16 @@ export async function updateItem(id: string, input: ItemInput) {
 
 export function deleteItem(id: string) {
   return remove(`${items}/${id}`)
+}
+
+export async function suggestItem(term: string) {
+  const { data } = await api.post<Suggestion>(
+    '/knowledge/suggestions',
+    { term },
+    // Free AI models are slow, and the API tries several of them
+    { timeout: 120_000 },
+  )
+  return data
 }
 
 export async function getCategories() {

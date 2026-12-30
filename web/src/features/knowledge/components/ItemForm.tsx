@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { ChoiceChip } from '@/components/common/ChoiceChip'
@@ -12,10 +13,12 @@ import {
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { useFillWithSura } from '../hooks/use-fill-with-sura'
 import { categoryColorClasses } from '../lib/category-colors'
 import type { KnowledgeCategory } from '../lib/knowledge'
 import { itemSchema, type ItemValues } from '../schemas/item.schema'
 import { ExampleFields } from './ExampleFields'
+import { FillWithSura } from './FillWithSura'
 import { ItemMoreOptions } from './ItemMoreOptions'
 
 const inputClass = 'md:h-9'
@@ -37,16 +40,37 @@ export function ItemForm({
   onSubmit,
 }: Props) {
   const { t } = useTranslation()
+  const form = useForm<ItemValues>({
+    resolver: zodResolver(itemSchema),
+    defaultValues,
+  })
   const {
     register,
     control,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<ItemValues>({
-    resolver: zodResolver(itemSchema),
-    defaultValues,
-  })
+  } = form
+  const fillRequest = useFillWithSura(form)
+  const [moreOpen, setMoreOpen] = useState(
+    // Open when editing an item that already uses one of these fields
+    Boolean(
+      defaultValues.explanation ||
+      defaultValues.type ||
+      defaultValues.partOfSpeech ||
+      defaultValues.pronunciation ||
+      defaultValues.level,
+    ),
+  )
+
+  async function fill() {
+    const isValid = await form.trigger('term', { shouldFocus: true })
+    if (!isValid) return
+    fillRequest.mutate(form.getValues('term').trim(), {
+      // Some of the filled fields are in there, and the user should see them
+      onSuccess: (filled) => filled && setMoreOpen(true),
+    })
+  }
 
   async function save(values: ItemValues) {
     try {
@@ -87,11 +111,14 @@ export function ItemForm({
               dir="auto"
               autoComplete="off"
               className="font-semibold md:h-9"
+              // The answer must belong to the term that is in the field
+              readOnly={fillRequest.isPending}
               {...props}
               {...register('term')}
             />
           )}
         </FormField>
+        <FillWithSura request={fillRequest} onClick={() => void fill()} />
         <FieldSet
           className="min-w-0 gap-0"
           aria-describedby="item-categories-note"
@@ -150,14 +177,8 @@ export function ItemForm({
         <ItemMoreOptions
           control={control}
           register={register}
-          // Open when editing an item that already uses one of these fields
-          defaultOpen={Boolean(
-            defaultValues.explanation ||
-            defaultValues.type ||
-            defaultValues.partOfSpeech ||
-            defaultValues.pronunciation ||
-            defaultValues.level,
-          )}
+          open={moreOpen}
+          onOpenChange={setMoreOpen}
           errors={errors}
         />
       </FieldGroup>

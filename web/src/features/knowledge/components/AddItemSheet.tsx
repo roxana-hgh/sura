@@ -2,16 +2,10 @@ import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet'
+import { SheetTrigger } from '@/components/ui/sheet'
 import type { KnowledgeCategory } from '../lib/knowledge'
 import { emptyItemValues, type ItemValues } from '../schemas/item.schema'
-import { ItemForm } from './ItemForm'
+import { NewItemSheet } from './NewItemSheet'
 
 type Props = {
   categories: KnowledgeCategory[]
@@ -30,31 +24,21 @@ export function AddItemSheet({
   const [open, setOpen] = useState(false)
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger render={<Button />}>
-        <Plus aria-hidden="true" />
-        {t('knowledge.item.add')}
-      </SheetTrigger>
-      <SheetContent className="gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md">
-        <SheetHeader className="border-b pe-12 md:ps-5">
-          <SheetTitle className="text-heading max-md:text-base font-semibold tracking-tight">
-            {t('knowledge.item.title')}
-          </SheetTitle>
-        </SheetHeader>
-        {/* Unmounts when the panel closes, so it always opens empty */}
-        <ItemForm
-          categories={categories}
-          defaultValues={{
-            ...emptyItemValues,
-            categoryIds: defaultCategoryIds,
-          }}
-          submitLabel={t('knowledge.item.submit')}
-          onSubmit={async (values) => {
-            await onCreate(values)
-            setOpen(false)
-          }}
-        />
-      </SheetContent>
-    </Sheet>
+    <NewItemSheet
+      categories={categories}
+      defaultValues={{ ...emptyItemValues, categoryIds: defaultCategoryIds }}
+      open={open}
+      onOpenChange={setOpen}
+      trigger={
+        <SheetTrigger render={<Button />}>
+          <Plus aria-hidden="true" />
+          {t('knowledge.item.add')}
+        </SheetTrigger>
+      }
+      onCreate={async (values) => {
+        await onCreate(values)
+        setOpen(false)
+      }}
+    />
   )
 }

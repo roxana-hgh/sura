@@ -1,0 +1,223 @@
+import { lazy, Suspense, useState } from 'react'
+import { Pencil, Sparkles } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/button'
+import { useKnowledge, useKnowledgeActions } from '../hooks/use-knowledge'
+import { useSuggestion } from '../hooks/use-suggestion'
+import type { KnowledgeCategory } from '../lib/knowledge'
+import type { Suggestion } from '../lib/knowledge-api'
+import { suggestionErrorKey } from '../lib/suggestion-error'
+import {
+  emptyItemValues,
+  valuesFromItem,
+  type ItemValues,
+} from '../schemas/item.schema'
+import { CategoryTags } from './CategoryTags'
+
+// Loaded when it is needed: the form brings the rich text editor with it
+const NewItemSheet = lazy(() =>
+  import('./NewItemSheet').then((module) => ({ default: module.NewItemSheet })),
+)
+
+type Props = {
+  term: string
+  onDiscard: () => void
+  onSaved: () => void
+}
+
+/** Sura prepares an item. The user saves, edits or discards it. */
+export function SuggestionCard({ term, onDiscard, onSaved }: Props) {
+  const { t } = useTranslation()
+  const suggestion = useSuggestion(term)
+  const knowledge = useKnowledge()
+  const { addItem } = useKnowledgeActions()
+  const [saving, setSaving] = useState<'saving' | 'failed' | null>(null)
+  // Null until the form is opened for the first time
+  const [isEditing, setIsEditing] = useState<boolean | null>(null)
+
+  const categories = knowledge.categories ?? []
+  const isReady = Boolean(suggestion.data && knowledge.categories)
+  const isError = suggestion.isError || (!isReady && knowledge.isError)
+
+  // Without an answer the form still opens, with only the term
+  const values: ItemValues = suggestion.data
+    ? valuesFromItem({
+        ...suggestion.data,
+        id: '',
+        term,
+        explanation: null,
+        // One can be deleted since the answer came
+        categoryIds: suggestion.data.categoryIds.filter((id) =>
+          categories.some((category) => category.id === id),
+        ),
+      })
+    : { ...emptyItemValues, term }
+
+  async function add(newValues: ItemValues) {
+    await addItem(newValues)
+    onSaved()
+  }
+
+  async function save() {
+    setSaving('saving')
+    try {
+      await add(values)
+    } catch {
+      setSaving('failed')
+    }
+  }
+
+  function retry() {
+    if (suggestion.isError) void suggestion.refetch()
+    knowledge.retry()
+  }
+
+  function errorMessage() {
+    if (saving === 'failed') return t('common.saveFailed')
+    if (!isError || suggestion.isFetching) return null
+    return suggestion.isError
+      ? t(suggestionErrorKey(suggestion.error))
+      : t('knowledge.loadFailed')
+  }
+
+  return (
+    <section
+      aria-label={t('knowledge.suggestion.label')}
+      className="flex max-h-[min(28rem,55svh)] animate-in flex-col rounded-2xl bg-card shadow-float ring-1 ring-primary/25 duration-200 fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none dark:ring-primary/60 mb-1"
+    >
+      {/* Stays in the page, so screen readers announce the change */}
+      <p
+        role="status"
+        className="flex shrink-0 items-center gap-2 px-4 pt-3.5 pb-2 text-sm text-muted-foreground"
+      >
+        <Sparkles
+          aria-hidden="true"
+          className="size-4 shrink-0 text-accent-foreground"
+        />
+        {isReady
+          ? t('knowledge.suggestion.ready')
+          : (!isError || suggestion.isFetching) && t('knowledge.fill.pending')}
+      </p>
+      <div className="scrollbar-slim min-h-0 space-y-3 overflow-y-auto px-4 pb-3 text-sm">
+        <h2
+          lang="en"
+          dir="auto"
+          className="font-heading text-section font-bold wrap-break-word"
+        >
+          {term}
+        </h2>
+        {isReady && suggestion.data && (
+          <SuggestionDetails
+            suggestion={suggestion.data}
+            categories={categories.filter(({ id }) =>
+              values.categoryIds.includes(id),
+            )}
+          />
+        )}
+        <p role="alert" className="text-destructive empty:hidden">
+          {errorMessage()}
+        </p>
+      </div>
+      <div className="flex shrink-0 items-center justify-end gap-2 border-t px-3 py-2.5">
+        <Button
+          variant="ghost"
+          className="me-auto text-muted-foreground md:h-8"
+          disabled={saving === 'saving'}
+          onClick={onDiscard}
+        >
+          {t('knowledge.suggestion.discard')}
+        </Button>
+        {(isReady || isError) && (
+          <Button
+            variant="outline"
+            className="md:h-8"
+            disabled={saving === 'saving' || !knowledge.categories}
+            onClick={() => setIsEditing(true)}
+          >
+            <Pencil aria-hidden="true" data-icon="inline-start" />
+            {t(isReady ? 'common.edit' : 'knowledge.suggestion.writeYourself')}
+          </Button>
+        )}
+        {isError ? (
+          <Button
+            className="md:h-8"
+            disabled={suggestion.isFetching}
+            onClick={retry}
+          >
+            {t('common.retry')}
+          </Button>
+        ) : (
+          <Button
+            className="md:h-8"
+            disabled={!isReady || saving === 'saving'}
+            onClick={() => void save()}
+          >
+            {t(
+              saving === 'saving'
+                ? 'common.saving'
+                : 'knowledge.suggestion.save',
+            )}
+          </Button>
+        )}
+      </div>
+      {isEditing !== null && (
+        <Suspense>
+          <NewItemSheet
+            categories={categories}
+            defaultValues={values}
+            open={isEditing}
+            // Closing without saving goes back to the card
+            onOpenChange={setIsEditing}
+            onCreate={add}
+          />
+        </Suspense>
+      )}
+    </section>
+  )
+}
+
+/** Everything that is going to be saved, so nothing comes as a surprise */
+function SuggestionDetails({
+  suggestion,
+  categories,
+}: {
+  suggestion: Suggestion
+  categories: KnowledgeCategory[]
+}) {
+  const { t } = useTranslation()
+  const facts = [
+    suggestion.type && t(`knowledge.types.${suggestion.type}`),
+    suggestion.partOfSpeech &&
+      t(`knowledge.partsOfSpeech.${suggestion.partOfSpeech}`),
+    suggestion.level,
+    suggestion.pronunciation,
+  ].filter(Boolean)
+
+  return (
+    <>
+      {facts.length > 0 && (
+        <p className="text-xs text-muted-foreground">{facts.join(' · ')}</p>
+      )}
+      <CategoryTags categories={categories} />
+      {suggestion.meaning && (
+        <p lang="en" dir="auto">
+          {suggestion.meaning}
+        </p>
+      )}
+      {suggestion.translation && <p dir="auto">{suggestion.translation}</p>}
+      <ul
+        aria-label={t('knowledge.item.examples')}
+        className="space-y-2 border-t pt-3 text-muted-foreground empty:hidden"
+      >
+        {suggestion.examples.map(({ text, translation }) => (
+          <li key={text} className="space-y-0.5">
+            <p lang="en" dir="auto" className="italic">
+              {text}
+            </p>
+            {translation && <p dir="auto">{translation}</p>}
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
