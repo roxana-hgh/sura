@@ -62,6 +62,12 @@ Run these from the project root.
 To build one app: `npm run build --prefix web` or `npm run build --prefix api`.
 To run the built API: `npm start --prefix api`.
 
+## Deployment
+
+Every push to `main` deploys both apps on Vercel. It installs the packages, builds, and then runs `prisma migrate deploy` on the production database (the `vercel-build` script in `api/package.json`). If a migration fails, the deployment stops and the previous version stays online. Preview deployments never run migrations.
+
+The Vercel project needs these variables for Production: `DATABASE_URL`, `DATABASE_URL_UNPOOLED` (the direct connection, used only for migrations), `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`.
+
 ## Structure
 
 ```text

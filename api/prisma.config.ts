@@ -7,6 +7,10 @@ if (existsSync('.env')) process.loadEnvFile('.env')
 export default defineConfig({
   schema: 'prisma/schema.prisma',
   migrations: { path: 'prisma/migrations' },
-  // Empty when .env is missing, so `prisma generate` still works on a fresh clone.
-  datasource: { url: process.env.DATABASE_URL ?? '' },
+  // Only the CLI uses this. Migrations need the direct connection when the host
+  // also has a pooled one, as Neon does. Empty when .env is missing, so
+  // `prisma generate` still works on a fresh clone.
+  datasource: {
+    url: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL || '',
+  },
 })
