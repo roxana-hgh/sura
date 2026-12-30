@@ -1,4 +1,4 @@
-import type { Prisma } from '../../generated/prisma/client.js'
+import { Prisma } from '../../generated/prisma/client.js'
 import { HttpError } from '../../lib/http-error.js'
 import { prisma } from '../../lib/prisma.js'
 import type { CategoryInput, ItemInput } from './knowledge.schema.js'
@@ -13,6 +13,7 @@ const itemFields = {
   term: true,
   meaning: true,
   translation: true,
+  explanation: true,
   examples: {
     select: { text: true, translation: true, note: true },
     orderBy: { position: 'asc' },
@@ -96,11 +97,12 @@ function toExampleRows(examples: ItemInput['examples']) {
 }
 
 export async function createItem(userId: string, input: ItemInput) {
-  const { categoryIds, examples, ...fields } = input
+  const { categoryIds, examples, explanation, ...fields } = input
   await checkOwnsCategories(userId, categoryIds)
   const item = await prisma.knowledgeItem.create({
     data: {
       ...fields,
+      explanation: explanation ?? Prisma.DbNull,
       userId,
       examples: { create: toExampleRows(examples) },
       categories: { connect: categoryIds.map((id) => ({ id })) },
@@ -111,12 +113,13 @@ export async function createItem(userId: string, input: ItemInput) {
 }
 
 export async function updateItem(userId: string, id: string, input: ItemInput) {
-  const { categoryIds, examples, ...fields } = input
+  const { categoryIds, examples, explanation, ...fields } = input
   await checkOwnsCategories(userId, categoryIds)
   const item = await prisma.knowledgeItem.update({
     where: { id, userId },
     data: {
       ...fields,
+      explanation: explanation ?? Prisma.DbNull,
       // Both replace the whole list, in one transaction
       examples: { deleteMany: {}, create: toExampleRows(examples) },
       categories: {

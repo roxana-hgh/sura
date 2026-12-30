@@ -155,6 +155,8 @@ model KnowledgeItem {
   meaning       String?
   /// In the user's own language
   translation   String?
+  /// Rich text as a Tiptap document, see richTextSchema in the API
+  explanation   Json?
   examples      KnowledgeExample[]
   type          KnowledgeType?
   /// For words only

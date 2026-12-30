@@ -151,14 +151,13 @@ export function ItemForm({
           register={register}
           // Open when editing an item that already uses one of these fields
           defaultOpen={Boolean(
+            defaultValues.explanation ||
             defaultValues.type ||
             defaultValues.partOfSpeech ||
             defaultValues.pronunciation ||
             defaultValues.level,
           )}
-          pronunciationError={
-            errors.pronunciation && t('knowledge.item.tooLong')
-          }
+          errors={errors}
         />
       </FieldGroup>
       <div className="shrink-0 border-t px-4 py-3 md:px-5">

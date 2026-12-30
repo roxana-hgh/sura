@@ -1,5 +1,6 @@
 import type { CefrLevel } from '@/lib/profile-options'
 import type { CategoryColor } from './category-colors'
+import { plainText, type RichTextNode } from './rich-text'
 
 // The same values as the enums in api/prisma/schema.prisma.
 // Labels: knowledge.types.* and knowledge.partsOfSpeech.* in the i18n files.
@@ -43,6 +44,8 @@ export type KnowledgeItem = {
   meaning: string | null
   /** In the user's own language, for example Persian */
   translation: string | null
+  /** Usage, nuances and anything else, as rich text */
+  explanation: RichTextNode | null
   examples: KnowledgeExample[]
   type: KnowledgeType | null
   partOfSpeech: PartOfSpeech | null
@@ -61,6 +64,7 @@ export function matchesSearch(item: KnowledgeItem, query: string) {
     item.term,
     item.meaning ?? '',
     item.translation ?? '',
+    item.explanation ? plainText(item.explanation) : '',
     ...item.examples.flatMap(({ text, translation, note }) => [
       text,
       translation ?? '',

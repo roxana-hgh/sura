@@ -33,7 +33,12 @@ export function FormField({ label, hint, error, children }: Props) {
 
   return (
     <Field className="gap-1.5">
-      <FieldLabel htmlFor={id} className={cn('max-md:text-xs', textInset)}>
+      <FieldLabel
+        htmlFor={id}
+        className={cn('max-md:text-xs', textInset)}
+        // The browser does this for inputs, but not for the rich text editor
+        onClick={() => document.getElementById(id)?.focus()}
+      >
         {label}
       </FieldLabel>
       {children({

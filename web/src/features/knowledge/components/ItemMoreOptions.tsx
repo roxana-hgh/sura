@@ -4,6 +4,7 @@ import {
   Controller,
   useWatch,
   type Control,
+  type FieldErrors,
   type UseFormRegister,
 } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -23,12 +24,13 @@ import {
   partsOfSpeech,
 } from '../lib/knowledge'
 import type { ItemValues } from '../schemas/item.schema'
+import { RichTextEditor } from './RichText'
 
 type Props = {
   control: Control<ItemValues>
   register: UseFormRegister<ItemValues>
   defaultOpen: boolean
-  pronunciationError?: string
+  errors: FieldErrors<ItemValues>
 }
 
 /** The less important fields of the item form, closed until they are needed */
@@ -36,7 +38,7 @@ export function ItemMoreOptions({
   control,
   register,
   defaultOpen,
-  pronunciationError,
+  errors,
 }: Props) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(defaultOpen)
@@ -58,7 +60,7 @@ export function ItemMoreOptions({
   return (
     <Collapsible
       // An error must never stay hidden
-      open={open || pronunciationError !== undefined}
+      open={Boolean(open || errors.pronunciation || errors.explanation)}
       onOpenChange={changeOpen}
     >
       <CollapsibleTrigger className="group flex h-9 cursor-pointer items-center gap-2 rounded-full px-3.5 text-xs font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring md:h-8 md:px-4">
@@ -136,7 +138,7 @@ export function ItemMoreOptions({
           <div className={cn(!hasPartOfSpeech && '@sm/field-group:col-span-2')}>
             <FormField
               label={t('knowledge.item.pronunciation')}
-              error={pronunciationError}
+              error={errors.pronunciation && t('knowledge.item.tooLong')}
             >
               {(props) => (
                 <Input
@@ -146,6 +148,29 @@ export function ItemMoreOptions({
                   className="md:h-9"
                   {...props}
                   {...register('pronunciation')}
+                />
+              )}
+            </FormField>
+          </div>
+          <div className="@sm/field-group:col-span-2">
+            <FormField
+              label={t('knowledge.item.explanation')}
+              error={errors.explanation && t('knowledge.item.tooLong')}
+            >
+              {(props) => (
+                <Controller
+                  control={control}
+                  name="explanation"
+                  render={({ field }) => (
+                    <RichTextEditor
+                      {...props}
+                      ref={field.ref}
+                      label={t('knowledge.item.explanation')}
+                      defaultValue={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                    />
+                  )}
                 />
               )}
             </FormField>

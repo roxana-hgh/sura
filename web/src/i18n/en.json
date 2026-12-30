@@ -148,7 +148,16 @@
       "level": "Level",
       "pronunciation": "Pronunciation",
       "pronunciationExample": "/rɪˈmembər/",
-      "partOfSpeech": "Part of speech"
+      "partOfSpeech": "Part of speech",
+      "explanation": "Explanation"
+    },
+    "editor": {
+      "tools": "Text formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "bulletList": "Bullet list",
+      "orderedList": "Numbered list"
     },
     "example": {
       "add": "Add example",

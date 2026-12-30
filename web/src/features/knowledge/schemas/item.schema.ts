@@ -6,6 +6,7 @@ import {
   partsOfSpeech,
   type KnowledgeItem,
 } from '../lib/knowledge'
+import { isTooLong, type RichTextNode } from '../lib/rich-text'
 
 /** The same limit as in the API */
 export const maxExamples = 50
@@ -28,6 +29,10 @@ export const itemSchema = z.object({
   categoryIds: z.array(z.string()),
   meaning: z.string().trim().max(5000),
   translation: z.string().trim().max(5000),
+  // Comes from the editor, so only its size can be wrong
+  explanation: z
+    .custom<RichTextNode | null>()
+    .refine((value) => !isTooLong(value)),
   examples: z.array(exampleSchema),
   type: z.enum(knowledgeTypes).nullable(),
   partOfSpeech: z.enum(partsOfSpeech).nullable(),
@@ -44,6 +49,7 @@ export const emptyItemValues: ItemValues = {
   categoryIds: [],
   meaning: '',
   translation: '',
+  explanation: null,
   // One empty field, ready to type in
   examples: [emptyExample],
   type: null,
@@ -58,6 +64,7 @@ export function valuesFromItem(item: KnowledgeItem): ItemValues {
     categoryIds: item.categoryIds,
     meaning: item.meaning ?? '',
     translation: item.translation ?? '',
+    explanation: item.explanation,
     examples: item.examples.length
       ? item.examples.map(({ text, translation, note }) => ({
           text,

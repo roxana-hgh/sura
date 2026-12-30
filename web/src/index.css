@@ -230,12 +230,37 @@
   }
 }
 
+/* Text from the rich text editor, while typing and when reading it. Every
+   paragraph and list item takes its direction from its own first letters */
+@utility rich-text {
+  & p {
+    unicode-bidi: plaintext;
+    text-align: start;
+  }
+  & > * + * {
+    margin-block-start: 0.375rem;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li {
+    margin-inline-start: 1.25rem;
+  }
+  & li::marker {
+    color: var(--muted-foreground);
+  }
+}
+
 /* iPhone and iPad zoom the page in when a focused field has text below 16px.
    Only their browsers support this property. Outside the layers, so it wins
    over the text-* classes */
 @supports (-webkit-touch-callout: none) {
   input,
-  textarea {
+  textarea,
+  [contenteditable='true'] {
     font-size: 1rem;
   }
 }

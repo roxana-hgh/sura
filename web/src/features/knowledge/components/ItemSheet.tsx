@@ -13,6 +13,7 @@ import type { KnowledgeCategory, KnowledgeItem } from '../lib/knowledge'
 import { valuesFromItem, type ItemValues } from '../schemas/item.schema'
 import { CategoryTags } from './CategoryTags'
 import { ItemForm } from './ItemForm'
+import { RichTextView } from './RichText'
 
 type Props = {
   item: KnowledgeItem
@@ -134,7 +135,10 @@ function ItemFacts({ item }: { item: KnowledgeItem }) {
 function ItemDetails({ item }: { item: KnowledgeItem }) {
   const { t } = useTranslation()
   const isEmpty =
-    !item.meaning && !item.translation && item.examples.length === 0
+    !item.meaning &&
+    !item.translation &&
+    !item.explanation &&
+    item.examples.length === 0
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4 scrollbar-slim overflow-y-auto p-4 md:gap-5 md:py-5 md:ps-5 pointer-fine:pe-2.5 md:pointer-fine:pe-3.5">
@@ -151,6 +155,11 @@ function ItemDetails({ item }: { item: KnowledgeItem }) {
       {item.translation && (
         <Detail label={t('knowledge.item.translation')}>
           <p dir="auto">{item.translation}</p>
+        </Detail>
+      )}
+      {item.explanation && (
+        <Detail label={t('knowledge.item.explanation')}>
+          <RichTextView value={item.explanation} />
         </Detail>
       )}
       {item.examples.length > 0 && (
