@@ -1,7 +1,8 @@
-import { useState, type BaseSyntheticEvent } from 'react'
+import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { DateInput } from '@/components/common/DateInput'
 import { FormField } from '@/components/common/FormField'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -9,22 +10,13 @@ import { useCurrentUser } from '@/features/auth/hooks/use-current-user'
 import { authClient } from '@/features/auth/lib/auth-client'
 import { cefrLevels, genders } from '@/lib/profile-options'
 import {
-  minBirthDate,
+  birthDateProblem,
   profileSchema,
-  today,
   type ProfileValues,
 } from '../schemas/profile.schema'
 import { OptionalSelect } from './OptionalSelect'
 
 const inputClass = 'md:h-11'
-
-// The browser reports a half-typed date as empty. Saving that would silently
-// delete the date the user had before.
-function hasUnfinishedDate(event?: BaseSyntheticEvent) {
-  const form = event?.target as HTMLFormElement | undefined
-  const input = form?.elements.namedItem('birthDate')
-  return input instanceof HTMLInputElement && input.validity.badInput
-}
 
 export function ProfileForm() {
   const { t } = useTranslation()
@@ -36,6 +28,7 @@ export function ProfileForm() {
     handleSubmit,
     reset,
     setError,
+    trigger,
     formState: { errors, isDirty, isSubmitting },
   } = useForm<ProfileValues>({
     resolver: zodResolver(profileSchema),
@@ -47,12 +40,8 @@ export function ProfileForm() {
     },
   })
 
-  async function save(values: ProfileValues, event?: BaseSyntheticEvent) {
+  async function save(values: ProfileValues) {
     setSaved(false)
-    if (hasUnfinishedDate(event)) {
-      setError('birthDate', { type: 'unfinished' }, { shouldFocus: true })
-      return
-    }
     try {
       // Also reloads the session, so the header and Home show the new name
       const { error } = await authClient.updateUser({
@@ -107,22 +96,48 @@ export function ProfileForm() {
           />
         )}
       </FormField>
-      <FormField
-        label={t('settings.profile.birthDate')}
-        error={errors.birthDate && t('settings.profile.birthDateInvalid')}
-      >
-        {(props) => (
-          <Input
-            type="date"
-            autoComplete="bday"
-            min={minBirthDate}
-            max={today()}
-            className={inputClass}
-            {...props}
-            {...register('birthDate')}
-          />
-        )}
-      </FormField>
+      <Controller
+        control={control}
+        name="birthDate"
+        render={({ field, fieldState }) => {
+          const problem = fieldState.error && birthDateProblem(field.value)
+          return (
+            <FormField
+              label={t('settings.profile.birthDate')}
+              error={
+                problem
+                  ? t(`settings.profile.birthDateErrors.${problem}`)
+                  : undefined
+              }
+            >
+              {(props) => (
+                <DateInput
+                  {...props}
+                  ref={field.ref}
+                  label={t('settings.profile.birthDate')}
+                  autoComplete="bday"
+                  className={inputClass}
+                  value={field.value}
+                  onChange={(value) => {
+                    field.onChange(value)
+                    // Not while the date is still being typed
+                    if (
+                      fieldState.error ||
+                      birthDateProblem(value) !== 'incomplete'
+                    ) {
+                      void trigger('birthDate')
+                    }
+                  }}
+                  onBlur={() => {
+                    field.onBlur()
+                    void trigger('birthDate')
+                  }}
+                />
+              )}
+            </FormField>
+          )
+        }}
+      />
       <FormField label={t('settings.profile.gender')}>
         {(props) => (
           <Controller

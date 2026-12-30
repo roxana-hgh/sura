@@ -238,6 +238,14 @@
     "C1": "Advanced",
     "C2": "Proficient"
   },
+  "date": {
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "dayPlaceholder": "DD",
+    "monthPlaceholder": "MM",
+    "yearPlaceholder": "YYYY"
+  },
   "genders": {
     "female": "Female",
     "male": "Male",
@@ -252,7 +260,12 @@
       "nameTooLong": "Use 100 characters or fewer.",
       "email": "Email",
       "birthDate": "Date of birth",
-      "birthDateInvalid": "Enter a full date between 1900 and today.",
+      "birthDateErrors": {
+        "incomplete": "Enter the day, month and year.",
+        "impossible": "This date does not exist.",
+        "tooEarly": "Enter a year from 1900 on.",
+        "inFuture": "This date is in the future."
+      },
       "gender": "Gender",
       "level": "English level"
     },
