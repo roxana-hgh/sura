@@ -186,8 +186,7 @@
       "pronunciationExample": "/rɪˈmembər/",
       "partOfSpeech": "Part of speech",
       "explanation": "Explanation",
-      "notes": "Notes",
-      "addNote": "Add note"
+      "notes": "Notes"
     },
     "suggestion": {
       "label": "Suggestion from Sura",
@@ -256,6 +255,7 @@
     "usages": "When to use it",
     "examples": "Examples",
     "moreExamples": "More examples",
+    "notes": "Notes",
     "wrong": "Wrong:",
     "correct": "Correct:",
     "noDetails": "This topic has no details yet.",
@@ -329,7 +329,7 @@
     },
     "delete": "Delete topic",
     "deleteTitle": "Delete \"{{title}}\"?",
-    "deleteDescription": "Its structure, uses and examples are deleted too. You cannot undo this.",
+    "deleteDescription": "Its structure, uses and examples are deleted too. Linked notes stay. You cannot undo this.",
     "deleteCategory_zero": "This category has no topics.",
     "deleteCategory_one": "{{count}} topic stays in Grammar and only loses this category.",
     "deleteCategory_other": "{{count}} topics stay in Grammar and only lose this category.",
@@ -389,6 +389,7 @@
   },
   "notes": {
     "new": "New note",
+    "add": "Add note",
     "search": "Search your notes",
     "all": "All",
     "untitled": "Untitled note",
@@ -407,9 +408,9 @@
     "tooLong": "This note is too long to save.",
     "delete": "Delete note",
     "deleteTitle": "Delete this note?",
-    "deleteDescription": "The linked items stay in My Knowledge. You cannot undo this.",
-    "linkedCount_one": "{{count}} linked item",
-    "linkedCount_other": "{{count}} linked items",
+    "deleteDescription": "The linked items and grammar topics stay. You cannot undo this.",
+    "linkedCount_one": "{{count}} link",
+    "linkedCount_other": "{{count}} links",
     "folder": {
       "filter": "Folder",
       "label": "Folder",
@@ -427,6 +428,10 @@
     "items": {
       "link": "Link items",
       "title": "Linked items"
+    },
+    "topics": {
+      "link": "Link grammar",
+      "title": "Linked grammar topics"
     },
     "leaveDescription": "Your last changes could not be saved and will be lost."
   },

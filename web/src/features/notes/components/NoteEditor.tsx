@@ -19,6 +19,7 @@ import { noteExtensions } from '../lib/note-extensions'
 import type { SaveStatus } from '../lib/note-saver'
 import type { Note } from '../lib/notes'
 import { NoteItems } from './NoteItems'
+import { NoteTopics } from './NoteTopics'
 import { NoteToolbar } from './NoteToolbar'
 
 type Props = { note: Note; isNew: boolean }
@@ -31,6 +32,7 @@ export function NoteEditor({ note, isNew }: Props) {
   const [title, setTitle] = useState(note.title)
   const [folderId, setFolderId] = useState(note.folderId)
   const [itemIds, setItemIds] = useState(note.itemIds)
+  const [topicIds, setTopicIds] = useState(note.topicIds)
 
   const editor = useEditor({
     extensions: noteExtensions,
@@ -122,6 +124,13 @@ export function NoteEditor({ note, isNew }: Props) {
               onChange={(next) => {
                 setItemIds(next)
                 saver.change({ itemIds: next })
+              }}
+            />
+            <NoteTopics
+              topicIds={topicIds}
+              onChange={(next) => {
+                setTopicIds(next)
+                saver.change({ topicIds: next })
               }}
             />
           </div>

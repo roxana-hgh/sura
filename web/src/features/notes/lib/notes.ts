@@ -9,6 +9,8 @@ type NoteBase = {
   folderId: string | null
   /** The linked knowledge items */
   itemIds: string[]
+  /** The linked grammar topics */
+  topicIds: string[]
 }
 
 /** In the list: only the first words of the text */

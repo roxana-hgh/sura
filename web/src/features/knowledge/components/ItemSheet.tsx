@@ -9,11 +9,11 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
+import { LinkedNotes } from '@/features/notes/components/LinkedNotes'
 import type { KnowledgeCategory, KnowledgeItem } from '../lib/knowledge'
 import { valuesFromItem, type ItemValues } from '../schemas/item.schema'
 import { CategoryTags } from '@/components/common/CategoryTags'
 import { ItemForm } from './ItemForm'
-import { ItemNotes } from './ItemNotes'
 import { RichTextView } from '@/components/common/RichText'
 
 type Props = {
@@ -186,7 +186,7 @@ function ItemDetails({ item }: { item: KnowledgeItem }) {
         </Detail>
       )}
       <Detail label={t('knowledge.item.notes')}>
-        <ItemNotes itemId={item.id} />
+        <LinkedNotes kind="itemIds" id={item.id} />
       </Detail>
     </div>
   )

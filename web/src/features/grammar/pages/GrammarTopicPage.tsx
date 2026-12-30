@@ -3,7 +3,9 @@ import { ArrowLeft, Pencil, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { Panel } from '@/components/common/Panel'
 import { Button } from '@/components/ui/button'
+import { LinkedNotes } from '@/features/notes/components/LinkedNotes'
 import { isMissing } from '@/lib/api'
 import { useGoBack } from '@/lib/use-go-back'
 import { GrammarTopicView } from '../components/GrammarTopicView'
@@ -76,6 +78,9 @@ export function GrammarTopicPage() {
         topic={topic}
         category={categories.find(({ id }) => id === topic.categoryId)}
       />
+      <Panel title={t('grammar.notes')} className="mt-3.5 border">
+        <LinkedNotes kind="topicIds" id={topic.id} />
+      </Panel>
     </div>
   )
 }

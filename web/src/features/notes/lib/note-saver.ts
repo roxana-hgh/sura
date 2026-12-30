@@ -23,7 +23,7 @@ type Options = {
  */
 export class NoteSaver {
   private changes: NoteChanges = {}
-  /** The folder and items of a new note. They go along with the first change. */
+  /** The folder and links of a new note. They go along with the first change. */
   private initial: NoteChanges
   private timer: number | undefined
   private running: Promise<void> | undefined
@@ -109,10 +109,12 @@ export class NoteSaver {
     try {
       await this.request(changes)
     } catch (error) {
-      const { folderId, itemIds, ...text } = changes
-      const hasLinks = folderId !== undefined || itemIds !== undefined
+      const { folderId, itemIds, topicIds, ...text } = changes
+      const hasLinks = [folderId, itemIds, topicIds].some(
+        (link) => link !== undefined,
+      )
       if (errorStatus(error) !== 400 || !hasLinks) throw error
-      // The folder or an item was deleted in the meantime, for example in
+      // The folder or a linked record was deleted in the meantime, for example in
       // another tab. That must never stop the text from being saved.
       await this.request(text)
     }

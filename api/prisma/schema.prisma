@@ -220,7 +220,8 @@ model NoteFolder {
 }
 
 // The user's own text. It is in one folder or none, and can be linked to many
-// knowledge items. Deleting the folder or an item never deletes the note.
+// knowledge items and grammar topics. Deleting one of these, or the folder,
+// never deletes the note.
 model Note {
   id        String          @id @default(uuid(7)) @db.Uuid
   title     String          @default("")
@@ -235,6 +236,7 @@ model Note {
   folderId  String?         @db.Uuid
   folder    NoteFolder?     @relation(fields: [folderId], references: [id], onDelete: SetNull)
   items     KnowledgeItem[]
+  topics    GrammarTopic[]
 
   @@index([userId, updatedAt])
   @@index([folderId])
@@ -276,6 +278,7 @@ model GrammarTopic {
   patterns    GrammarPattern[]
   usages      GrammarUsage[]
   examples    GrammarExample[]
+  notes       Note[]
 
   @@index([userId, createdAt])
   @@index([categoryId])

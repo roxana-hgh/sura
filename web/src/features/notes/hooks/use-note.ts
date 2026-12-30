@@ -6,7 +6,7 @@ import * as notesApi from '../lib/notes-api'
 import { useNotesKey } from './use-notes'
 
 /** What a new note starts with. It travels in the state of the page address. */
-type NewNote = Pick<Note, 'folderId' | 'itemIds'>
+type NewNote = Pick<Note, 'folderId' | 'itemIds' | 'topicIds'>
 
 // Made in this tab and never opened yet, so there is no need to ask the API
 const freshIds = new Set<string>()
@@ -15,9 +15,13 @@ const freshIds = new Set<string>()
 export function useNewNote() {
   const navigate = useNavigate()
 
-  return ({ folderId = null, itemIds = [] }: Partial<NewNote> = {}) => {
+  return ({
+    folderId = null,
+    itemIds = [],
+    topicIds = [],
+  }: Partial<NewNote> = {}) => {
     const id = crypto.randomUUID()
-    const newNote: NewNote = { folderId, itemIds }
+    const newNote: NewNote = { folderId, itemIds, topicIds }
     freshIds.add(id)
     void navigate(`/notes/${id}`, { state: { newNote } })
   }

@@ -16,16 +16,25 @@ const noteFields = {
   createdAt: true,
   updatedAt: true,
   items: { select: { id: true } },
+  topics: { select: { id: true } },
 } as const
 
 const previewLength = 200
 
-// The web app works with a list of item ids
-function withItemIds<T extends { items: { id: string }[] }>({
-  items,
-  ...note
-}: T) {
-  return { ...note, itemIds: items.map(({ id }) => id) }
+type Links = { items: { id: string }[]; topics: { id: string }[] }
+
+// The web app works with lists of ids
+function withLinkIds<T extends Links>({ items, topics, ...note }: T) {
+  return {
+    ...note,
+    itemIds: items.map(({ id }) => id),
+    topicIds: topics.map(({ id }) => id),
+  }
+}
+
+/** The other way around, for Prisma */
+function toRecords(ids: string[]) {
+  return ids.map((id) => ({ id }))
 }
 
 export function listFolders(userId: string) {
@@ -85,7 +94,7 @@ export async function listNotes(userId: string, search?: string) {
     orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
   })
   return notes.map(({ text, ...note }) => ({
-    ...withItemIds(note),
+    ...withLinkIds(note),
     preview: text.trim().slice(0, previewLength),
   }))
 }
@@ -104,39 +113,41 @@ export async function getNote(userId: string, id: string) {
     where: { id, userId },
     select: { ...noteFields, content: true },
   })
-  return withItemIds(note)
+  return withLinkIds(note)
 }
 
 /** Answers without the content: the editor already has it, maybe a newer one. */
 export async function createNote(userId: string, input: NewNoteInput) {
   await checkOwnsLinks(userId, input)
-  const { itemIds = [], content, ...fields } = input
+  const { itemIds = [], topicIds = [], content, ...fields } = input
   const note = await prisma.note.create({
     data: {
       ...fields,
       ...contentData(content),
       userId,
-      items: { connect: itemIds.map((id) => ({ id })) },
+      items: { connect: toRecords(itemIds) },
+      topics: { connect: toRecords(topicIds) },
     },
     select: noteFields,
   })
-  return withItemIds(note)
+  return withLinkIds(note)
 }
 
 /** Fields that are not in the input stay as they are. */
 export async function updateNote(userId: string, id: string, input: NoteInput) {
   await checkOwnsLinks(userId, input)
-  const { itemIds, content, ...fields } = input
+  const { itemIds, topicIds, content, ...fields } = input
   const note = await prisma.note.update({
     where: { id, userId },
     data: {
       ...fields,
       ...contentData(content),
-      items: itemIds && { set: itemIds.map((itemId) => ({ id: itemId })) },
+      items: itemIds && { set: toRecords(itemIds) },
+      topics: topicIds && { set: toRecords(topicIds) },
     },
     select: noteFields,
   })
-  return withItemIds(note)
+  return withLinkIds(note)
 }
 
 export async function deleteNote(userId: string, id: string) {
@@ -150,10 +161,10 @@ function contentData(content: NoteInput['content']) {
   return { content, text: plainText(content) }
 }
 
-/** Without this, a user could link a note to a folder or item of someone else. */
+/** Without this, a user could link a note to a record of someone else. */
 async function checkOwnsLinks(
   userId: string,
-  { folderId, itemIds }: NoteInput,
+  { folderId, itemIds, topicIds }: NoteInput,
 ) {
   if (folderId) {
     const owned = await prisma.noteFolder.count({
@@ -169,6 +180,14 @@ async function checkOwnsLinks(
     })
     if (owned !== itemIds.length) {
       throw new HttpError(400, 'UNKNOWN_ITEM', 'This item does not exist.')
+    }
+  }
+  if (topicIds?.length) {
+    const owned = await prisma.grammarTopic.count({
+      where: { userId, id: { in: topicIds } },
+    })
+    if (owned !== topicIds.length) {
+      throw new HttpError(400, 'UNKNOWN_TOPIC', 'This topic does not exist.')
     }
   }
 }

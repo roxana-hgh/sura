@@ -17,7 +17,11 @@ export function useNoteSaver(note: Note, isNew: boolean) {
       new NoteSaver({
         id: note.id,
         newNote: isNew
-          ? { folderId: note.folderId, itemIds: note.itemIds }
+          ? {
+              folderId: note.folderId,
+              itemIds: note.itemIds,
+              topicIds: note.topicIds,
+            }
           : null,
         onSaved: () =>
           void queryClient.invalidateQueries({ queryKey: [...key, 'list'] }),

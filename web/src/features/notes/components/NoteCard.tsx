@@ -13,6 +13,7 @@ type Props = {
 /** A click anywhere on the card opens the note. */
 export function NoteCard({ note, folderName }: Props) {
   const { t } = useTranslation()
+  const links = note.itemIds.length + note.topicIds.length
 
   return (
     <article className="relative flex h-full min-h-32 min-w-0 flex-col rounded-2xl border bg-card p-4.5 transition-colors hover:border-muted-foreground/40 has-focus-visible:ring-2 has-focus-visible:ring-ring">
@@ -46,12 +47,12 @@ export function NoteCard({ note, folderName }: Props) {
             </span>
           </span>
         )}
-        {note.itemIds.length > 0 && (
+        {links > 0 && (
           <span className="ms-auto flex shrink-0 items-center gap-1 tabular-nums">
             <Link2 aria-hidden="true" className="size-3.5" />
-            <span aria-hidden="true">{note.itemIds.length}</span>
+            <span aria-hidden="true">{links}</span>
             <span className="sr-only">
-              {t('notes.linkedCount', { count: note.itemIds.length })}
+              {t('notes.linkedCount', { count: links })}
             </span>
           </span>
         )}
