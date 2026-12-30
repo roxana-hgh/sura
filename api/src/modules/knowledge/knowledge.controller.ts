@@ -4,6 +4,7 @@ import {
   categorySchema,
   idSchema,
   itemSchema,
+  newItemSchema,
   suggestionSchema,
 } from './knowledge.schema.js'
 import * as knowledge from './knowledge.service.js'
@@ -43,7 +44,7 @@ export async function listItems(_req: Request, res: AuthResponse) {
 }
 
 export async function createItem(req: Request, res: AuthResponse) {
-  const input = itemSchema.parse(req.body)
+  const input = newItemSchema.parse(req.body)
   res.status(201).json(await knowledge.createItem(res.locals.userId, input))
 }
 

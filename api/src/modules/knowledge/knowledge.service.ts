@@ -1,7 +1,11 @@
 import { Prisma } from '../../generated/prisma/client.js'
 import { HttpError } from '../../lib/http-error.js'
 import { prisma } from '../../lib/prisma.js'
-import type { CategoryInput, ItemInput } from './knowledge.schema.js'
+import type {
+  CategoryInput,
+  ItemInput,
+  NewItemInput,
+} from './knowledge.schema.js'
 
 // Every query here has the userId in it, so nobody can read or change the
 // records of another user. For them such a record simply does not exist (404).
@@ -96,20 +100,40 @@ function toExampleRows(examples: ItemInput['examples']) {
   return examples.map((example, position) => ({ ...example, position }))
 }
 
-export async function createItem(userId: string, input: ItemInput) {
-  const { categoryIds, examples, explanation, ...fields } = input
+/** With a captureId, that text also leaves the Inbox: both happen or neither. */
+export async function createItem(userId: string, input: NewItemInput) {
+  const { categoryIds, examples, explanation, captureId, ...fields } = input
   await checkOwnsCategories(userId, categoryIds)
-  const item = await prisma.knowledgeItem.create({
-    data: {
-      ...fields,
-      explanation: explanation ?? Prisma.DbNull,
-      userId,
-      examples: { create: toExampleRows(examples) },
-      categories: { connect: categoryIds.map((id) => ({ id })) },
-    },
-    select: itemFields,
+  const item = await prisma.$transaction(async (tx) => {
+    if (captureId) await takeFromInbox(tx, userId, captureId)
+    return tx.knowledgeItem.create({
+      data: {
+        ...fields,
+        explanation: explanation ?? Prisma.DbNull,
+        userId,
+        captureId,
+        examples: { create: toExampleRows(examples) },
+        categories: { connect: categoryIds.map((id) => ({ id })) },
+      },
+      select: itemFields,
+    })
   })
   return toItem(item)
+}
+
+/** Works only once per capture, so sending twice cannot make two items. */
+async function takeFromInbox(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  id: string,
+) {
+  const { count } = await tx.capture.updateMany({
+    where: { id, userId, sortedAt: null },
+    data: { sortedAt: new Date() },
+  })
+  if (count === 0) {
+    throw new HttpError(409, 'NOT_IN_INBOX', 'This text is not in the Inbox.')
+  }
 }
 
 export async function updateItem(userId: string, id: string, input: ItemInput) {

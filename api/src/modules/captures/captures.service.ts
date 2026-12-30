@@ -6,10 +6,10 @@ import type { CaptureInput } from './captures.schema.js'
 
 const captureFields = { id: true, text: true, createdAt: true } as const
 
-/** Newest first. */
+/** What is still in the Inbox, newest first. */
 export function listCaptures(userId: string) {
   return prisma.capture.findMany({
-    where: { userId },
+    where: { userId, sortedAt: null },
     select: captureFields,
     orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
   })

@@ -46,8 +46,14 @@ export const itemSchema = z.object({
     .transform((ids) => [...new Set(ids)]),
 })
 
+// A new item can be made from a text in the Inbox
+export const newItemSchema = itemSchema.extend({
+  captureId: idSchema.optional(),
+})
+
 // Only the term is needed to ask for a suggestion
 export const suggestionSchema = itemSchema.pick({ term: true })
 
 export type CategoryInput = z.infer<typeof categorySchema>
 export type ItemInput = z.infer<typeof itemSchema>
+export type NewItemInput = z.infer<typeof newItemSchema>

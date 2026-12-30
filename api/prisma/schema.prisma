@@ -177,8 +177,12 @@ model KnowledgeItem {
   user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   categories    KnowledgeCategory[]
   notes         Note[]
+  /// The Inbox text it was made from
+  captureId     String?             @db.Uuid
+  capture       Capture?            @relation(fields: [captureId], references: [id], onDelete: SetNull)
 
   @@index([userId, createdAt])
+  @@index([captureId])
   @@map("knowledge_items")
 }
 
@@ -235,14 +239,17 @@ model Note {
   @@map("notes")
 }
 
-// Something in the Inbox, waiting to be sorted. The text is stored exactly as
-// the user wrote it and never changes.
+// A text the user saved for later. It is stored exactly as written and never
+// changes, also after an item was made from it.
 model Capture {
-  id        String   @id @default(uuid(7)) @db.Uuid
+  id        String          @id @default(uuid(7)) @db.Uuid
   text      String
-  createdAt DateTime @default(now())
+  createdAt DateTime        @default(now())
+  /// When it became an item. Until then it is in the Inbox.
+  sortedAt  DateTime?
   userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     KnowledgeItem[]
 
   @@index([userId, createdAt])
   @@map("captures")
