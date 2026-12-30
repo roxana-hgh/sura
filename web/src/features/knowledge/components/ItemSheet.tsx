@@ -86,7 +86,7 @@ export function ItemSheet({
                 trigger={
                   <Button
                     variant="ghost"
-                    size="lg"
+                  
                     className="text-destructive hover:text-destructive"
                   >
                     <Trash2 aria-hidden="true" />
@@ -98,7 +98,7 @@ export function ItemSheet({
                 confirmLabel={t('knowledge.item.delete')}
                 onConfirm={onDelete}
               />
-              <Button size="lg" onClick={() => setEditing(true)}>
+              <Button onClick={() => setEditing(true)}>
                 <Pencil aria-hidden="true" />
                 {t('common.edit')}
               </Button>
@@ -198,7 +198,7 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
       <h3 className="mb-1 text-xs font-medium text-muted-foreground">
         {label}
       </h3>
-      <div className="text-sm wrap-break-word md:text-base">{children}</div>
+      <div className="text-sm wrap-break-word ">{children}</div>
     </section>
   )
 }
