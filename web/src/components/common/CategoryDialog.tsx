@@ -23,17 +23,18 @@ import {
   categoryColors,
   type CategoryColor,
 } from '@/lib/category-colors'
-import type { KnowledgeCategory } from '../lib/knowledge'
-import { categorySchema, type CategoryValues } from '../schemas/category.schema'
+import { categorySchema, type CategoryValues } from '@/lib/category.schema'
+
+type Category = CategoryValues & { id: string }
 
 type Props = {
   /** The button that opens it */
   trigger: ReactElement
-  categories: KnowledgeCategory[]
+  categories: Category[]
   /** The category to edit. Without it, the form makes a new one */
-  category?: KnowledgeCategory
-  /** How many items are in the category, for the question before deleting */
-  itemCount?: number
+  category?: Category
+  /** Says what happens to the content of the category, before deleting it */
+  deleteDescription?: string
   /** When it rejects, the form stays open and shows an error */
   onSave: (values: CategoryValues) => Promise<void>
   onDelete?: () => Promise<void>
@@ -44,7 +45,7 @@ export function CategoryDialog({
   trigger,
   categories,
   category,
-  itemCount = 0,
+  deleteDescription = '',
   onSave,
   onDelete,
 }: Props) {
@@ -61,7 +62,7 @@ export function CategoryDialog({
       >
         <DialogHeader>
           <DialogTitle>
-            {t(category ? 'knowledge.category.edit' : 'knowledge.category.new')}
+            {t(category ? 'category.edit' : 'category.new')}
           </DialogTitle>
         </DialogHeader>
         {/* Unmounts when the dialog closes, so it always starts fresh */}
@@ -83,13 +84,11 @@ export function CategoryDialog({
                   {t('common.delete')}
                 </Button>
               }
-              title={t('knowledge.category.deleteTitle', {
+              title={t('category.deleteTitle', {
                 name: category.name,
               })}
-              description={t('knowledge.category.deleteDescription', {
-                count: itemCount,
-              })}
-              confirmLabel={t('knowledge.category.delete')}
+              description={deleteDescription}
+              confirmLabel={t('category.delete')}
               onConfirm={async () => {
                 await onDelete()
                 setOpen(false)
@@ -103,7 +102,7 @@ export function CategoryDialog({
 }
 
 // The first color no category has yet, or the one used the least
-function leastUsedColor(categories: KnowledgeCategory[]) {
+function leastUsedColor(categories: Category[]) {
   const uses = (color: CategoryColor) =>
     categories.filter((category) => category.color === color).length
   return categoryColors.reduce((best, color) =>
@@ -159,13 +158,13 @@ function CategoryForm({ category, categories, onSave, children }: FormProps) {
       className="flex flex-col gap-4 md:gap-5"
     >
       <FormField
-        label={t('knowledge.category.name')}
+        label={t('category.name')}
         error={
           errors.name &&
           t(
             errors.name.type === 'taken'
-              ? 'knowledge.category.nameTaken'
-              : 'knowledge.category.nameInvalid',
+              ? 'category.nameTaken'
+              : 'category.nameInvalid',
           )
         }
       >
@@ -182,20 +181,20 @@ function CategoryForm({ category, categories, onSave, children }: FormProps) {
 
       <FieldSet className="gap-0">
         <FieldLegend variant="label" className="px-3.5 md:px-4">
-          {t('knowledge.category.color')}
+          {t('category.color')}
         </FieldLegend>
         {/* One row: the full width on phones, side by side from sm */}
         <div className="-mx-1.5 grid grid-cols-8 sm:me-0 sm:w-fit">
           {categoryColors.map((color) => (
             <label
               key={color}
-              title={t(`knowledge.colors.${color}`)}
+              title={t(`category.colors.${color}`)}
               className="relative grid h-9 cursor-pointer place-items-center sm:size-10"
             >
               <input
                 type="radio"
                 value={color}
-                aria-label={t(`knowledge.colors.${color}`)}
+                aria-label={t(`category.colors.${color}`)}
                 className="peer sr-only"
                 {...register('color')}
               />
@@ -223,7 +222,7 @@ function CategoryForm({ category, categories, onSave, children }: FormProps) {
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting
             ? t('common.saving')
-            : t(category ? 'common.save' : 'knowledge.category.submit')}
+            : t(category ? 'common.save' : 'category.submit')}
         </Button>
       </DialogFooter>
     </form>

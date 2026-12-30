@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCurrentUser } from '@/features/auth/hooks/use-current-user'
 import * as knowledgeApi from '../lib/knowledge-api'
-import type { CategoryValues } from '../schemas/category.schema'
+import type { CategoryValues } from '@/lib/category.schema'
 import { itemFromValues, type ItemValues } from '../schemas/item.schema'
 
 // The user id is part of the key, so the next person who logs in in this tab

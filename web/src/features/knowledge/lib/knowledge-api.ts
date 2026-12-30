@@ -1,5 +1,5 @@
 import { api, errorStatus } from '@/lib/api'
-import type { CategoryValues } from '../schemas/category.schema'
+import type { CategoryValues } from '@/lib/category.schema'
 import type { KnowledgeCategory, KnowledgeItem } from './knowledge'
 
 export type ItemInput = Omit<KnowledgeItem, 'id' | 'createdAt'>

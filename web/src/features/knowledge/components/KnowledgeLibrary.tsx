@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/common/PageHeader'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { AddItemSheet } from './AddItemSheet'
-import { CategoryDialog } from './CategoryDialog'
+import { CategoryDialog } from '@/components/common/CategoryDialog'
 import { CategoryFilter } from './CategoryFilter'
 import { KnowledgeCard } from './KnowledgeCard'
 import { useKnowledgeActions } from '../hooks/use-knowledge'
@@ -107,11 +107,11 @@ export function KnowledgeLibrary({ items, categories }: Props) {
                 <CategoryDialog
                   category={category}
                   categories={categories}
-                  itemCount={
-                    items.filter((item) =>
+                  deleteDescription={t('knowledge.deleteCategory', {
+                    count: items.filter((item) =>
                       item.categoryIds.includes(category.id),
-                    ).length
-                  }
+                    ).length,
+                  })}
                   onSave={(values) =>
                     actions.updateCategory(category.id, values)
                   }
@@ -119,8 +119,8 @@ export function KnowledgeLibrary({ items, categories }: Props) {
                   trigger={
                     <Button
                       variant="ghost"
-                      title={t('knowledge.category.edit')}
-                      aria-label={t('knowledge.category.edit')}
+                      title={t('category.edit')}
+                      aria-label={t('category.edit')}
                       className={`${smallAction} size-9 px-0`}
                     >
                       <Pencil aria-hidden="true" />
@@ -140,9 +140,7 @@ export function KnowledgeLibrary({ items, categories }: Props) {
                     className={`${smallAction} border-dashed border-input`}
                   >
                     <Plus aria-hidden="true" />
-                    <span className="max-md:sr-only">
-                      {t('knowledge.category.new')}
-                    </span>
+                    <span className="max-md:sr-only">{t('category.new')}</span>
                   </Button>
                 }
               />

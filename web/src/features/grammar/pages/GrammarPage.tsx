@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Plus, Search } from 'lucide-react'
+import { Pencil, Plus, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
+import { CategoryDialog } from '@/components/common/CategoryDialog'
 import { ChoiceChip } from '@/components/common/ChoiceChip'
 import { OptionalSelect } from '@/components/common/OptionalSelect'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -11,13 +12,18 @@ import { Input } from '@/components/ui/input'
 import { categoryColorClasses } from '@/lib/category-colors'
 import { cefrLevels } from '@/lib/profile-options'
 import { GrammarCard } from '../components/GrammarCard'
-import { useGrammar } from '../hooks/use-grammar'
+import { useGrammar, useGrammarActions } from '../hooks/use-grammar'
 import { matchesSearch, uncategorized } from '../lib/grammar'
+
+// Round and icon-only on phones, with a touch area of 40px
+const smallAction =
+  'relative text-muted-foreground max-md:size-8 max-md:px-0 max-md:after:absolute max-md:after:-inset-1'
 
 export function GrammarPage() {
   const { t } = useTranslation()
   const [query, setQuery] = useState('')
   const { topics, categories } = useGrammar()
+  const actions = useGrammarActions()
 
   // In the address, so going back from a topic keeps the same filters
   const [params, setParams] = useSearchParams()
@@ -57,7 +63,9 @@ export function GrammarPage() {
 
   function emptyMessage() {
     if (visible.length > 0) return null
-    return t(topics.length === 0 ? 'grammar.empty' : 'grammar.noMatch')
+    if (topics.length === 0) return t('grammar.empty')
+    if (!query.trim() && level === null) return t('grammar.emptyCategory')
+    return t('grammar.noMatch')
   }
 
   return (
@@ -113,41 +121,92 @@ export function GrammarPage() {
 
       <fieldset className="mt-2 min-w-0">
         <legend className="sr-only">{t('grammar.filter')}</legend>
-        <ScrollRow
-          value={filter}
-          count={categories.length + (hasUncategorized ? 1 : 0)}
-        >
-          <ChoiceChip
-            type="radio"
-            name="grammar-category-filter"
-            label={t('grammar.all')}
-            count={found.length}
-            checked={filter === null}
-            onChange={() => choose('category', null)}
-          />
-          {categories.map(({ id, name, color }) => (
-            <ChoiceChip
-              key={id}
-              type="radio"
-              name="grammar-category-filter"
-              label={name}
-              dotClass={categoryColorClasses[color].dot}
-              count={inCategory(id).length}
-              checked={filter === id}
-              onChange={() => choose('category', id)}
-            />
-          ))}
-          {hasUncategorized && (
+        <div className="flex items-center gap-2">
+          <ScrollRow
+            value={filter}
+            count={categories.length + (hasUncategorized ? 1 : 0)}
+          >
             <ChoiceChip
               type="radio"
               name="grammar-category-filter"
-              label={t('grammar.uncategorized')}
-              count={inCategory(null).length}
-              checked={filter === uncategorized}
-              onChange={() => choose('category', uncategorized)}
+              label={t('grammar.all')}
+              count={found.length}
+              checked={filter === null}
+              onChange={() => choose('category', null)}
             />
-          )}
-        </ScrollRow>
+            {categories.map(({ id, name, color }) => (
+              <ChoiceChip
+                key={id}
+                type="radio"
+                name="grammar-category-filter"
+                label={name}
+                dotClass={categoryColorClasses[color].dot}
+                count={inCategory(id).length}
+                checked={filter === id}
+                onChange={() => choose('category', id)}
+              />
+            ))}
+            {hasUncategorized && (
+              <ChoiceChip
+                type="radio"
+                name="grammar-category-filter"
+                label={t('grammar.uncategorized')}
+                count={inCategory(null).length}
+                checked={filter === uncategorized}
+                onChange={() => choose('category', uncategorized)}
+              />
+            )}
+          </ScrollRow>
+          <div className="flex shrink-0 gap-2">
+            {category && (
+              <CategoryDialog
+                category={category}
+                categories={categories}
+                deleteDescription={t('grammar.deleteCategory', {
+                  count: topics.filter(
+                    (topic) => topic.categoryId === category.id,
+                  ).length,
+                })}
+                onSave={(values) => actions.updateCategory(category.id, values)}
+                onDelete={async () => {
+                  await actions.deleteCategory(category.id)
+                  choose('category', null)
+                }}
+                trigger={
+                  <Button
+                    variant="ghost"
+                    title={t('category.edit')}
+                    aria-label={t('category.edit')}
+                    className={`${smallAction} size-9 px-0`}
+                  >
+                    <Pencil aria-hidden="true" />
+                  </Button>
+                }
+              />
+            )}
+            <CategoryDialog
+              categories={categories}
+              // Open the new category, so the next topic goes into it
+              onSave={async (values) => {
+                const id = await actions.addCategory(values)
+                setQuery('')
+                setParams(
+                  { category: id },
+                  { replace: true, preventScrollReset: true },
+                )
+              }}
+              trigger={
+                <Button
+                  variant="ghost"
+                  className={`${smallAction} border-dashed border-input`}
+                >
+                  <Plus aria-hidden="true" />
+                  <span className="max-md:sr-only">{t('category.new')}</span>
+                </Button>
+              }
+            />
+          </div>
+        </div>
       </fieldset>
 
       <ul className="mt-3 grid gap-3.5 empty:hidden md:mt-5 @xl:grid-cols-2 @4xl:grid-cols-3">

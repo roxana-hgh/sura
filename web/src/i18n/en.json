@@ -134,6 +134,27 @@
     "deleteTitle": "Delete this text?",
     "deleteDescription": "You cannot undo this."
   },
+  "category": {
+    "new": "New category",
+    "name": "Name",
+    "nameInvalid": "Use 1 to 40 characters.",
+    "nameTaken": "You already have a category with this name.",
+    "color": "Color",
+    "submit": "Create category",
+    "edit": "Edit category",
+    "deleteTitle": "Delete \"{{name}}\"?",
+    "delete": "Delete category",
+    "colors": {
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "teal": "Teal",
+      "blue": "Blue",
+      "violet": "Violet",
+      "gray": "Gray"
+    }
+  },
   "knowledge": {
     "search": "Search your knowledge",
     "filter": "Category",
@@ -200,30 +221,9 @@
       "addNoteTo": "Add note to example {{number}}",
       "remove": "Remove example {{number}}"
     },
-    "category": {
-      "new": "New category",
-      "name": "Name",
-      "nameInvalid": "Use 1 to 40 characters.",
-      "nameTaken": "You already have a category with this name.",
-      "color": "Color",
-      "submit": "Create category",
-      "edit": "Edit category",
-      "deleteTitle": "Delete \"{{name}}\"?",
-      "deleteDescription_zero": "This category has no items.",
-      "deleteDescription_one": "{{count}} item stays in My Knowledge and only loses this category.",
-      "deleteDescription_other": "{{count}} items stay in My Knowledge and only lose this category.",
-      "delete": "Delete category"
-    },
-    "colors": {
-      "red": "Red",
-      "orange": "Orange",
-      "yellow": "Yellow",
-      "green": "Green",
-      "teal": "Teal",
-      "blue": "Blue",
-      "violet": "Violet",
-      "gray": "Gray"
-    },
+    "deleteCategory_zero": "This category has no items.",
+    "deleteCategory_one": "{{count}} item stays in My Knowledge and only loses this category.",
+    "deleteCategory_other": "{{count}} items stay in My Knowledge and only lose this category.",
     "types": {
       "word": "Word",
       "phrase": "Phrase",
@@ -323,6 +323,13 @@
       "noteAdd": "Add note",
       "noteAddTo": "Add note to example {{number}}"
     },
+    "delete": "Delete topic",
+    "deleteTitle": "Delete \"{{title}}\"?",
+    "deleteDescription": "Its structure, uses and examples are deleted too. You cannot undo this.",
+    "deleteCategory_zero": "This category has no topics.",
+    "deleteCategory_one": "{{count}} topic stays in Grammar and only loses this category.",
+    "deleteCategory_other": "{{count}} topics stay in Grammar and only lose this category.",
+    "emptyCategory": "Nothing in this category yet.",
     "empty": "No grammar topics yet. Use Add topic to write your first one.",
     "noMatch": "Nothing matches. Try another word, category or level."
   },
