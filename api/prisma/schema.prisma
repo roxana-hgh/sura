@@ -47,6 +47,8 @@ model User {
   knowledgeItems      KnowledgeItem[]
   noteFolders         NoteFolder[]
   notes               Note[]
+  grammarCategories   GrammarCategory[]
+  grammarTopics       GrammarTopic[]
   aiUsage             AiUsage[]
   captures            Capture[]
 
@@ -237,6 +239,97 @@ model Note {
   @@index([userId, updatedAt])
   @@index([folderId])
   @@map("notes")
+}
+
+// Separate from the categories of My Knowledge.
+model GrammarCategory {
+  id        String         @id @default(uuid(7)) @db.Uuid
+  name      String
+  color     CategoryColor
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @default(now()) @updatedAt
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topics    GrammarTopic[]
+
+  @@unique([userId, name])
+  @@map("grammar_categories")
+}
+
+// For example "Present perfect". Only the title is required. It is in one
+// category or none, and deleting the category never deletes the topic.
+model GrammarTopic {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  title       String
+  /// One line that says what the topic is about
+  summary     String?
+  /// How advanced the topic is, not how hard this user finds it
+  level       CefrLevel?
+  /// Rich text as a Tiptap document, see src/lib/rich-text.ts
+  explanation Json?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @default(now()) @updatedAt
+  userId      String
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categoryId  String?          @db.Uuid
+  category    GrammarCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  patterns    GrammarPattern[]
+  usages      GrammarUsage[]
+  examples    GrammarExample[]
+
+  @@index([userId, createdAt])
+  @@index([categoryId])
+  @@map("grammar_topics")
+}
+
+// One row of the structure, for example "Question": "have / has + subject + V3?"
+model GrammarPattern {
+  id       String       @id @default(uuid(7)) @db.Uuid
+  label    String?
+  pattern  String
+  position Int
+  topicId  String       @db.Uuid
+  topic    GrammarTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@index([topicId, position])
+  @@map("grammar_patterns")
+}
+
+// One situation where the topic is used, for example "Life experiences".
+model GrammarUsage {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  title       String
+  description String?
+  position    Int
+  topicId     String           @db.Uuid
+  topic       GrammarTopic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  examples    GrammarExample[]
+
+  @@index([topicId, position])
+  @@map("grammar_usages")
+}
+
+// Always has a topic. With a usageId it belongs to that use of the same topic,
+// and is deleted with it.
+model GrammarExample {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  /// The correct sentence
+  text        String
+  /// The same sentence with a common mistake
+  wrong       String?
+  /// In the user's own language
+  translation String?
+  note        String?
+  /// Its place among the examples of the same use, or of the topic itself
+  position    Int
+  topicId     String        @db.Uuid
+  topic       GrammarTopic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  usageId     String?       @db.Uuid
+  usage       GrammarUsage? @relation(fields: [usageId], references: [id], onDelete: Cascade)
+
+  @@index([topicId, position])
+  @@index([usageId])
+  @@map("grammar_examples")
 }
 
 // A text the user saved for later. It is stored exactly as written and never
