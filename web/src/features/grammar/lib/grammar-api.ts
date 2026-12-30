@@ -32,6 +32,17 @@ export function deleteTopic(id: string) {
   return remove(`${topics}/${id}`)
 }
 
+/** What the AI writes about a topic. Nothing is saved. */
+export async function suggestTopic(title: string) {
+  const { data } = await api.post<Omit<TopicInput, 'title'>>(
+    '/grammar/suggestions',
+    { title },
+    // Free AI models are slow, and the API tries several of them
+    { timeout: 120_000 },
+  )
+  return data
+}
+
 export async function getCategories() {
   return (await api.get<GrammarCategory[]>(categories)).data
 }

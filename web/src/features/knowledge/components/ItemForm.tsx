@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { ChoiceChip } from '@/components/common/ChoiceChip'
+import { FillWithSura } from '@/components/common/FillWithSura'
 import { FormField } from '@/components/common/FormField'
 import { Button } from '@/components/ui/button'
 import {
@@ -18,7 +19,6 @@ import { categoryColorClasses } from '@/lib/category-colors'
 import type { KnowledgeCategory } from '../lib/knowledge'
 import { itemSchema, type ItemValues } from '../schemas/item.schema'
 import { ExampleFields } from './ExampleFields'
-import { FillWithSura } from './FillWithSura'
 import { ItemMoreOptions } from './ItemMoreOptions'
 
 const inputClass = 'md:h-9'
@@ -118,7 +118,11 @@ export function ItemForm({
             />
           )}
         </FormField>
-        <FillWithSura request={fillRequest} onClick={() => void fill()} />
+        <FillWithSura
+          request={fillRequest}
+          filled={fillRequest.data === true}
+          onClick={() => void fill()}
+        />
         <FieldSet
           className="min-w-0 gap-0"
           aria-describedby="item-categories-note"

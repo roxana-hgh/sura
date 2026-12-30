@@ -42,4 +42,7 @@ export const topicSchema = z.object({
   examples: examplesSchema,
 })
 
+// Only the title is needed to ask for a suggestion
+export const suggestionSchema = topicSchema.pick({ title: true })
+
 export type TopicInput = z.infer<typeof topicSchema>

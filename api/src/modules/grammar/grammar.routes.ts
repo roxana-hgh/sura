@@ -12,6 +12,9 @@ grammarRouter.post('/categories', controller.createCategory)
 grammarRouter.put('/categories/:id', controller.updateCategory)
 grammarRouter.delete('/categories/:id', controller.deleteCategory)
 
+// Asks the AI, saves nothing
+grammarRouter.post('/suggestions', controller.suggestTopic)
+
 grammarRouter.get('/topics', controller.listTopics)
 grammarRouter.post('/topics', controller.createTopic)
 grammarRouter.get('/topics/:id', controller.getTopic)

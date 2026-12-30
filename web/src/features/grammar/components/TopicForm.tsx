@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useBlocker } from 'react-router'
+import { FillWithSura } from '@/components/common/FillWithSura'
 import { FormField } from '@/components/common/FormField'
 import { LeaveDialog } from '@/components/common/LeaveDialog'
 import { OptionalSelect } from '@/components/common/OptionalSelect'
@@ -12,6 +13,7 @@ import { FieldGroup } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { errorCode } from '@/lib/api'
 import { cefrLevels } from '@/lib/profile-options'
+import { useFillWithSura } from '../hooks/use-fill-with-sura'
 import type { GrammarCategory } from '../lib/grammar'
 import { topicSchema, type TopicValues } from '../schemas/topic.schema'
 import { ExampleFields } from './ExampleFields'
@@ -41,6 +43,10 @@ export function TopicForm({
   onCancel,
 }: Props) {
   const { t } = useTranslation()
+  const form = useForm<TopicValues>({
+    resolver: zodResolver(topicSchema),
+    defaultValues,
+  })
   const {
     register,
     control,
@@ -48,10 +54,10 @@ export function TopicForm({
     setError,
     setValue,
     formState: { errors, isSubmitting, isDirty },
-  } = useForm<TopicValues>({
-    resolver: zodResolver(topicSchema),
-    defaultValues,
-  })
+  } = form
+  const fillRequest = useFillWithSura(form)
+  // The editor reads its text only when it opens, so a new key shows a new text
+  const [editorKey, setEditorKey] = useState(0)
   const isSaved = useRef(false)
 
   // A category can disappear while the form is open, for example when it is
@@ -73,6 +79,16 @@ export function TopicForm({
     window.addEventListener('beforeunload', warn)
     return () => window.removeEventListener('beforeunload', warn)
   }, [isDirty])
+
+  async function fill() {
+    const isValid = await form.trigger('title', { shouldFocus: true })
+    if (!isValid) return
+    fillRequest.mutate(form.getValues('title').trim(), {
+      onSuccess: (filled) => {
+        if (filled.includes('explanation')) setEditorKey((key) => key + 1)
+      },
+    })
+  }
 
   async function save(values: TopicValues) {
     try {
@@ -121,11 +137,18 @@ export function TopicForm({
                 autoComplete="off"
                 placeholder={t('grammar.form.titlePlaceholder')}
                 className="font-semibold md:h-9"
+                // The answer must belong to the title that is in the field
+                readOnly={fillRequest.isPending}
                 {...props}
                 {...register('title')}
               />
             )}
           </FormField>
+          <FillWithSura
+            request={fillRequest}
+            filled={Boolean(fillRequest.data?.length)}
+            onClick={() => void fill()}
+          />
           <FormField
             label={t('grammar.form.summary')}
             error={errors.summary && t('grammar.form.tooLong')}
@@ -199,6 +222,7 @@ export function TopicForm({
                 name="explanation"
                 render={({ field }) => (
                   <RichTextEditor
+                    key={editorKey}
                     {...props}
                     ref={field.ref}
                     label={t('grammar.explanation')}

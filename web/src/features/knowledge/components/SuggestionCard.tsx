@@ -6,7 +6,7 @@ import { useKnowledge, useKnowledgeActions } from '../hooks/use-knowledge'
 import { useSuggestion } from '../hooks/use-suggestion'
 import type { KnowledgeCategory } from '../lib/knowledge'
 import type { Suggestion } from '../lib/knowledge-api'
-import { suggestionErrorKey } from '../lib/suggestion-error'
+import { suggestionErrorKey } from '@/lib/suggestion-error'
 import {
   emptyItemValues,
   valuesFromItem,
@@ -97,7 +97,7 @@ export function SuggestionCard({ term, onCreate, onDiscard, onSaved }: Props) {
         />
         {isReady
           ? t('knowledge.suggestion.ready')
-          : (!isError || suggestion.isFetching) && t('knowledge.fill.pending')}
+          : (!isError || suggestion.isFetching) && t('fill.pending')}
       </p>
       <div className="scrollbar-slim min-h-0 space-y-3 overflow-y-auto px-4 pb-3 text-sm">
         <h2
