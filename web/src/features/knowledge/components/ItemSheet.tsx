@@ -41,12 +41,7 @@ export function ItemSheet({
   }
 
   return (
-    // While editing, a click outside does not close it and lose the changes
-    <Sheet
-      open={open}
-      onOpenChange={changeOpen}
-      disablePointerDismissal={editing}
-    >
+    <Sheet open={open} onOpenChange={changeOpen}>
       {trigger}
       <SheetContent className="gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md">
         {editing ? (
@@ -84,7 +79,7 @@ export function ItemSheet({
               />
             </SheetHeader>
             <ItemDetails item={item} />
-            <div className="flex justify-between gap-2 border-t p-3 md:p-4">
+            <div className="flex justify-between gap-2 border-t px-4 py-3 md:px-5">
               <ConfirmDialog
                 trigger={
                   <Button
@@ -142,7 +137,7 @@ function ItemDetails({ item }: { item: KnowledgeItem }) {
     !item.meaning && !item.translation && item.examples.length === 0
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 md:gap-5 md:p-5">
+    <div className="flex min-h-0 flex-1 flex-col gap-4 scrollbar-slim overflow-y-auto p-4 md:gap-5 md:py-5 md:ps-5 pointer-fine:pe-2.5 md:pointer-fine:pe-3.5">
       {isEmpty && (
         <p className="text-muted-foreground">{t('knowledge.item.noDetails')}</p>
       )}

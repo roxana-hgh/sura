@@ -30,8 +30,7 @@ export function AddItemSheet({
   const [open, setOpen] = useState(false)
 
   return (
-    // A click outside does not close it, so a half-written item is not lost
-    <Sheet open={open} onOpenChange={setOpen} disablePointerDismissal>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger render={<Button />}>
         <Plus aria-hidden="true" />
         {t('knowledge.item.add')}

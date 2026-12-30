@@ -16,8 +16,8 @@ import { itemSchema, type ItemValues } from '../schemas/item.schema'
 import { CategoryChip } from './CategoryChip'
 import { ItemMoreOptions } from './ItemMoreOptions'
 
-const inputClass = 'md:h-11'
-const textareaClass = 'min-h-16 resize-none md:min-h-20'
+const inputClass = 'md:h-9'
+const textareaClass = 'min-h-16 resize-none md:py-2'
 
 type Props = {
   categories: KnowledgeCategory[]
@@ -66,7 +66,8 @@ export function ItemForm({
       onSubmit={handleSubmit(save)}
       className="flex min-h-0 flex-1 flex-col"
     >
-      <FieldGroup className="min-h-0 flex-1 gap-4 overflow-y-auto p-4 md:gap-5 md:p-5">
+      {/* The end padding is 6px smaller: that is the width of the scrollbar */}
+      <FieldGroup className="scrollbar-slim min-h-0 flex-1 gap-4 overflow-y-auto p-4 **:data-[slot=field-label]:text-xs md:ps-5 pointer-fine:pe-2.5 md:pointer-fine:pe-3.5">
         <FormField
           label={t('knowledge.item.term')}
           error={
@@ -83,27 +84,28 @@ export function ItemForm({
               autoFocus
               dir="auto"
               autoComplete="off"
-              className="text-base font-semibold md:h-12 md:text-lg"
+              className="font-semibold md:h-9"
               {...props}
               {...register('term')}
             />
           )}
         </FormField>
         <FieldSet
-          className="min-w-0 gap-1.5"
+          className="min-w-0 gap-0"
           aria-describedby="item-categories-note"
         >
           <FieldLegend
             variant="label"
-            className="mb-0 px-3.5 max-md:mb-1.5 md:px-4"
+            className="mb-2 px-3.5 md:px-4 md:data-[variant=label]:text-xs"
           >
             {t('knowledge.item.categories')}
           </FieldLegend>
-          <div className="flex flex-wrap gap-1.5 md:gap-2">
+          <div className="flex flex-wrap gap-2 md:gap-1.5">
             {categories.map(({ id, name, color }) => (
               <CategoryChip
                 key={id}
                 type="checkbox"
+                compact
                 label={name}
                 color={color}
                 value={id}
@@ -111,10 +113,7 @@ export function ItemForm({
               />
             ))}
           </div>
-          <FieldDescription
-            id="item-categories-note"
-            className="px-3.5 text-xs md:px-4"
-          >
+          <FieldDescription id="item-categories-note" className="sr-only">
             {t('knowledge.item.categoriesHint')}
           </FieldDescription>
         </FieldSet>
@@ -174,14 +173,14 @@ export function ItemForm({
           }
         />
       </FieldGroup>
-      <div className="border-t p-3 md:p-4">
+      <div className="shrink-0 border-t px-4 py-3 md:px-5">
         <p role="alert" className="mb-3 text-sm text-destructive empty:hidden">
           {errors.root && t('common.saveFailed')}
         </p>
         <Button
           type="submit"
           size="lg"
-          className="w-full"
+          className="w-full md:h-9"
           disabled={isSubmitting}
         >
           {isSubmitting ? t('common.saving') : submitLabel}

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { cn } from '@/lib/utils'
 import {
   Select,
   SelectContent,
@@ -14,6 +15,7 @@ type Props<Value extends string> = {
   value: Value | null
   onChange: (value: Value | null) => void
   options: { value: Value; label: string }[]
+  className?: string
 }
 
 /** A select whose first option, "Not set", clears the choice (null). */
@@ -21,6 +23,7 @@ export function OptionalSelect<Value extends string>({
   value,
   onChange,
   options,
+  className,
   ...controlProps
 }: Props<Value>) {
   const { t } = useTranslation()
@@ -28,7 +31,10 @@ export function OptionalSelect<Value extends string>({
 
   return (
     <Select items={items} value={value} onValueChange={onChange}>
-      <SelectTrigger {...controlProps} className="w-full md:h-11">
+      <SelectTrigger
+        {...controlProps}
+        className={cn('w-full md:h-11', className)}
+      >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

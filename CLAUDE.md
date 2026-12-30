@@ -136,6 +136,7 @@ Reference: a clean, dense analytics dashboard (screenshots the user shared). Its
 - Slim sticky header (56px) with a hairline under it: sidebar toggle, breadcrumb (logo on phones), search (`Ctrl K`), Quick capture, notifications, account menu.
 - Large numbers with small gray labels.
 - Segmented controls, dark tooltips, a detail panel sliding in from the right (from the inline end in RTL).
+- Side panels (sheets): a click outside closes them, the page behind does not scroll, the scrollbar inside is thin (`scrollbar-slim`), and the action buttons stay fixed at the bottom.
 - Thin line charts, dot heatmap, bar chart with one highlighted bar.
 - Apply these patterns to Sura's screens; do not copy the finance content.
 - Mobile: the sidebar collapses, the top row sticks. Filter chips stay on one row that scrolls sideways on every screen size, with the "New category" button fixed after them (icon only on phones).

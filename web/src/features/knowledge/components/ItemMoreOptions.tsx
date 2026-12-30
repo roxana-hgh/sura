@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/collapsible'
 import { Input } from '@/components/ui/input'
 import { cefrLevels } from '@/lib/profile-options'
+import { cn } from '@/lib/utils'
 import {
   canHavePartOfSpeech,
   knowledgeTypes,
@@ -40,7 +41,9 @@ export function ItemMoreOptions({
   const { t } = useTranslation()
   const [open, setOpen] = useState(defaultOpen)
   const content = useRef<HTMLDivElement>(null)
-  const type = useWatch({ control, name: 'type' })
+  const hasPartOfSpeech = canHavePartOfSpeech(
+    useWatch({ control, name: 'type' }),
+  )
 
   function changeOpen(next: boolean) {
     setOpen(next)
@@ -57,24 +60,16 @@ export function ItemMoreOptions({
       // An error must never stay hidden
       open={open || pronunciationError !== undefined}
       onOpenChange={changeOpen}
-      className="border-t pt-2"
     >
-      <CollapsibleTrigger className="group flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-2xl px-3.5 py-1.5 text-start outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring md:px-4">
-        <span className="min-w-0 flex-1">
-          <span className="block text-xs font-medium md:text-sm">
-            {t('knowledge.item.more')}
-          </span>
-          <span className="block text-xs text-muted-foreground">
-            {t('knowledge.item.moreHint')}
-          </span>
-        </span>
+      <CollapsibleTrigger className="group flex h-9 cursor-pointer items-center gap-2 rounded-full px-3.5 text-xs font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring md:h-8 md:px-4">
         <ChevronDown
           aria-hidden="true"
-          className="size-4 shrink-0 text-muted-foreground transition-transform group-data-panel-open:rotate-180 motion-reduce:transition-none"
+          className="size-4 transition-transform group-data-panel-open:rotate-180 motion-reduce:transition-none"
         />
+        {t('knowledge.item.more')}
       </CollapsibleTrigger>
-      <CollapsibleContent ref={content}>
-        <div className="grid items-start gap-4 pt-3 pb-1 @sm/field-group:grid-cols-2 @sm/field-group:gap-x-3">
+      <CollapsibleContent ref={content} className="scroll-mb-4">
+        <div className="grid items-start gap-4 pt-2 @sm/field-group:grid-cols-2 @sm/field-group:gap-x-3">
           <FormField label={t('knowledge.item.type')}>
             {(props) => (
               <Controller
@@ -82,6 +77,7 @@ export function ItemMoreOptions({
                 name="type"
                 render={({ field }) => (
                   <OptionalSelect
+                    className="md:h-9"
                     {...props}
                     value={field.value}
                     onChange={field.onChange}
@@ -101,6 +97,7 @@ export function ItemMoreOptions({
                 name="level"
                 render={({ field }) => (
                   <OptionalSelect
+                    className="md:h-9"
                     {...props}
                     value={field.value}
                     onChange={field.onChange}
@@ -113,23 +110,7 @@ export function ItemMoreOptions({
               />
             )}
           </FormField>
-          <FormField
-            label={t('knowledge.item.pronunciation')}
-            error={pronunciationError}
-          >
-            {(props) => (
-              <Input
-                dir="auto"
-                autoComplete="off"
-                placeholder={t('knowledge.item.pronunciationExample')}
-                className="md:h-11"
-                {...props}
-                {...register('pronunciation')}
-              />
-            )}
-          </FormField>
-          {/* Last, so the other fields stay in place when it goes away */}
-          {canHavePartOfSpeech(type) && (
+          {hasPartOfSpeech && (
             <FormField label={t('knowledge.item.partOfSpeech')}>
               {(props) => (
                 <Controller
@@ -137,6 +118,7 @@ export function ItemMoreOptions({
                   name="partOfSpeech"
                   render={({ field }) => (
                     <OptionalSelect
+                      className="md:h-9"
                       {...props}
                       value={field.value}
                       onChange={field.onChange}
@@ -150,6 +132,24 @@ export function ItemMoreOptions({
               )}
             </FormField>
           )}
+          {/* Takes the whole row when there is no part of speech next to it */}
+          <div className={cn(!hasPartOfSpeech && '@sm/field-group:col-span-2')}>
+            <FormField
+              label={t('knowledge.item.pronunciation')}
+              error={pronunciationError}
+            >
+              {(props) => (
+                <Input
+                  dir="auto"
+                  autoComplete="off"
+                  placeholder={t('knowledge.item.pronunciationExample')}
+                  className="md:h-9"
+                  {...props}
+                  {...register('pronunciation')}
+                />
+              )}
+            </FormField>
+          </div>
         </div>
       </CollapsibleContent>
     </Collapsible>

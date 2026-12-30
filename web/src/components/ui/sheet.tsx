@@ -4,6 +4,7 @@ import { cn } from "cn"
 import { useTranslation } from "react-i18next"
 
 import { Button } from "@/components/ui/button"
+import { usePageScrollLock } from "@/lib/use-page-scroll-lock"
 import { XIcon } from "lucide-react"
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
@@ -23,6 +24,8 @@ function SheetPortal({ ...props }: SheetPrimitive.Portal.Props) {
 }
 
 function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
+  usePageScrollLock()
+
   return (
     <SheetPrimitive.Backdrop
       data-slot="sheet-overlay"
