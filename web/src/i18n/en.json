@@ -537,6 +537,33 @@
       "empty": "No notes yet. Your last ones will be here."
     }
   },
+  "review": {
+    "start": {
+      "title_one": "{{count}} item is ready",
+      "title_other": "{{count}} items are ready",
+      "description": "Try to remember what each one means before you look.",
+      "action": "Start review"
+    },
+    "question": "Do you remember what it means?",
+    "show": "Show answer",
+    "forgot": "Forgot",
+    "gotIt": "Got it",
+    "repeat": "Once more",
+    "left_one": "{{count}} left",
+    "left_other": "{{count}} left",
+    "end": {
+      "title_one": "You reviewed {{count}} item",
+      "title_other": "You reviewed {{count}} items",
+      "remembered": "Remembered",
+      "learning": "Still learning",
+      "action": "Done"
+    },
+    "empty": {
+      "title": "Nothing to review right now",
+      "description": "Saved items with a meaning come back here when it is time.",
+      "action": "Open My Knowledge"
+    }
+  },
   "pages": {
     "inbox": {
       "title": "Capture Inbox",
