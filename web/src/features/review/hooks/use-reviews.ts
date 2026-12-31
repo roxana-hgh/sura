@@ -16,6 +16,14 @@ export function useDueCards() {
   })
 }
 
+/** What was forgotten and known today, and when the next review is */
+export function useToday() {
+  return useQuery({
+    queryKey: [...useReviewsKey(), 'today'],
+    queryFn: reviewsApi.getToday,
+  })
+}
+
 export function useReviewDays() {
   return useQuery({
     queryKey: [...useReviewsKey(), 'days'],

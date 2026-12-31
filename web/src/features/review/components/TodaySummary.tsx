@@ -1,0 +1,57 @@
+import { useTranslation } from 'react-i18next'
+import { Panel } from '@/components/common/Panel'
+import { Button } from '@/components/ui/button'
+import { ItemList } from '@/features/knowledge/components/ItemList'
+import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
+import { useToday } from '../hooks/use-reviews'
+
+/** What was forgotten and what was known today. Nothing before the first card. */
+export function TodaySummary() {
+  const { t } = useTranslation()
+  const { data: today, isError: todayFailed, refetch } = useToday()
+  const { items, categories, isError: knowledgeFailed, retry } = useKnowledge()
+
+  if (!today || !items || !categories) {
+    if (!todayFailed && !knowledgeFailed) return null
+    return (
+      <div role="alert" className="py-6 text-center">
+        <p className="mb-3 text-sm text-muted-foreground">
+          {t('review.today.loadFailed')}
+        </p>
+        <Button
+          variant="secondary"
+          onClick={() => {
+            if (todayFailed) void refetch()
+            retry()
+          }}
+        >
+          {t('common.retry')}
+        </Button>
+      </div>
+    )
+  }
+
+  // In the order of the answers
+  const byId = new Map(items.map((item) => [item.id, item]))
+  const lists = (['forgot', 'gotIt'] as const).map((result) => ({
+    result,
+    items: today[result].flatMap((id) => byId.get(id) ?? []),
+  }))
+
+  return lists.map(
+    ({ result, items }) =>
+      items.length > 0 && (
+        <Panel
+          key={result}
+          title={t(`review.today.${result}`)}
+          action={
+            <span className="text-sm text-muted-foreground tabular-nums">
+              {t('review.today.count', { count: items.length })}
+            </span>
+          }
+        >
+          <ItemList items={items} categories={categories} />
+        </Panel>
+      ),
+  )
+}

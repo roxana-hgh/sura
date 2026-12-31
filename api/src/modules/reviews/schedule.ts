@@ -68,7 +68,7 @@ export function todayIn(timeZone: string, now = new Date()): Date {
   return new Date(day)
 }
 
-function addDays(day: Date, count: number) {
+export function addDays(day: Date, count: number) {
   const result = new Date(day)
   result.setUTCDate(result.getUTCDate() + count)
   return result

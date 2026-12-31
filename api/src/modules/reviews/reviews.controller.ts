@@ -12,6 +12,10 @@ export async function listDueCards(req: Request, res: AuthResponse) {
   res.json(await reviews.listDueCards(res.locals.userId, today(req)))
 }
 
+export async function getToday(req: Request, res: AuthResponse) {
+  res.json(await reviews.getToday(res.locals.userId, today(req)))
+}
+
 export async function listReviewDays(_req: Request, res: AuthResponse) {
   res.json(await reviews.listReviewDays(res.locals.userId))
 }

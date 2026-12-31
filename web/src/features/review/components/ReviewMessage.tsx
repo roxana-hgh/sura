@@ -19,8 +19,8 @@ export function ReviewMessage({
   children,
 }: Props) {
   return (
-    <section className="flex flex-col items-center rounded-2xl bg-card px-4.5 py-8 text-center">
-      <img src={sura} alt="" className="mb-4 h-36 w-auto" />
+    <section className="flex flex-col items-center rounded-2xl bg-card px-4.5 py-6 text-center">
+      <img src={sura} alt="" className="mb-3 h-28 w-auto" />
       <h2
         ref={takesFocus ? focusOnMount : undefined}
         tabIndex={takesFocus ? -1 : undefined}

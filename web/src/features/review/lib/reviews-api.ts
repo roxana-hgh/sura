@@ -11,6 +11,14 @@ export type ReviewAnswer = {
 /** A day with reviews. `day` is a calendar day of the user: "2026-12-31" */
 export type ReviewDay = { day: string; count: number }
 
+/** Item ids in the order of the answers */
+export type Today = {
+  forgot: string[]
+  gotIt: string[]
+  /** A calendar day. Null when nothing comes later. */
+  nextDueOn: string | null
+}
+
 // The API needs it to know which day it is for the user
 function withTimeZone() {
   const { timeZone } = Intl.DateTimeFormat().resolvedOptions()
@@ -20,6 +28,10 @@ function withTimeZone() {
 /** The cards of the next session */
 export async function getDueCards() {
   return (await api.get<ReviewCard[]>('/reviews/due', withTimeZone())).data
+}
+
+export async function getToday() {
+  return (await api.get<Today>('/reviews/today', withTimeZone())).data
 }
 
 /** Oldest first, only days with a review */

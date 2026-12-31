@@ -1,7 +1,7 @@
 import type { Prisma } from '../../generated/prisma/client.js'
 import { prisma } from '../../lib/prisma.js'
 import type { ReviewInput } from './reviews.schema.js'
-import { directionOf, nextSchedule } from './schedule.js'
+import { addDays, directionOf, nextSchedule } from './schedule.js'
 
 // As in the other modules, every query has the userId in it, so a record of
 // another user simply does not exist (404).
@@ -33,13 +33,17 @@ function toCard({ type, reviewStep, ...card }: CardRow) {
 
 const scheduleFields = { reviewStep: true, reviewDueOn: true } as const
 
-/** The cards of the next session: first what is due, then new items. */
-export async function listDueCards(userId: string, today: Date) {
-  // Without one of these the back of the card would be empty
-  const reviewable = {
+/** Without a meaning or a translation the back of the card would be empty */
+function reviewableOf(userId: string) {
+  return {
     userId,
     OR: [{ meaning: { not: null } }, { translation: { not: null } }],
   } satisfies Prisma.KnowledgeItemWhereInput
+}
+
+/** The cards of the next session: first what is due, then new items. */
+export async function listDueCards(userId: string, today: Date) {
+  const reviewable = reviewableOf(userId)
 
   const [due, startedToday] = await Promise.all([
     prisma.knowledgeItem.findMany({
@@ -73,6 +77,46 @@ export async function listDueCards(userId: string, today: Date) {
     take: newCount,
   })
   return [...due, ...fresh].map(toCard)
+}
+
+/**
+ * What was forgotten and what was known today, as item ids in the order of the
+ * answers, and the day of the next review after today.
+ */
+export async function getToday(userId: string, today: Date) {
+  const reviewable = reviewableOf(userId)
+  const [reviews, next, fresh] = await Promise.all([
+    prisma.review.findMany({
+      where: { userId, reviewedOn: today },
+      select: { itemId: true, result: true },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    }),
+    prisma.knowledgeItem.findFirst({
+      where: { ...reviewable, reviewDueOn: { gt: today } },
+      select: { reviewDueOn: true },
+      orderBy: { reviewDueOn: 'asc' },
+    }),
+    prisma.knowledgeItem.findFirst({
+      where: { ...reviewable, reviewDueOn: null },
+      select: { id: true },
+    }),
+  ])
+
+  // Forgotten once is enough, also when it was remembered later the same day
+  const forgot = new Set(
+    reviews.filter(({ result }) => result === 'forgot').map((r) => r.itemId),
+  )
+  const gotIt = new Set(
+    reviews.map((r) => r.itemId).filter((id) => !forgot.has(id)),
+  )
+  // New items above the limit of today come tomorrow
+  const nextDueOn = fresh ? addDays(today, 1) : next?.reviewDueOn
+
+  return {
+    forgot: [...forgot],
+    gotIt: [...gotIt],
+    nextDueOn: nextDueOn?.toISOString().slice(0, 10) ?? null,
+  }
 }
 
 /** The days with a review, oldest first, and how many items each one had. */

@@ -559,12 +559,16 @@
     "repeat": "Once more",
     "left_one": "{{count}} left",
     "left_other": "{{count}} left",
-    "end": {
-      "title_one": "You reviewed {{count}} item",
-      "title_other": "You reviewed {{count}} items",
-      "remembered": "Remembered",
-      "learning": "Still learning",
-      "action": "Done"
+    "end_one": "You reviewed {{count}} item",
+    "end_other": "You reviewed {{count}} items",
+    "doneForToday": "Done for today",
+    "next": "The next review is {{when}}.",
+    "today": {
+      "forgot": "You forgot",
+      "gotIt": "You knew",
+      "count_one": "{{count}} item",
+      "count_other": "{{count}} items",
+      "loadFailed": "Could not load the results of today. Check your connection and try again."
     },
     "empty": {
       "title": "Nothing to review right now",

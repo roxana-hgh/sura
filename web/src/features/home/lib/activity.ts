@@ -1,4 +1,5 @@
 import type { ReviewDay } from '@/features/review/lib/reviews-api'
+import { dateOf } from '@/lib/calendar-day'
 
 export type Activity = {
   /** Knowledge items and grammar topics */
@@ -27,10 +28,7 @@ function countByDay({ added, reviewDays }: Activity) {
 
   for (const { createdAt } of added) on(new Date(createdAt)).added += 1
   for (const { day, count } of reviewDays) {
-    // Already a day of the user. `new Date(day)` would read it as UTC, and west
-    // of it that is the day before.
-    const [year, month, date] = day.split('-').map(Number)
-    on(new Date(year, month - 1, date)).reviewed += count
+    on(dateOf(day)).reviewed += count
   }
   return counts
 }

@@ -9,6 +9,8 @@ reviewsRouter.use(requireAuth)
 
 // The cards of the next session
 reviewsRouter.get('/due', controller.listDueCards)
+// The results of today and the day of the next review
+reviewsRouter.get('/today', controller.getToday)
 // For the streak and the heat map of Home
 reviewsRouter.get('/days', controller.listReviewDays)
 // One answer
