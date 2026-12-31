@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCurrentUser } from '@/features/auth/hooks/use-current-user'
+import { useDueKey } from '@/features/review/hooks/use-reviews'
 import * as knowledgeApi from '../lib/knowledge-api'
 import type { CategoryValues } from '@/lib/category.schema'
 import { itemFromValues, type ItemValues } from '../schemas/item.schema'
@@ -41,7 +42,13 @@ export function useKnowledge() {
 export function useKnowledgeActions() {
   const queryClient = useQueryClient()
   const queryKey = useKnowledgeKey()
-  const reload = () => queryClient.invalidateQueries({ queryKey })
+  const dueKey = useDueKey()
+  const reload = () => {
+    // A new, changed or deleted item can change what is ready to review. Not
+    // returned: the form does not wait for it.
+    void queryClient.invalidateQueries({ queryKey: dueKey })
+    return queryClient.invalidateQueries({ queryKey })
+  }
 
   // One mutation for all actions: they all end with loading the lists again
   const { mutateAsync: run } = useMutation({

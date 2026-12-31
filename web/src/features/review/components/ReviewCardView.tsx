@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
+import { useAddReview } from '../hooks/use-reviews'
 import { focusOnMount } from '../lib/focus-on-mount'
 import type { ReviewCard } from '../lib/review-session'
 
@@ -8,15 +9,36 @@ type Props = {
   card: ReviewCard
   /** It was forgotten earlier in this session */
   isRepeat: boolean
+  /** Runs once the answer is saved */
   onAnswer: (isRemembered: boolean) => void
 }
 
 const shownExamples = 2
 
-/** First only the term. The rest comes after the user tried to remember it. */
+/**
+ * First only the term. The rest comes after the user tried to remember it. Each
+ * answer needs a new key: the state here belongs to one answer.
+ */
 export function ReviewCardView({ card, isRepeat, onAnswer }: Props) {
   const { t } = useTranslation()
   const [isShown, setIsShown] = useState(false)
+  // Trying again after an error sends the same id
+  const [answerId] = useState(() => crypto.randomUUID())
+  const addReview = useAddReview()
+  // Stays true until the next card is there, so a double click cannot answer twice
+  const isSaving = addReview.isPending || addReview.isSuccess
+
+  function answer(isRemembered: boolean) {
+    addReview.mutate(
+      {
+        id: answerId,
+        itemId: card.id,
+        result: isRemembered ? 'gotIt' : 'forgot',
+      },
+      { onSuccess: () => onAnswer(isRemembered) },
+    )
+  }
+
   const examples = card.examples.slice(0, shownExamples)
 
   return (
@@ -80,12 +102,22 @@ export function ReviewCardView({ card, isRepeat, onAnswer }: Props) {
           </p>
         )}
       </div>
+      {addReview.isError && (
+        <p role="alert" className="mb-3 text-center text-sm text-destructive">
+          {t('common.saveFailed')}
+        </p>
+      )}
       {isShown ? (
         <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-2">
-          <Button size="lg" variant="secondary" onClick={() => onAnswer(false)}>
+          <Button
+            size="lg"
+            variant="secondary"
+            disabled={isSaving}
+            onClick={() => answer(false)}
+          >
             {t('review.forgot')}
           </Button>
-          <Button size="lg" onClick={() => onAnswer(true)}>
+          <Button size="lg" disabled={isSaving} onClick={() => answer(true)}>
             {t('review.gotIt')}
           </Button>
         </div>

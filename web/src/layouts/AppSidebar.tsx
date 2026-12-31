@@ -17,6 +17,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { useCaptures } from '@/features/captures/hooks/use-captures'
+import { useDueCards } from '@/features/review/hooks/use-reviews'
 import {
   isInSection,
   navGroups,
@@ -65,6 +66,7 @@ export function AppSidebar() {
   const { t, i18n } = useTranslation()
   const counts: Record<string, number | undefined> = {
     '/inbox': useCaptures().data?.length,
+    '/review': useDueCards().data?.length,
   }
 
   return (

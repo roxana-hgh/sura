@@ -93,6 +93,8 @@
     "title": "Notifications",
     "open_one": "Notifications, {{count}} new",
     "open_other": "Notifications, {{count}} new",
+    "review_one": "{{count}} item ready to review",
+    "review_other": "{{count}} items ready to review",
     "inbox_one": "{{count}} text in your Inbox",
     "inbox_other": "{{count}} texts in your Inbox",
     "empty": "You are all caught up."
@@ -476,6 +478,8 @@
       "greeting": "Hello, {{name}}",
       "title": "Let's keep your English growing.",
       "subtitle": "A few minutes with your saved words is enough.",
+      "review_one": "Review {{count}} item",
+      "review_other": "Review {{count}} items",
       "sort_one": "Sort {{count}} text",
       "sort_other": "Sort {{count}} texts",
       "add": "Add something new"
@@ -538,6 +542,8 @@
     }
   },
   "review": {
+    "loading": "Loading your cards",
+    "loadFailed": "Could not load your cards. Check your connection and try again.",
     "start": {
       "title_one": "{{count}} item is ready",
       "title_other": "{{count}} items are ready",

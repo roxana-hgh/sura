@@ -10,13 +10,18 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useCaptures } from '@/features/captures/hooks/use-captures'
+import { useDueCards } from '@/features/review/hooks/use-reviews'
 
 export function NotificationsMenu() {
   const { t } = useTranslation()
   const captures = useCaptures().data ?? []
+  const dueCards = useDueCards().data ?? []
 
   const notifications = (
-    [{ id: 'inbox', to: '/inbox', count: captures.length }] as const
+    [
+      { id: 'review', to: '/review', count: dueCards.length },
+      { id: 'inbox', to: '/inbox', count: captures.length },
+    ] as const
   ).filter(({ count }) => count > 0)
 
   return (

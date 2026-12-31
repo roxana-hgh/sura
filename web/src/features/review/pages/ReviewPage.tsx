@@ -3,10 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Button, buttonVariants } from '@/components/ui/button'
-import { reviewCards } from '@/mocks/review'
+import { Skeleton } from '@/components/ui/skeleton'
 import { ReviewCardView } from '../components/ReviewCardView'
 import { ReviewMessage } from '../components/ReviewMessage'
 import { ReviewProgress } from '../components/ReviewProgress'
+import { useDueCards } from '../hooks/use-reviews'
 import {
   answerCard,
   startSession,
@@ -15,11 +16,30 @@ import {
 
 export function ReviewPage() {
   const { t } = useTranslation()
-  const [dueCards, setDueCards] = useState(reviewCards)
+  const { data: dueCards, isError, refetch } = useDueCards()
   const [session, setSession] = useState<ReviewSession | null>(null)
 
   function content() {
     if (!session) {
+      if (!dueCards) {
+        return isError ? (
+          <div role="alert" className="py-12 text-center">
+            <p className="mb-4 text-sm text-muted-foreground">
+              {t('review.loadFailed')}
+            </p>
+            <Button onClick={() => void refetch()}>{t('common.retry')}</Button>
+          </div>
+        ) : (
+          // Only visible when loading is slow
+          <div
+            role="status"
+            className="animate-in delay-300 duration-300 fill-mode-both fade-in-0"
+          >
+            <span className="sr-only">{t('review.loading')}</span>
+            <Skeleton className="h-80 rounded-2xl" />
+          </div>
+        )
+      }
       if (dueCards.length === 0) {
         return (
           <ReviewMessage
@@ -78,14 +98,7 @@ export function ReviewPage() {
               </div>
             ))}
           </dl>
-          <Button
-            size="lg"
-            className="mt-5"
-            onClick={() => {
-              setDueCards([])
-              setSession(null)
-            }}
-          >
+          <Button size="lg" className="mt-5" onClick={() => setSession(null)}>
             {t('review.end.action')}
           </Button>
         </ReviewMessage>
