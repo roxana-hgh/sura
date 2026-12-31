@@ -443,13 +443,89 @@
   }
 }
 
+/* The full editor of a note: smaller text on phones, and more room between
+   blocks than in the small fields. Outside the layers, so it wins over
+   rich-text and the text-* classes */
+.note-text {
+  --note-line: 1.65;
+  font-size: 0.875rem;
+  line-height: var(--note-line);
+
+  & > * + *,
+  & :is(blockquote, li > div, [data-type='detailsContent']) > * + * {
+    margin-block-start: 0.625rem;
+  }
+  & :is(ul, ol) > li + li {
+    margin-block-start: 0.25rem;
+  }
+  /* Lines up with the content of a collapsible part. Checklists keep theirs */
+  & :is(ul, ol):not([data-type='taskList']) > li {
+    margin-inline-start: 1.375rem;
+  }
+  & h1 {
+    font-size: 1.25rem;
+  }
+  & h2 {
+    font-size: 1.0625rem;
+  }
+  & h3 {
+    font-size: 0.9375rem;
+  }
+  & :is(h1, h2, h3) + * {
+    margin-block-start: 0.375rem;
+  }
+  & > * + :is(h1, h2, h3) {
+    margin-block-start: 1.5rem;
+  }
+  & hr {
+    margin-block: 1.5rem;
+  }
+
+  /* The box of a checklist item sits in the middle of its first line */
+  & ul[data-type='taskList'] > li > label {
+    height: calc(var(--note-line) * 1em);
+  }
+
+  /* A collapsible part without a frame, like a toggle in Notion: the arrow
+     hangs before the title, the content lines up under the title */
+  & [data-type='details'] {
+    gap: 0.125rem;
+    border: 0;
+    padding: 0;
+    margin-inline-start: -0.25rem;
+  }
+  & [data-type='details'] > button {
+    height: calc(var(--note-line) * 1em);
+    cursor: pointer;
+  }
+  & [data-type='details'] > button:hover {
+    background: var(--muted);
+  }
+  & [data-type='detailsContent'] {
+    margin-block-start: 0.25rem;
+  }
+
+  @media (width >= 48rem) {
+    font-size: 0.9375rem;
+
+    & h1 {
+      font-size: 1.375rem;
+    }
+    & h2 {
+      font-size: 1.125rem;
+    }
+    & h3 {
+      font-size: 1rem;
+    }
+  }
+}
+
 /* iPhone and iPad zoom the page in when a focused field has text below 16px.
    Only their browsers support this property. Outside the layers, so it wins
-   over the text-* classes */
+   over the text-* classes. A note keeps its own sizes: there maximum-scale
+   (index.html) stops the zoom */
 @supports (-webkit-touch-callout: none) {
-  input,
-  textarea,
-  [contenteditable='true'] {
+  :is(input, textarea, [contenteditable='true']):not(.note-text, .note-title) {
     font-size: 1rem;
   }
 }

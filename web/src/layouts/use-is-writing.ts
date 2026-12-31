@@ -7,3 +7,8 @@ const writingPages = /^\/(notes\/[^/]+|grammar\/new|grammar\/[^/]+\/edit)\/?$/
 export function useIsWriting() {
   return writingPages.test(useLocation().pathname)
 }
+
+/** True while a note is open: on phones it fills the screen, without the top bar */
+export function useIsNoteOpen() {
+  return /^\/notes\/[^/]+\/?$/.test(useLocation().pathname)
+}

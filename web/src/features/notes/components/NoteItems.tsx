@@ -1,3 +1,4 @@
+import { BookOpen } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { SheetTrigger } from '@/components/ui/sheet'
 import { ItemSheet } from '@/features/knowledge/components/ItemSheet'
@@ -6,7 +7,7 @@ import {
   useKnowledgeActions,
 } from '@/features/knowledge/hooks/use-knowledge'
 import { matchesSearch } from '@/features/knowledge/lib/knowledge'
-import { LinkPicker } from './LinkPicker'
+import { LinkPicker, linkChipClass } from './LinkPicker'
 
 type Props = { itemIds: string[]; onChange: (itemIds: string[]) => void }
 
@@ -28,11 +29,11 @@ export function NoteItems({ itemIds, onChange }: Props) {
           onUpdate={(values) => actions.updateItem(item.id, values)}
           onDelete={() => actions.deleteItem(item.id)}
           trigger={
-            <SheetTrigger
-              dir="auto"
-              className="h-8 max-w-48 cursor-pointer truncate rounded-full bg-accent px-3 text-xs font-medium text-accent-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring md:h-7"
-            >
-              {item.term}
+            <SheetTrigger className={linkChipClass}>
+              <BookOpen aria-hidden="true" />
+              <span dir="auto" className="truncate">
+                {item.term}
+              </span>
             </SheetTrigger>
           }
         />

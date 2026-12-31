@@ -27,6 +27,10 @@ type Props<T> = {
   onChange: (ids: string[]) => void
 }
 
+/** A linked item or topic under the title: quiet, so the text stays first */
+export const linkChipClass =
+  'flex h-8 max-w-48 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs text-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring md:h-7 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground'
+
 /** A button and the dialog where the user chooses what a note is linked to */
 export function LinkPicker<T extends { id: string }>({
   label,
@@ -40,7 +44,7 @@ export function LinkPicker<T extends { id: string }>({
           <Button
             variant="ghost"
             size="sm"
-            className="text-xs font-normal text-muted-foreground max-md:h-8"
+            className="shrink-0 text-xs font-normal text-muted-foreground max-md:h-8"
           />
         }
       >

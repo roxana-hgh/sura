@@ -43,10 +43,11 @@ export function NoteEditor({ note, isNew }: Props) {
         'aria-multiline': 'true',
         // The space below the text is part of it, so a click there works too
         class:
-          'rich-text min-h-[50svh] px-4 pt-3 pb-16 text-section outline-none md:px-6',
+          'rich-text note-text min-h-[60svh] px-4 pt-5 pb-24 outline-none md:px-0 md:pt-6',
       },
-      // Room for the sticky header and tools when the cursor scrolls into view
-      scrollMargin: { top: 120, bottom: 40, left: 0, right: 0 },
+      // Room for the sticky header and the tools (at the bottom on phones) when
+      // the cursor scrolls into view
+      scrollMargin: { top: 120, bottom: 80, left: 0, right: 0 },
     },
     onUpdate: ({ editor }) =>
       saver.change({ content: editor.isEmpty ? null : editor.getJSON() }),
@@ -55,7 +56,8 @@ export function NoteEditor({ note, isNew }: Props) {
   return (
     <article className="mx-auto max-w-3xl">
       <h1 className="sr-only">{title || t('notes.untitled')}</h1>
-      <div className="mb-2 flex items-center gap-2 md:mb-3">
+      {/* On phones this takes the place of the app's top bar */}
+      <div className="sticky top-0 z-20 flex h-14 items-center gap-2 bg-background/90 px-4 backdrop-blur-md md:static md:mb-3 md:h-auto md:px-0 md:backdrop-blur-none">
         <Button
           variant="ghost"
           className="-ms-3 text-muted-foreground"
@@ -87,8 +89,8 @@ export function NoteEditor({ note, isNew }: Props) {
         />
       </div>
 
-      <div className="rounded-2xl border bg-card">
-        <div className="px-4 pt-4 pb-3 md:px-6 md:pt-5">
+      <div>
+        <div className="px-4 pt-3 pb-4 md:px-0 md:pt-4 md:pb-5">
           <textarea
             // A new note is ready to type in
             autoFocus={isNew}
@@ -109,9 +111,10 @@ export function NoteEditor({ note, isNew }: Props) {
               event.preventDefault()
               editor.commands.focus('start')
             }}
-            className="block field-sizing-content w-full resize-none bg-transparent font-heading text-2xl font-bold tracking-tight outline-none placeholder:text-muted-foreground/70"
+            className="note-title block field-sizing-content w-full resize-none bg-transparent font-heading text-heading font-bold tracking-tight outline-none placeholder:text-muted-foreground/70 md:text-2xl"
           />
-          <div className="mt-2 -ms-2 flex flex-wrap items-center gap-1.5">
+          {/* Phones: one row that scrolls sideways, edge to edge. Desktop: it wraps */}
+          <div className="mt-2 flex items-center gap-1.5 py-1 max-md:-mx-4 max-md:overflow-x-auto max-md:px-2 max-md:[scrollbar-width:none] md:-ms-2 md:flex-wrap">
             <FolderSelect
               value={folderId}
               onChange={(next) => {
@@ -197,7 +200,7 @@ function FolderSelect({
     <Select items={items} value={known} onValueChange={onChange}>
       <SelectTrigger
         aria-label={t('notes.folder.label')}
-        className="h-8 max-w-48 border-transparent px-2 text-xs text-muted-foreground hover:bg-muted md:h-7 md:px-2 dark:bg-transparent"
+        className="h-8 max-w-48 shrink-0 border-transparent px-2 text-xs text-muted-foreground hover:bg-muted md:h-7 md:px-2 dark:bg-transparent"
       >
         <Folder aria-hidden="true" className="size-3.5!" />
         <SelectValue className="truncate" />

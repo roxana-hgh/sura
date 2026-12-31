@@ -12,16 +12,18 @@ import {
 import { Button } from '@/components/ui/button'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 import { focusQuickCapture } from '@/features/captures/lib/focus-quick-capture'
+import { cn } from '@/lib/utils'
 import { AccountMenu } from './AccountMenu'
 import { isInSection, navGroups, navItems } from './navigation'
 import { NotificationsMenu } from './NotificationsMenu'
 import { SearchDialog } from './SearchDialog'
-import { useIsWriting } from './use-is-writing'
+import { useIsNoteOpen, useIsWriting } from './use-is-writing'
 
 export function Topbar() {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const isWriting = useIsWriting()
+  const isNoteOpen = useIsNoteOpen()
 
   const current = navItems.find((item) => isInSection(item.to, pathname))
   const group = navGroups.find((g) =>
@@ -29,7 +31,13 @@ export function Topbar() {
   )
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-1 border-b bg-background/90 px-2 backdrop-blur-md md:gap-2 md:px-4">
+    <header
+      className={cn(
+        'sticky top-0 z-30 flex h-14 items-center gap-1 border-b bg-background/90 px-2 backdrop-blur-md md:gap-2 md:px-4',
+        // An open note has its own header on phones
+        isNoteOpen && 'max-md:hidden',
+      )}
+    >
       <SidebarTrigger
         aria-label={t('nav.toggle')}
         className="size-9 text-muted-foreground"

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { useEditorState, type Editor } from '@tiptap/react'
 import {
   Baseline,
@@ -30,6 +30,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { useKeyboardInset } from '../hooks/use-keyboard-inset'
 import { alignments, highlightColors, textColors } from '../lib/note-extensions'
 import { LinkDialog } from './LinkDialog'
 
@@ -69,6 +70,7 @@ function toolState(editor: Editor) {
 /** All tools in one row. On phones it scrolls sideways. */
 export function NoteToolbar({ editor }: { editor: Editor }) {
   const { t } = useTranslation()
+  const keyboardInset = useKeyboardInset()
   const state = useEditorState({
     editor,
     selector: ({ editor }) => toolState(editor),
@@ -104,7 +106,10 @@ export function NoteToolbar({ editor }: { editor: Editor }) {
     <div
       role="group"
       aria-label={t('editor.tools')}
-      className="sticky top-14 z-10 flex items-center gap-0.5 overflow-x-auto border-y bg-card px-2 py-1 [scrollbar-width:none] md:flex-wrap md:px-4"
+      // Phones: at the bottom of the screen, above the keyboard. Desktop: under
+      // the top bar
+      style={{ '--keyboard-inset': `${keyboardInset}px` } as CSSProperties}
+      className="z-10 flex items-center gap-0.5 overflow-x-auto bg-background px-2 py-1 [scrollbar-width:none] max-md:fixed max-md:inset-x-0 max-md:bottom-(--keyboard-inset) max-md:border-t max-md:pb-[max(0.25rem,env(safe-area-inset-bottom))] md:sticky md:top-14 md:flex-wrap md:rounded-3xl md:border md:bg-card md:px-2"
     >
       <EditorButton
         label={t('editor.undo')}

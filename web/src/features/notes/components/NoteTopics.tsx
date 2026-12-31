@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useTopics } from '@/features/grammar/hooks/use-grammar'
 import { matchesSearch } from '@/features/grammar/lib/grammar'
-import { LinkPicker } from './LinkPicker'
+import { LinkPicker, linkChipClass } from './LinkPicker'
 
 type Props = { topicIds: string[]; onChange: (topicIds: string[]) => void }
 
@@ -17,12 +17,8 @@ export function NoteTopics({ topicIds, onChange }: Props) {
   return (
     <>
       {linked.map(({ id, title }) => (
-        <Link
-          key={id}
-          to={`/grammar/${id}`}
-          className="flex h-8 max-w-48 items-center gap-1.5 rounded-full bg-accent px-3 text-xs font-medium text-accent-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring md:h-7"
-        >
-          <SpellCheck aria-hidden="true" className="size-3.5 shrink-0" />
+        <Link key={id} to={`/grammar/${id}`} className={linkChipClass}>
+          <SpellCheck aria-hidden="true" />
           <span dir="auto" className="truncate">
             {title}
           </span>
