@@ -1,7 +1,7 @@
 import type { Prisma } from '../../generated/prisma/client.js'
 import { prisma } from '../../lib/prisma.js'
 import type { ReviewInput } from './reviews.schema.js'
-import { nextSchedule } from './schedule.js'
+import { directionOf, nextSchedule } from './schedule.js'
 
 // As in the other modules, every query has the userId in it, so a record of
 // another user simply does not exist (404).
@@ -20,7 +20,16 @@ const cardFields = {
     select: { text: true, translation: true, note: true },
     orderBy: { position: 'asc' },
   },
+  // Only to choose the direction
+  type: true,
+  reviewStep: true,
 } satisfies Prisma.KnowledgeItemSelect
+
+type CardRow = Prisma.KnowledgeItemGetPayload<{ select: typeof cardFields }>
+
+function toCard({ type, reviewStep, ...card }: CardRow) {
+  return { ...card, direction: directionOf({ type, reviewStep }) }
+}
 
 const scheduleFields = { reviewStep: true, reviewDueOn: true } as const
 
@@ -55,7 +64,7 @@ export async function listDueCards(userId: string, today: Date) {
     MAX_CARDS - due.length,
     MAX_NEW_PER_DAY - startedToday,
   )
-  if (newCount <= 0) return due
+  if (newCount <= 0) return due.map(toCard)
 
   const fresh = await prisma.knowledgeItem.findMany({
     where: { ...reviewable, reviewDueOn: null },
@@ -63,7 +72,19 @@ export async function listDueCards(userId: string, today: Date) {
     orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
     take: newCount,
   })
-  return [...due, ...fresh]
+  return [...due, ...fresh].map(toCard)
+}
+
+/** The days with a review, oldest first, and how many items each one had. */
+export function listReviewDays(userId: string) {
+  // A card that came back in the same session is one item. Prisma cannot count
+  // distinct values in a group, so this one is SQL.
+  return prisma.$queryRaw<{ day: string; count: number }[]>`
+    SELECT "reviewedOn"::text AS "day", COUNT(DISTINCT "itemId")::int AS "count"
+    FROM "reviews"
+    WHERE "userId" = ${userId}
+    GROUP BY "reviewedOn"
+    ORDER BY "reviewedOn"`
 }
 
 /**

@@ -9,5 +9,7 @@ reviewsRouter.use(requireAuth)
 
 // The cards of the next session
 reviewsRouter.get('/due', controller.listDueCards)
+// For the streak and the heat map of Home
+reviewsRouter.get('/days', controller.listReviewDays)
 // One answer
 reviewsRouter.post('/', controller.addReview)

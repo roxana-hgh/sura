@@ -7,8 +7,8 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
-import { useAdditions } from '../hooks/use-additions'
-import { addedPerDay, type Day } from '../lib/activity'
+import { useActivity } from '../hooks/use-activity'
+import { activityPerDay, isActive, type Day } from '../lib/activity'
 import { KnowledgeSkeleton } from './KnowledgeSkeleton'
 
 const weeks = 14
@@ -24,8 +24,12 @@ const shades = [
   'bg-primary',
 ]
 
-/** 1, 2, 3 to 4, and 5 or more additions each have their own shade */
-function shadeOf(count: number) {
+/**
+ * 1, 2, 3 to 4, and 5 or more each have their own shade. All reviews of a day
+ * count as one: a session has many cards, and would hide the new items.
+ */
+function shadeOf({ added, reviewed }: Day) {
+  const count = added + (reviewed > 0 ? 1 : 0)
   if (count >= 5) return shades[4]
   return shades[Math.min(count, 3)]
 }
@@ -41,10 +45,10 @@ function monthStarts(days: Day[]) {
 
 type Props = { className?: string }
 
-/** New items and grammar topics per day. A column is seven days, and today is the last square. */
+/** New items, grammar topics and reviews per day. A column is seven days, and today is the last square. */
 export function GrowthHeatmap({ className }: Props) {
   const { t, i18n } = useTranslation()
-  const { added, isError, retryTopics } = useAdditions()
+  const { activity, isError, retry } = useActivity()
   const month = new Intl.DateTimeFormat(i18n.language, { month: 'short' })
   const longDay = new Intl.DateTimeFormat(i18n.language, {
     weekday: 'short',
@@ -54,20 +58,20 @@ export function GrowthHeatmap({ className }: Props) {
 
   function content() {
     if (isError) {
-      // Only the grammar: without knowledge, Home does not show this panel
+      // Grammar or reviews: without knowledge, Home does not show this panel
       return (
         <div role="alert">
           <p className="mb-3 text-sm text-muted-foreground">
-            {t('grammar.loadFailed')}
+            {t('home.growth.loadFailed')}
           </p>
-          <Button onClick={retryTopics}>{t('common.retry')}</Button>
+          <Button onClick={retry}>{t('common.retry')}</Button>
         </div>
       )
     }
-    if (!added) return <KnowledgeSkeleton rows={4} />
+    if (!activity) return <KnowledgeSkeleton rows={4} />
 
-    const days = addedPerDay(added, weeks * 7)
-    const total = days.reduce((sum, { count }) => sum + count, 0)
+    const days = activityPerDay(activity, weeks * 7)
+    const total = days.reduce((sum, { added }) => sum + added, 0)
     const summary = t('home.growth.total', { weeks })
 
     return (
@@ -82,7 +86,7 @@ export function GrowthHeatmap({ className }: Props) {
         <div
           role="img"
           aria-label={t('home.growth.label', {
-            count: days.filter(({ count }) => count > 0).length,
+            count: days.filter(isActive).length,
             weeks,
           })}
           className="mt-auto w-full max-w-sm pt-4"
@@ -101,19 +105,23 @@ export function GrowthHeatmap({ className }: Props) {
             ))}
           </div>
           <div className={cn(columns, 'grid-flow-col grid-rows-7')}>
-            {days.map(({ date, count, isToday }) => (
-              <Tooltip key={date.toDateString()}>
+            {days.map((day) => (
+              <Tooltip key={day.date.toDateString()}>
                 <TooltipTrigger
                   render={<span />}
                   className={cn(
                     'aspect-square rounded-[0.25rem] transition-opacity hover:opacity-70',
-                    shadeOf(count),
-                    isToday &&
+                    shadeOf(day),
+                    day.isToday &&
                       'ring-1 ring-foreground ring-offset-1 ring-offset-card',
                   )}
                 />
                 <TooltipContent>
-                  {t('home.growth.day', { count, day: longDay.format(date) })}
+                  {t('home.growth.day', {
+                    day: longDay.format(day.date),
+                    added: day.added,
+                    reviewed: day.reviewed,
+                  })}
                 </TooltipContent>
               </Tooltip>
             ))}

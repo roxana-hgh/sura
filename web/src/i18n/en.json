@@ -492,8 +492,8 @@
       "streak": "Streak",
       "days_one": "day in a row",
       "days_other": "days in a row",
-      "active": "{{day}}: added something",
-      "inactive": "{{day}}: nothing added",
+      "active": "{{day}}: active",
+      "inactive": "{{day}}: not active",
       "level": "Level",
       "setLevel": "Set your level",
       "inbox": "Inbox",
@@ -517,11 +517,12 @@
     "growth": {
       "title": "Your growth",
       "total": "added in {{weeks}} weeks",
-      "label_one": "You added something on {{count}} day in the last {{weeks}} weeks",
-      "label_other": "You added something on {{count}} days in the last {{weeks}} weeks",
+      "label_one": "You were active on {{count}} day in the last {{weeks}} weeks",
+      "label_other": "You were active on {{count}} days in the last {{weeks}} weeks",
       "less": "Less",
       "more": "More",
-      "day": "{{day}}: {{count}} added"
+      "day": "{{day}}: {{added}} added, {{reviewed}} reviewed",
+      "loadFailed": "Could not load your activity. Check your connection and try again."
     },
     "revisit": {
       "title": "Word to revisit",
@@ -551,6 +552,7 @@
       "action": "Start review"
     },
     "question": "Do you remember what it means?",
+    "questionReverse": "Which word or phrase is it?",
     "show": "Show answer",
     "forgot": "Forgot",
     "gotIt": "Got it",

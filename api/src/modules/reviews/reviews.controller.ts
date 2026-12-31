@@ -12,6 +12,10 @@ export async function listDueCards(req: Request, res: AuthResponse) {
   res.json(await reviews.listDueCards(res.locals.userId, today(req)))
 }
 
+export async function listReviewDays(_req: Request, res: AuthResponse) {
+  res.json(await reviews.listReviewDays(res.locals.userId))
+}
+
 export async function addReview(req: Request, res: AuthResponse) {
   const input = reviewSchema.parse(req.body)
   res

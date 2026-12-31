@@ -13,8 +13,8 @@ import { useCaptures } from '@/features/captures/hooks/use-captures'
 import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import { cefrLevels } from '@/lib/profile-options'
 import { cn } from '@/lib/utils'
-import { useAdditions } from '../hooks/use-additions'
-import { addedPerDay, countStreak } from '../lib/activity'
+import { useActivity } from '../hooks/use-activity'
+import { activityPerDay, countStreak, isActive } from '../lib/activity'
 
 const week = 7
 
@@ -25,7 +25,7 @@ export function StatTiles({ className }: Props) {
   const { t, i18n } = useTranslation()
   const { level } = useCurrentUser()
   const { items, isError } = useKnowledge()
-  const { added, isError: addedFailed } = useAdditions()
+  const { activity, isError: activityFailed } = useActivity()
   const { data: captures } = useCaptures()
 
   const longDay = new Intl.DateTimeFormat(i18n.language, { weekday: 'long' })
@@ -33,12 +33,11 @@ export function StatTiles({ className }: Props) {
     day: 'numeric',
     month: 'short',
   })
-  const newItems = addedPerDay(items ?? [], week).reduce(
-    (sum, { count }) => sum + count,
-    0,
-  )
-  const days = addedPerDay(added ?? [], week)
-  const streak = countStreak(added ?? [])
+  const newItems = activityPerDay(
+    { added: items ?? [], reviewDays: [] },
+    week,
+  ).reduce((sum, { added }) => sum + added, 0)
+  const streak = activity ? countStreak(activity) : 0
   // Nothing while loading, a dash when it failed
   const missing = isError ? '–' : undefined
   // The newest is first
@@ -60,20 +59,23 @@ export function StatTiles({ className }: Props) {
         className={className}
         icon={Flame}
         label={t('home.stats.streak')}
-        value={added ? streak : addedFailed ? '–' : undefined}
+        value={activity ? streak : activityFailed ? '–' : undefined}
         unit={t('home.stats.days', { count: streak })}
       >
-        {added && (
+        {activity && (
           <ol className="flex gap-1">
-            {days.map(({ date, count }) => (
+            {activityPerDay(activity, week).map((day) => (
               <li
-                key={date.toDateString()}
-                className={cn(segment, count > 0 && 'bg-primary')}
+                key={day.date.toDateString()}
+                className={cn(segment, isActive(day) && 'bg-primary')}
               >
                 <span className="sr-only">
-                  {t(count > 0 ? 'home.stats.active' : 'home.stats.inactive', {
-                    day: longDay.format(date),
-                  })}
+                  {t(
+                    isActive(day) ? 'home.stats.active' : 'home.stats.inactive',
+                    {
+                      day: longDay.format(day.date),
+                    },
+                  )}
                 </span>
               </li>
             ))}

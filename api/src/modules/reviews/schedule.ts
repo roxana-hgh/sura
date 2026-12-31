@@ -1,4 +1,7 @@
-import type { ReviewResult } from '../../generated/prisma/enums.js'
+import type {
+  KnowledgeType,
+  ReviewResult,
+} from '../../generated/prisma/enums.js'
 
 // When an item comes back. Only plain rules, no database, so they are easy to
 // test. A day is a Date at midnight UTC, the way Prisma reads a `@db.Date`.
@@ -32,6 +35,25 @@ export function nextSchedule(
     reviewStep,
     reviewDueOn: addDays(today, intervals[reviewStep - 1]!),
   }
+}
+
+/** What the card shows first */
+export type Direction = 'termToMeaning' | 'meaningToTerm'
+
+/** How many "Got it" in a row before the card turns around */
+const REVERSE_FROM_STEP = 2
+
+/**
+ * Finding the term yourself is harder than knowing it when you see it, so that
+ * comes later. Nobody can guess a whole sentence from its meaning.
+ */
+export function directionOf(item: {
+  reviewStep: number
+  type: KnowledgeType | null
+}): Direction {
+  return item.reviewStep >= REVERSE_FROM_STEP && item.type !== 'sentence'
+    ? 'meaningToTerm'
+    : 'termToMeaning'
 }
 
 /** The calendar day it is now for someone in this time zone */

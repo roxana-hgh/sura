@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCurrentUser } from '@/features/auth/hooks/use-current-user'
-import { useDueKey } from '@/features/review/hooks/use-reviews'
+import { useReviewsKey } from '@/features/review/hooks/use-reviews'
 import * as knowledgeApi from '../lib/knowledge-api'
 import type { CategoryValues } from '@/lib/category.schema'
 import { itemFromValues, type ItemValues } from '../schemas/item.schema'
@@ -42,11 +42,12 @@ export function useKnowledge() {
 export function useKnowledgeActions() {
   const queryClient = useQueryClient()
   const queryKey = useKnowledgeKey()
-  const dueKey = useDueKey()
+  const reviewsKey = useReviewsKey()
   const reload = () => {
-    // A new, changed or deleted item can change what is ready to review. Not
+    // A new, changed or deleted item can change what is ready to review, and
+    // the reviews of a deleted item are gone. Not
     // returned: the form does not wait for it.
-    void queryClient.invalidateQueries({ queryKey: dueKey })
+    void queryClient.invalidateQueries({ queryKey: reviewsKey })
     return queryClient.invalidateQueries({ queryKey })
   }
 

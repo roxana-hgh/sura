@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { useAddReview } from '../hooks/use-reviews'
 import { focusOnMount } from '../lib/focus-on-mount'
+import { hideTerm } from '../lib/hide-term'
 import type { ReviewCard } from '../lib/review-session'
 
 type Props = {
@@ -16,8 +17,9 @@ type Props = {
 const shownExamples = 2
 
 /**
- * First only the term. The rest comes after the user tried to remember it. Each
- * answer needs a new key: the state here belongs to one answer.
+ * First only one side: the term, or its meaning. The other side comes after the
+ * user tried to remember it. Each answer needs a new key: the state here belongs
+ * to one answer.
  */
 export function ReviewCardView({ card, isRepeat, onAnswer }: Props) {
   const { t } = useTranslation()
@@ -27,6 +29,7 @@ export function ReviewCardView({ card, isRepeat, onAnswer }: Props) {
   const addReview = useAddReview()
   // Stays true until the next card is there, so a double click cannot answer twice
   const isSaving = addReview.isPending || addReview.isSuccess
+  const isReverse = card.direction === 'meaningToTerm'
 
   function answer(isRemembered: boolean) {
     addReview.mutate(
@@ -39,8 +42,6 @@ export function ReviewCardView({ card, isRepeat, onAnswer }: Props) {
     )
   }
 
-  const examples = card.examples.slice(0, shownExamples)
-
   return (
     <article className="flex min-h-80 flex-col rounded-2xl border bg-card p-4.5 md:p-6">
       <div className="flex flex-1 flex-col items-center justify-center py-4 text-center">
@@ -52,53 +53,22 @@ export function ReviewCardView({ card, isRepeat, onAnswer }: Props) {
         <h2
           ref={focusOnMount}
           tabIndex={-1}
-          lang="en"
-          dir="auto"
-          className="max-w-full font-heading text-2xl font-semibold tracking-tight text-balance wrap-break-word outline-none"
+          className="w-full max-w-md outline-none"
         >
-          {card.term}
+          {isReverse ? (
+            <Meaning card={card} isTermHidden={!isShown} />
+          ) : (
+            <Term card={card} />
+          )}
         </h2>
-        {card.pronunciation && (
-          <p dir="ltr" className="mt-1 text-sm text-muted-foreground">
-            {card.pronunciation}
-          </p>
-        )}
         {isShown ? (
-          <div
-            ref={focusOnMount}
-            tabIndex={-1}
-            className="mt-5 w-full max-w-md animate-in space-y-2 border-t pt-5 text-sm duration-300 ease-fluid outline-none fade-in-0"
-          >
-            {card.meaning && (
-              <p lang="en" dir="auto" className="text-base wrap-break-word">
-                {card.meaning}
-              </p>
-            )}
-            {card.translation && (
-              <p dir="auto" className="text-base wrap-break-word">
-                {card.translation}
-              </p>
-            )}
-            {examples.length > 0 && (
-              <ul className="space-y-2 pt-2 text-muted-foreground">
-                {examples.map(({ text, translation }, index) => (
-                  <li key={index} className="wrap-break-word">
-                    <p
-                      lang="en"
-                      dir="auto"
-                      className="whitespace-pre-line italic"
-                    >
-                      {text}
-                    </p>
-                    {translation && <p dir="auto">{translation}</p>}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+          <Answer>
+            {isReverse ? <Term card={card} /> : <Meaning card={card} />}
+            <Examples card={card} />
+          </Answer>
         ) : (
           <p className="mt-5 text-sm text-muted-foreground">
-            {t('review.question')}
+            {t(isReverse ? 'review.questionReverse' : 'review.question')}
           </p>
         )}
       </div>
@@ -131,5 +101,89 @@ export function ReviewCardView({ card, isRepeat, onAnswer }: Props) {
         </Button>
       )}
     </article>
+  )
+}
+
+function Answer({ children }: { children: ReactNode }) {
+  return (
+    <div
+      ref={focusOnMount}
+      tabIndex={-1}
+      className="mt-5 w-full max-w-md animate-in border-t pt-5 duration-300 ease-fluid outline-none fade-in-0"
+    >
+      {children}
+    </div>
+  )
+}
+
+type SideProps = { card: ReviewCard }
+
+// Only spans, because these can be inside the heading
+
+function Term({ card }: SideProps) {
+  return (
+    <>
+      <span
+        lang="en"
+        dir="auto"
+        className="block font-heading text-2xl font-semibold tracking-tight text-balance wrap-break-word"
+      >
+        {card.term}
+      </span>
+      {card.pronunciation && (
+        <span
+          dir="ltr"
+          className="mt-1 block text-sm font-normal text-muted-foreground"
+        >
+          {card.pronunciation}
+        </span>
+      )}
+    </>
+  )
+}
+
+function Meaning({
+  card,
+  isTermHidden = false,
+}: SideProps & { isTermHidden?: boolean }) {
+  const show = (text: string) =>
+    isTermHidden ? hideTerm(text, card.term) : text
+
+  return (
+    <span className="block space-y-2 text-base font-normal">
+      {card.meaning && (
+        <span
+          lang="en"
+          dir="auto"
+          className="block text-balance wrap-break-word"
+        >
+          {show(card.meaning)}
+        </span>
+      )}
+      {card.translation && (
+        <span dir="auto" className="block wrap-break-word">
+          {show(card.translation)}
+        </span>
+      )}
+    </span>
+  )
+}
+
+function Examples({ card }: SideProps) {
+  if (card.examples.length === 0) return null
+
+  return (
+    <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+      {card.examples
+        .slice(0, shownExamples)
+        .map(({ text, translation }, index) => (
+          <li key={index} className="wrap-break-word">
+            <p lang="en" dir="auto" className="whitespace-pre-line italic">
+              {text}
+            </p>
+            {translation && <p dir="auto">{translation}</p>}
+          </li>
+        ))}
+    </ul>
   )
 }

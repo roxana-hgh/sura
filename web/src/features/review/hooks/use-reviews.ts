@@ -4,27 +4,37 @@ import type { ReviewCard } from '../lib/review-session'
 import * as reviewsApi from '../lib/reviews-api'
 
 // With the user id, so the next person who logs in never sees cached data
-export function useDueKey() {
-  return ['reviews', useCurrentUser().id, 'due']
+export function useReviewsKey() {
+  return ['reviews', useCurrentUser().id]
 }
 
 /** The cards of the next session. A running session keeps its own copy. */
 export function useDueCards() {
-  return useQuery({ queryKey: useDueKey(), queryFn: reviewsApi.getDueCards })
+  return useQuery({
+    queryKey: [...useReviewsKey(), 'due'],
+    queryFn: reviewsApi.getDueCards,
+  })
+}
+
+export function useReviewDays() {
+  return useQuery({
+    queryKey: [...useReviewsKey(), 'days'],
+    queryFn: reviewsApi.getReviewDays,
+  })
 }
 
 export function useAddReview() {
   const queryClient = useQueryClient()
-  const queryKey = useDueKey()
+  const queryKey = useReviewsKey()
 
   return useMutation({
     mutationFn: reviewsApi.addReview,
     onSuccess: (_, { itemId }) => {
       // Gone at once, so the end of a session never shows an answered card as due
-      queryClient.setQueryData<ReviewCard[]>(queryKey, (cards) =>
+      queryClient.setQueryData<ReviewCard[]>([...queryKey, 'due'], (cards) =>
         cards?.filter(({ id }) => id !== itemId),
       )
-      // Not returned: the next card does not wait for the list
+      // Not returned: the next card does not wait for the lists
       void queryClient.invalidateQueries({ queryKey })
     },
   })

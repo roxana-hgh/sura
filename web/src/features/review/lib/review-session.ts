@@ -4,7 +4,10 @@ import type { KnowledgeItem } from '@/features/knowledge/lib/knowledge'
 export type ReviewCard = Pick<
   KnowledgeItem,
   'id' | 'term' | 'pronunciation' | 'meaning' | 'translation' | 'examples'
->
+> & {
+  /** What the card shows first. The API chooses it. */
+  direction: 'termToMeaning' | 'meaningToTerm'
+}
 
 export type ReviewSession = {
   /** The cards that are left. The first one is on the screen. */

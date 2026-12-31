@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
+  directionOf,
   nextSchedule,
   todayIn,
   type Schedule,
@@ -47,6 +48,27 @@ test('a late review counts from today, not from the day it was due', () => {
     reviewStep: 2,
     reviewDueOn: new Date('2027-01-03'),
   })
+})
+
+test('the card turns around after two "Got it" in a row', () => {
+  const directions = [0, 1, 2, 6].map((reviewStep) =>
+    directionOf({ reviewStep, type: 'word' }),
+  )
+  assert.deepEqual(directions, [
+    'termToMeaning',
+    'termToMeaning',
+    'meaningToTerm',
+    'meaningToTerm',
+  ])
+  // Without a type it may still be a word
+  assert.equal(directionOf({ reviewStep: 2, type: null }), 'meaningToTerm')
+})
+
+test('a sentence never turns around', () => {
+  assert.equal(
+    directionOf({ reviewStep: 6, type: 'sentence' }),
+    'termToMeaning',
+  )
 })
 
 test('today is the day of the user, not of the server', () => {
