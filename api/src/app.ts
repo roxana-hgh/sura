@@ -6,6 +6,7 @@ import { grammarRouter } from './modules/grammar/grammar.routes.js'
 import { healthRouter } from './modules/health/health.routes.js'
 import { knowledgeRouter } from './modules/knowledge/knowledge.routes.js'
 import { notesRouter } from './modules/notes/notes.routes.js'
+import { reviewsRouter } from './modules/reviews/reviews.routes.js'
 
 // Builds the Express app without listening, so tests can use it directly.
 const app = express()
@@ -22,6 +23,7 @@ app.use('/api/captures', capturesRouter)
 app.use('/api/grammar', grammarRouter)
 app.use('/api/knowledge', knowledgeRouter)
 app.use('/api/notes', notesRouter)
+app.use('/api/reviews', reviewsRouter)
 
 // Must come last
 app.use(errorHandler)

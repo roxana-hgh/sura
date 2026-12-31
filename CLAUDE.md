@@ -35,7 +35,7 @@ Notes, selected text, one step at a time. 1. A small popover at the selected wor
 
 Home dashboard, one step at a time. 1. "Recently added" and "Your library" panels; a category there opens My Knowledge with it chosen (done). 2. "Word to revisit" and a hero button for a real task (Inbox or Quick Capture) instead of the mock review count, which is also gone from the sidebar and notifications until Review is built (done). 3. `createdAt` of items in the API, the "Your growth" chart and a real streak: both count the days with a new item, in the time zone of the user (done; the chart is a heat map now). 4. "Recent notes", then mobile, dark mode and empty states (done). 5. New layout: no two rows after each other have the same shape (hero and word, four number tiles, heat map and recent items, three equal panels). The tiles replace the profile card, and "Your growth" is a heat map of 14 weeks (waiting for review). 6. "Recent grammar" in place of "Latest captures", because the Inbox already shows in its tile, the hero button, the sidebar and notifications (done). 7. The streak and "Your growth" also count new grammar topics (waiting for review).
 
-Review, one step at a time, only for items of My Knowledge that have a meaning or a translation. 1. Page `/review` with cards, mock data: the term, then "Show answer", then "Forgot" or "Got it"; a forgotten card comes back once at the end of the session (waiting for review). 2. `reviewStep` and `reviewDueAt` on `KnowledgeItem`, a `Review` row for each answer, and `/api/reviews`, with tests of the schedule. Each "Got it" moves the item one step: 1, 3, 7, 14, 30, then 60 days; "Forgot" starts again and is due the next day. A session has up to 20 cards, with at most 10 new items a day. 3. Connect web to the API, mock removed. 4. The number of due items on Home, in the sidebar and notifications. 5. Reverse cards: from the meaning to the term.
+Review, one step at a time, only for items of My Knowledge that have a meaning or a translation. 1. Page `/review` with cards, mock data: the term, then "Show answer", then "Forgot" or "Got it"; a forgotten card comes back once at the end of the session (done). 2. `reviewStep` and `reviewDueOn` on `KnowledgeItem`, a `Review` row for each answer, `GET /api/reviews/due` and `POST /api/reviews`, with tests of the schedule (waiting for review). `reviewDueOn` is a calendar day of the user, from the `X-Time-Zone` header (UTC without it). Only the first answer of a day moves the item. Each "Got it" moves the item one step: 1, 3, 7, 14, 30, then 60 days; "Forgot" starts again and is due the next day. A session has up to 20 cards, with at most 10 new items a day. 3. Connect web to the API, mock removed. 4. The number of due items on Home, in the sidebar and notifications. 5. Reverse cards: from the meaning to the term.
 
 ## Technical decisions
 
@@ -262,7 +262,7 @@ Persian UI (`fa.json`, Vazirmatn, RTL check), PWA and share target, voice, brows
 ## Commands
 
 - Root: `npm run dev` runs both apps (web on 5173, API on 3000).
-- `api/`: `npm run dev`, `npm run typecheck`, `npm run build`, `npm start`.
+- `api/`: `npm run dev`, `npm test` (Node's own test runner, files in `tests/`), `npm run typecheck`, `npm run build`, `npm start`.
 - `web/`: `npm run dev`, `npm run build`, `npm run lint`.
 - Root checks: `npm run lint`, `npm run typecheck`, `npm run format`, `npm run format:check`.
 - First-time install: `npm install` in the root, `api/` and `web/`.

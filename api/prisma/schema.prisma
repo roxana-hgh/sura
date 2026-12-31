@@ -51,6 +51,7 @@ model User {
   grammarTopics       GrammarTopic[]
   aiUsage             AiUsage[]
   captures            Capture[]
+  reviews             Review[]
 
   @@map("users")
 }
@@ -182,8 +183,15 @@ model KnowledgeItem {
   /// The Inbox text it was made from
   captureId     String?             @db.Uuid
   capture       Capture?            @relation(fields: [captureId], references: [id], onDelete: SetNull)
+  /// How many times in a row the user remembered it, see
+  /// src/modules/reviews/schedule.ts
+  reviewStep    Int                 @default(0)
+  /// The next review, a calendar day of the user. Empty until the first one.
+  reviewDueOn   DateTime?           @db.Date
+  reviews       Review[]
 
   @@index([userId, createdAt])
+  @@index([userId, reviewDueOn])
   @@index([captureId])
   @@map("knowledge_items")
 }
@@ -349,6 +357,29 @@ model Capture {
 
   @@index([userId, createdAt])
   @@map("captures")
+}
+
+enum ReviewResult {
+  forgot
+  gotIt
+}
+
+// One answer of the user. Rows are only added, so they show what is often
+// forgotten. The web app chooses the id.
+model Review {
+  id         String        @id @db.Uuid
+  result     ReviewResult
+  /// The calendar day of the user
+  reviewedOn DateTime      @db.Date
+  createdAt  DateTime      @default(now())
+  itemId     String        @db.Uuid
+  item       KnowledgeItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([itemId, reviewedOn])
+  @@index([userId, reviewedOn])
+  @@map("reviews")
 }
 
 // How many AI requests a user made on one day (UTC), for the daily limit.
