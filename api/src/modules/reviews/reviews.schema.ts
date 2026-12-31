@@ -9,6 +9,11 @@ export const reviewSchema = z.object({
   result: z.enum(ReviewResult),
 })
 
+/** forgotten: what was forgotten today. mixed: a bit of everything. */
+export const practiceSchema = z.object({
+  cards: z.enum(['forgotten', 'mixed']),
+})
+
 // The `X-Time-Zone` header, for example "Europe/Berlin". It decides which day
 // it is for the user.
 export const timeZoneSchema = z

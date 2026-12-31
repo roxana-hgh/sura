@@ -5,8 +5,14 @@ import { ItemList } from '@/features/knowledge/components/ItemList'
 import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import { useToday } from '../hooks/use-reviews'
 
+type Props = {
+  /** Starts a session with the forgotten items */
+  onPractice: () => void
+  isLoadingPractice: boolean
+}
+
 /** What was forgotten and what was known today. Nothing before the first card. */
-export function TodaySummary() {
+export function TodaySummary({ onPractice, isLoadingPractice }: Props) {
   const { t } = useTranslation()
   const { data: today, isError: todayFailed, refetch } = useToday()
   const { items, categories, isError: knowledgeFailed, retry } = useKnowledge()
@@ -51,6 +57,16 @@ export function TodaySummary() {
           }
         >
           <ItemList items={items} categories={categories} />
+          {result === 'forgot' && (
+            <Button
+              variant="secondary"
+              className="mt-4"
+              disabled={isLoadingPractice}
+              onClick={onPractice}
+            >
+              {t('review.practice.these')}
+            </Button>
+          )}
         </Panel>
       ),
   )

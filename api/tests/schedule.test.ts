@@ -33,12 +33,20 @@ test('"Forgot" starts again and is due the next day', () => {
   })
 })
 
-test('a second answer on the same day changes nothing', () => {
+test('"Got it" before the item is due changes nothing', () => {
   const forgotten = nextSchedule(newItem, 'forgot', today)
   assert.deepEqual(nextSchedule(forgotten, 'gotIt', today), forgotten)
 
-  const remembered = nextSchedule(newItem, 'gotIt', today)
-  assert.deepEqual(nextSchedule(remembered, 'forgot', today), remembered)
+  const known = { reviewStep: 5, reviewDueOn: new Date('2027-01-20') }
+  assert.deepEqual(nextSchedule(known, 'gotIt', today), known)
+})
+
+test('"Forgot" starts again also before the item is due', () => {
+  const known = { reviewStep: 5, reviewDueOn: new Date('2027-01-20') }
+  assert.deepEqual(nextSchedule(known, 'forgot', today), {
+    reviewStep: 0,
+    reviewDueOn: new Date('2027-01-01'),
+  })
 })
 
 test('a late review counts from today, not from the day it was due', () => {

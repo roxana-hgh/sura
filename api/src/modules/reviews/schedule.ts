@@ -17,19 +17,20 @@ export type Schedule = {
 }
 
 /**
- * Only the first answer of the day counts. A forgotten card comes back in the
- * same session, but that second answer is practice and changes nothing.
+ * "Got it" only counts when the item is due. Before that it is practice: a card
+ * that came back in the same session, or an extra round. Otherwise a few rounds
+ * on one day would send an item away for months. "Forgot" always counts.
  */
 export function nextSchedule(
   current: Schedule,
   result: ReviewResult,
   today: Date,
 ): Schedule {
-  if (current.reviewDueOn && current.reviewDueOn > today) return current
-
   if (result === 'forgot') {
     return { reviewStep: 0, reviewDueOn: addDays(today, 1) }
   }
+  if (current.reviewDueOn && current.reviewDueOn > today) return current
+
   const reviewStep = Math.min(current.reviewStep + 1, intervals.length)
   return {
     reviewStep,

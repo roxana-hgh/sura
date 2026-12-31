@@ -15,12 +15,23 @@ export type ReviewSession = {
   total: number
   /** Answers so far, also those of cards that came back */
   answers: number
+  /** Extra cards, not the ones that are due */
+  isPractice: boolean
   /** Ids of the cards that were forgotten the first time */
   forgotten: string[]
 }
 
-export function startSession(cards: ReviewCard[]): ReviewSession {
-  return { queue: cards, total: cards.length, answers: 0, forgotten: [] }
+export function startSession(
+  cards: ReviewCard[],
+  isPractice = false,
+): ReviewSession {
+  return {
+    queue: cards,
+    total: cards.length,
+    answers: 0,
+    isPractice,
+    forgotten: [],
+  }
 }
 
 /** A forgotten card comes back once, at the end of the same session. */

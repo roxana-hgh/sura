@@ -561,6 +561,12 @@
     "left_other": "{{count}} left",
     "end_one": "You reviewed {{count}} item",
     "end_other": "You reviewed {{count}} items",
+    "practice": {
+      "these": "Practice these",
+      "more": "Practice more",
+      "end_one": "You practiced {{count}} item",
+      "end_other": "You practiced {{count}} items"
+    },
     "doneForToday": "Done for today",
     "next": "The next review is {{when}}.",
     "today": {
@@ -599,7 +605,7 @@
     },
     "review": {
       "title": "Review",
-      "description": "Practice what is due today."
+      "description": "Remember what you saved, a little every day."
     },
     "insights": {
       "title": "Insights",

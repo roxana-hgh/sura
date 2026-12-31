@@ -16,6 +16,11 @@ export function useDueCards() {
   })
 }
 
+/** A mutation, because each click asks for new cards and nothing is kept */
+export function useLoadPractice() {
+  return useMutation({ mutationFn: reviewsApi.getPracticeCards })
+}
+
 /** What was forgotten and known today, and when the next review is */
 export function useToday() {
   return useQuery({

@@ -30,6 +30,18 @@ export async function getDueCards() {
   return (await api.get<ReviewCard[]>('/reviews/due', withTimeZone())).data
 }
 
+/** forgotten: what was forgotten today. mixed: a bit of everything. */
+export type PracticeKind = 'forgotten' | 'mixed'
+
+/** Cards for extra practice, others each time */
+export async function getPracticeCards(cards: PracticeKind) {
+  const { data } = await api.get<ReviewCard[]>('/reviews/practice', {
+    ...withTimeZone(),
+    params: { cards },
+  })
+  return data
+}
+
 export async function getToday() {
   return (await api.get<Today>('/reviews/today', withTimeZone())).data
 }

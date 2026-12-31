@@ -4,26 +4,41 @@ import { Link } from 'react-router'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import { daysUntil } from '@/lib/calendar-day'
 import { ReviewCardView } from '../components/ReviewCardView'
 import { ReviewMessage } from '../components/ReviewMessage'
 import { ReviewProgress } from '../components/ReviewProgress'
 import { TodaySummary } from '../components/TodaySummary'
-import { useDueCards, useToday } from '../hooks/use-reviews'
+import { useDueCards, useLoadPractice, useToday } from '../hooks/use-reviews'
 import {
   answerCard,
   startSession,
   type ReviewSession,
 } from '../lib/review-session'
+import type { PracticeKind } from '../lib/reviews-api'
 
 export function ReviewPage() {
   const { t, i18n } = useTranslation()
   const { data: dueCards, isError, refetch } = useDueCards()
   // Here, so it is up to date when the last card is answered
   const { data: today } = useToday()
+  const { items } = useKnowledge()
+  const practice = useLoadPractice()
+  // Only items with a meaning or a translation can be a card
+  const canPractice =
+    items?.some(({ meaning, translation }) => meaning || translation) ?? true
   // Stays after the last card, for the message at the end
   const [session, setSession] = useState<ReviewSession | null>(null)
   const card = session?.queue[0]
+
+  function startPractice(kind: PracticeKind) {
+    practice.mutate(kind, {
+      onSuccess: (cards) => {
+        if (cards.length > 0) setSession(startSession(cards, true))
+      },
+    })
+  }
 
   function nextReview() {
     if (!today?.nextDueOn) return t('review.empty.description')
@@ -69,7 +84,9 @@ export function ReviewPage() {
         takesFocus={session !== null}
         title={
           session
-            ? t('review.end', { count: session.total })
+            ? t(session.isPractice ? 'review.practice.end' : 'review.end', {
+                count: session.total,
+              })
             : hasDue
               ? readyTitle
               : restTitle
@@ -82,24 +99,37 @@ export function ReviewPage() {
               : t('review.start.description')
         }
       >
-        {hasDue ? (
-          <Button
-            size="lg"
-            className="mt-5"
-            onClick={() => setSession(startSession(dueCards))}
-          >
-            {t('review.start.action')}
-          </Button>
-        ) : (
-          <Link
-            to="/knowledge"
-            className={buttonVariants({
-              variant: 'secondary',
-              className: 'mt-5',
-            })}
-          >
-            {t('review.empty.action')}
-          </Link>
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          {hasDue && (
+            <Button
+              size="lg"
+              onClick={() => setSession(startSession(dueCards))}
+            >
+              {t('review.start.action')}
+            </Button>
+          )}
+          {canPractice ? (
+            <Button
+              size="lg"
+              variant="secondary"
+              disabled={practice.isPending}
+              onClick={() => startPractice('mixed')}
+            >
+              {t('review.practice.more')}
+            </Button>
+          ) : (
+            <Link
+              to="/knowledge"
+              className={buttonVariants({ variant: 'secondary', size: 'lg' })}
+            >
+              {t('review.empty.action')}
+            </Link>
+          )}
+        </div>
+        {practice.isError && (
+          <p role="alert" className="mt-3 text-sm text-destructive">
+            {t('review.loadFailed')}
+          </p>
         )}
       </ReviewMessage>
     )
@@ -131,7 +161,10 @@ export function ReviewPage() {
         ) : (
           <div className="space-y-3.5">
             {message()}
-            <TodaySummary />
+            <TodaySummary
+              onPractice={() => startPractice('forgotten')}
+              isLoadingPractice={practice.isPending}
+            />
           </div>
         )}
       </div>

@@ -1,5 +1,6 @@
 import type { Prisma } from '../../generated/prisma/client.js'
 import { prisma } from '../../lib/prisma.js'
+import { pickPractice, shuffle } from './practice.js'
 import type { ReviewInput } from './reviews.schema.js'
 import { addDays, directionOf, nextSchedule } from './schedule.js'
 
@@ -77,6 +78,35 @@ export async function listDueCards(userId: string, today: Date) {
     take: newCount,
   })
   return [...due, ...fresh].map(toCard)
+}
+
+/** The items that were forgotten today, in random order. */
+export async function listForgottenCards(userId: string, today: Date) {
+  const items = await prisma.knowledgeItem.findMany({
+    where: {
+      ...reviewableOf(userId),
+      reviews: { some: { reviewedOn: today, result: 'forgot' } },
+    },
+    select: cardFields,
+  })
+  return shuffle(items).map(toCard)
+}
+
+/** Extra practice at any time, also when nothing is due. */
+export async function listPracticeCards(userId: string) {
+  const candidates = await prisma.knowledgeItem.findMany({
+    where: reviewableOf(userId),
+    select: { id: true, ...scheduleFields },
+    // New items are picked in this order
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+  })
+  const ids = pickPractice(candidates)
+  const items = await prisma.knowledgeItem.findMany({
+    where: { userId, id: { in: ids } },
+    select: cardFields,
+  })
+  // The database answers in its own order
+  return items.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)).map(toCard)
 }
 
 /**
