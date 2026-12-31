@@ -111,7 +111,7 @@ export function NoteEditor({ note, isNew }: Props) {
               event.preventDefault()
               editor.commands.focus('start')
             }}
-            className="note-title block field-sizing-content w-full resize-none bg-transparent font-heading text-heading font-bold tracking-tight outline-none placeholder:text-muted-foreground/70 md:text-2xl"
+            className="block field-sizing-content w-full resize-none bg-transparent font-heading text-heading font-bold tracking-tight outline-none placeholder:text-muted-foreground/70 md:text-2xl"
           />
           {/* Phones: one row that scrolls sideways, edge to edge. Desktop: it wraps */}
           <div className="mt-2 flex items-center gap-1.5 py-1 max-md:-mx-4 max-md:overflow-x-auto max-md:px-2 max-md:[scrollbar-width:none] md:-ms-2 md:flex-wrap">

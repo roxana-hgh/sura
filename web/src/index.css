@@ -519,13 +519,3 @@
     }
   }
 }
-
-/* iPhone and iPad zoom the page in when a focused field has text below 16px.
-   Only their browsers support this property. Outside the layers, so it wins
-   over the text-* classes. A note keeps its own sizes: there maximum-scale
-   (index.html) stops the zoom */
-@supports (-webkit-touch-callout: none) {
-  :is(input, textarea, [contenteditable='true']):not(.note-text, .note-title) {
-    font-size: 1rem;
-  }
-}
