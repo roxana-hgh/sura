@@ -28,6 +28,17 @@ const markSchema = z.discriminatedUnion('type', [
     type: z.literal('highlight'),
     attrs: z.object({ color: z.enum(highlightColors) }),
   }),
+  // Words of a note saved as an item of My Knowledge. Only the id: the web app
+  // looks it up in the user's own items, so a deleted one is plain text again
+  z.object({
+    type: z.literal('knowledgeLink'),
+    attrs: z.object({ itemId: z.uuid() }),
+  }),
+  // The same for a grammar topic
+  z.object({
+    type: z.literal('grammarLink'),
+    attrs: z.object({ topicId: z.uuid() }),
+  }),
 ])
 
 const inlineSchema = z.discriminatedUnion('type', [

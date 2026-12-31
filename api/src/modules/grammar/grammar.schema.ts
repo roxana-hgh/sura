@@ -45,4 +45,10 @@ export const topicSchema = z.object({
 // Only the title is needed to ask for a suggestion
 export const suggestionSchema = topicSchema.pick({ title: true })
 
+// Words of the user, for example selected in a note, and their sentence
+export const identifySchema = z.object({
+  text: z.string().trim().min(1).max(500),
+  context: z.string().trim().min(1).max(1000).optional(),
+})
+
 export type TopicInput = z.infer<typeof topicSchema>

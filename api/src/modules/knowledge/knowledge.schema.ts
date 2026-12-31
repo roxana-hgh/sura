@@ -37,8 +37,11 @@ export const newItemSchema = itemSchema.extend({
   captureId: idSchema.optional(),
 })
 
-// Only the term is needed to ask for a suggestion
-export const suggestionSchema = itemSchema.pick({ term: true })
+// Only the term is needed to ask for a suggestion. The context is the sentence
+// where the user found it, for example in a note.
+export const suggestionSchema = itemSchema.pick({ term: true }).extend({
+  context: z.string().trim().min(1).max(1000).optional(),
+})
 
 export type ItemInput = z.infer<typeof itemSchema>
 export type NewItemInput = z.infer<typeof newItemSchema>

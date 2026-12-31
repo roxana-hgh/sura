@@ -27,10 +27,11 @@ export function deleteItem(id: string) {
   return remove(`${items}/${id}`)
 }
 
-export async function suggestItem(term: string) {
+/** The context is the sentence where the term was found, if there is one */
+export async function suggestItem(term: string, context?: string) {
   const { data } = await api.post<Suggestion>(
     '/knowledge/suggestions',
-    { term },
+    { term, context },
     // Free AI models are slow, and the API tries several of them
     { timeout: 120_000 },
   )

@@ -18,7 +18,9 @@ import { useFolders } from '../hooks/use-notes'
 import { noteExtensions } from '../lib/note-extensions'
 import type { SaveStatus } from '../lib/note-saver'
 import type { Note } from '../lib/notes'
+import { KnowledgePeek } from './KnowledgePeek'
 import { NoteItems } from './NoteItems'
+import { SelectionMenu } from './SelectionActions'
 import { NoteTopics } from './NoteTopics'
 import { NoteToolbar } from './NoteToolbar'
 
@@ -140,6 +142,23 @@ export function NoteEditor({ note, isNew }: Props) {
         </div>
         <NoteToolbar editor={editor} />
         <EditorContent editor={editor} />
+        <KnowledgePeek editor={editor} />
+        <SelectionMenu
+          editor={editor}
+          onItemCreated={(itemId) => {
+            // Also among the linked items above the text
+            if (itemIds.includes(itemId)) return
+            const next = [...itemIds, itemId]
+            setItemIds(next)
+            saver.change({ itemIds: next })
+          }}
+          onTopicLinked={(topicId) => {
+            if (topicIds.includes(topicId)) return
+            const next = [...topicIds, topicId]
+            setTopicIds(next)
+            saver.change({ topicIds: next })
+          }}
+        />
       </div>
 
       {blocker.state === 'blocked' &&

@@ -71,6 +71,45 @@ function colorMark(
   })
 }
 
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/**
+ * Words of a note linked to something the user saved. Saves only its id; the
+ * note shows it from the user's own items or topics.
+ */
+function linkMark(name: string, idName: string, attribute: string) {
+  return Mark.create({
+    name,
+    // Typing right after the words does not make them longer
+    inclusive: false,
+    addAttributes: () => ({
+      [idName]: {
+        default: null,
+        parseHTML: (element) => element.getAttribute(attribute),
+        renderHTML: (attributes) => ({ [attribute]: attributes[idName] }),
+      },
+    }),
+    parseHTML: () => [
+      {
+        tag: `span[${attribute}]`,
+        // A pasted one with a broken id stays plain text
+        getAttrs: (element) =>
+          uuid.test(element.getAttribute(attribute) ?? '') ? null : false,
+      },
+    ],
+    renderHTML: ({ HTMLAttributes }) => [
+      'span',
+      mergeAttributes(HTMLAttributes),
+      0,
+    ],
+  })
+}
+
+/** An item of My Knowledge */
+const KnowledgeLink = linkMark('knowledgeLink', 'itemId', 'data-item-id')
+/** A grammar topic */
+const GrammarLink = linkMark('grammarLink', 'topicId', 'data-topic-id')
+
 export const noteExtensions = [
   StarterKit.configure({
     code: false,
@@ -100,6 +139,8 @@ export const noteExtensions = [
   }),
   colorMark('textColor', 'span', 'data-text-color', textColors),
   colorMark('highlight', 'mark', 'data-highlight', highlightColors),
+  KnowledgeLink,
+  GrammarLink,
   Details.configure({
     persist: true,
     HTMLAttributes: { dir: 'auto' },

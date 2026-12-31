@@ -481,6 +481,16 @@
     margin-block: 1.5rem;
   }
 
+  /* Words linked to My Knowledge or Grammar: a quiet dotted line, not a
+     color, because highlight colors are the user's own */
+  & :is([data-item-id], [data-topic-id]) {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--accent-foreground);
+    text-underline-offset: 4px;
+  }
+
   /* The box of a checklist item sits in the middle of its first line */
   & ul[data-type='taskList'] > li > label {
     height: calc(var(--note-line) * 1em);

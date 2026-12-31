@@ -52,10 +52,18 @@ export function useKnowledgeActions() {
   })
 
   return {
+    /** Returns the id of the new item */
     async addItem(values: ItemValues, captureId?: string) {
-      await run(() =>
-        knowledgeApi.createItem({ ...itemFromValues(values), captureId }),
-      )
+      let id = ''
+      await run(async () => {
+        id = (
+          await knowledgeApi.createItem({
+            ...itemFromValues(values),
+            captureId,
+          })
+        ).id
+      })
+      return id
     },
     async updateItem(id: string, values: ItemValues) {
       await run(() => knowledgeApi.updateItem(id, itemFromValues(values)))

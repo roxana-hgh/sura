@@ -35,8 +35,8 @@ export async function deleteCategory(req: Request, res: AuthResponse) {
 }
 
 export async function suggestItem(req: Request, res: AuthResponse) {
-  const { term } = suggestionSchema.parse(req.body)
-  res.json(await suggestions.suggestItem(res.locals.userId, term))
+  const { term, context } = suggestionSchema.parse(req.body)
+  res.json(await suggestions.suggestItem(res.locals.userId, term, context))
 }
 
 export async function listItems(_req: Request, res: AuthResponse) {

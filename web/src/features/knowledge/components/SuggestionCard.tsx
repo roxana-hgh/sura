@@ -13,6 +13,7 @@ import {
   type ItemValues,
 } from '../schemas/item.schema'
 import { CategoryTags } from '@/components/common/CategoryTags'
+import { cn } from '@/lib/utils'
 
 // Loaded when it is needed: the form brings the rich text editor with it
 const NewItemSheet = lazy(() =>
@@ -21,16 +22,30 @@ const NewItemSheet = lazy(() =>
 
 type Props = {
   term: string
+  /** The sentence where the term was found, so the meaning fits it */
+  context?: string
   /** How to save the item. By default it is only added to My Knowledge. */
   onCreate?: (values: ItemValues) => Promise<void>
   onDiscard: () => void
   onSaved: () => void
+  /**
+   * Smaller, for a popover in a note: the meaning and one example. Edit shows
+   * everything that is saved.
+   */
+  compact?: boolean
 }
 
 /** Sura prepares an item. The user saves, edits or discards it. */
-export function SuggestionCard({ term, onCreate, onDiscard, onSaved }: Props) {
+export function SuggestionCard({
+  term,
+  context,
+  onCreate,
+  onDiscard,
+  onSaved,
+  compact = false,
+}: Props) {
   const { t } = useTranslation()
-  const suggestion = useSuggestion(term)
+  const suggestion = useSuggestion(term, context)
   const knowledge = useKnowledge()
   const { addItem } = useKnowledgeActions()
   const [saving, setSaving] = useState<'saving' | 'failed' | null>(null)
@@ -84,22 +99,42 @@ export function SuggestionCard({ term, onCreate, onDiscard, onSaved }: Props) {
   return (
     <section
       aria-label={t('knowledge.suggestion.label')}
-      className="flex max-h-[min(28rem,55svh)] animate-in flex-col rounded-2xl bg-card shadow-float ring-1 ring-primary/25 duration-200 fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none dark:ring-primary/60 mb-1"
+      className={cn(
+        'flex animate-in flex-col rounded-2xl bg-card shadow-float ring-1 ring-primary/25 duration-200 fade-in-0 motion-reduce:animate-none dark:ring-primary/60',
+        compact
+          ? 'max-h-[min(20rem,45svh)]'
+          : 'mb-1 max-h-[min(28rem,55svh)] slide-in-from-bottom-2',
+      )}
     >
       {/* Stays in the page, so screen readers announce the change */}
       <p
         role="status"
-        className="flex shrink-0 items-center gap-2 px-4 pt-3.5 pb-2 text-sm text-muted-foreground"
+        className={cn(
+          'flex shrink-0 items-center gap-2 text-muted-foreground',
+          compact ? 'px-3 pt-2.5 pb-1 text-xs' : 'px-4 pt-3.5 pb-2 text-sm',
+        )}
       >
         <Sparkles
           aria-hidden="true"
-          className="size-4 shrink-0 text-accent-foreground"
+          className={cn(
+            'shrink-0 text-accent-foreground',
+            compact ? 'size-3.5' : 'size-4',
+          )}
         />
         {isReady
-          ? t('knowledge.suggestion.ready')
+          ? t(
+              compact
+                ? 'knowledge.suggestion.readyShort'
+                : 'knowledge.suggestion.ready',
+            )
           : (!isError || suggestion.isFetching) && t('fill.pending')}
       </p>
-      <div className="scrollbar-slim min-h-0 space-y-3 overflow-y-auto px-4 pb-3 text-sm">
+      <div
+        className={cn(
+          'scrollbar-slim min-h-0 overflow-y-auto text-sm',
+          compact ? 'space-y-2 px-3 pb-2.5' : 'space-y-3 px-4 pb-3',
+        )}
+      >
         <h2
           lang="en"
           dir="auto"
@@ -113,13 +148,22 @@ export function SuggestionCard({ term, onCreate, onDiscard, onSaved }: Props) {
             categories={categories.filter(({ id }) =>
               values.categoryIds.includes(id),
             )}
+            compact={compact}
           />
         )}
         <p role="alert" className="text-destructive empty:hidden">
           {errorMessage()}
         </p>
       </div>
-      <div className="flex shrink-0 items-center justify-end gap-2 border-t px-3 py-2.5">
+      <div
+        className={cn(
+          'flex shrink-0 items-center justify-end border-t',
+          compact ? 'gap-1.5 px-2 py-1.5' : 'gap-2 px-3 py-2.5',
+          // Small buttons, also on phones
+          compact &&
+            '[&_button]:h-7 [&_button]:px-2.5 [&_button]:text-xs max-md:[&_button]:h-6 max-md:[&_button]:gap-1 max-md:[&_button]:px-2 max-md:[&_button]:text-[0.6875rem] max-md:[&_svg]:size-3!',
+        )}
+      >
         <Button
           variant="ghost"
           className="me-auto text-muted-foreground md:h-8"
@@ -177,15 +221,51 @@ export function SuggestionCard({ term, onCreate, onDiscard, onSaved }: Props) {
   )
 }
 
-/** Everything that is going to be saved, so nothing comes as a surprise */
+/**
+ * Everything that is going to be saved, so nothing comes as a surprise.
+ * Compact: the meaning and one example, and how many more there are.
+ */
 function SuggestionDetails({
   suggestion,
   categories,
+  compact,
 }: {
   suggestion: Suggestion
   categories: KnowledgeCategory[]
+  compact: boolean
 }) {
   const { t } = useTranslation()
+
+  if (compact) {
+    const [example, ...others] = suggestion.examples
+    return (
+      <>
+        <CategoryTags categories={categories} />
+        {suggestion.meaning && (
+          <p lang="en" dir="auto">
+            {suggestion.meaning}
+          </p>
+        )}
+        {suggestion.translation && <p dir="auto">{suggestion.translation}</p>}
+        {example && (
+          <div className="space-y-0.5 border-t pt-2 text-muted-foreground">
+            <p lang="en" dir="auto" className="italic">
+              {example.text}
+            </p>
+            {example.translation && <p dir="auto">{example.translation}</p>}
+            {others.length > 0 && (
+              <p className="pt-1 text-xs">
+                {t('knowledge.suggestion.moreExamples', {
+                  count: others.length,
+                })}
+              </p>
+            )}
+          </div>
+        )}
+      </>
+    )
+  }
+
   const facts = [
     suggestion.type && t(`knowledge.types.${suggestion.type}`),
     suggestion.partOfSpeech &&

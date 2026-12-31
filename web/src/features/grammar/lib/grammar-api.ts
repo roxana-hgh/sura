@@ -42,6 +42,24 @@ export async function suggestTopic(title: string) {
   return data
 }
 
+/** The grammar point Sura sees in a text, and the user's topic about it */
+export type Identified = {
+  /** Null when the text shows no grammar point */
+  name: string | null
+  explanation: string | null
+  topicId: string | null
+}
+
+/** The context is the sentence of the text, if there is one */
+export async function identifyTopic(text: string, context?: string) {
+  const { data } = await api.post<Identified>(
+    '/grammar/identify',
+    { text, context },
+    { timeout: 120_000 },
+  )
+  return data
+}
+
 export async function getCategories() {
   return (await api.get<GrammarCategory[]>(categories)).data
 }

@@ -19,8 +19,10 @@ import { RichTextView } from '@/components/common/RichText'
 type Props = {
   item: KnowledgeItem
   categories: KnowledgeCategory[]
-  /** A SheetTrigger */
-  trigger: ReactElement
+  /** A SheetTrigger. Without one, the parent opens it with open */
+  trigger?: ReactElement
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
   onUpdate: (values: ItemValues) => Promise<void>
   onDelete: () => Promise<void>
 }
@@ -30,15 +32,18 @@ export function ItemSheet({
   item,
   categories,
   trigger,
+  open: openFromParent,
+  onOpenChange,
   onUpdate,
   onDelete,
 }: Props) {
   const { t } = useTranslation()
-  const [open, setOpen] = useState(false)
+  const [ownOpen, setOwnOpen] = useState(false)
   const [editing, setEditing] = useState(false)
+  const open = openFromParent ?? ownOpen
 
   function changeOpen(next: boolean) {
-    setOpen(next)
+    ;(onOpenChange ?? setOwnOpen)(next)
     if (next) setEditing(false)
   }
 
@@ -59,7 +64,7 @@ export function ItemSheet({
               submitLabel={t('common.save')}
               onSubmit={async (values) => {
                 await onUpdate(values)
-                setOpen(false)
+                changeOpen(false)
               }}
             />
           </>

@@ -14,6 +14,7 @@ grammarRouter.delete('/categories/:id', controller.deleteCategory)
 
 // Asks the AI, saves nothing
 grammarRouter.post('/suggestions', controller.suggestTopic)
+grammarRouter.post('/identify', controller.identify)
 
 grammarRouter.get('/topics', controller.listTopics)
 grammarRouter.post('/topics', controller.createTopic)

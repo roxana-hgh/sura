@@ -201,6 +201,9 @@
     "suggestion": {
       "label": "Suggestion from Sura",
       "ready": "Sura prepared this. AI can be wrong, so check it before you save.",
+      "readyShort": "From Sura. AI can be wrong.",
+      "moreExamples_one": "+ {{count}} more example",
+      "moreExamples_other": "+ {{count}} more examples",
       "discard": "Discard",
       "writeYourself": "Write it yourself",
       "save": "Save"
@@ -395,6 +398,39 @@
     "untitled": "Untitled note",
     "title": "Title",
     "text": "Text of the note",
+    "grammarLink": {
+      "title": "Link to a grammar topic",
+      "looking": "Sura is looking at the grammar...",
+      "writing": "Sura is writing the topic...",
+      "noPoint": "Sura found no grammar point in these words.",
+      "yours": "In your Grammar:",
+      "notYours": "Not in your Grammar yet.",
+      "link": "Link",
+      "create": "Create with Sura",
+      "save": "Save topic",
+      "saveTitleOnly": "Save the title only",
+      "discard": "Discard",
+      "chooseOther": "Choose a topic",
+      "uses_one": "+ {{count}} use with examples",
+      "uses_other": "+ {{count}} uses with examples",
+      "dailyLimitReached": "You used all your AI suggestions for today. You can still choose a topic yourself.",
+      "limitReached": "The AI limit is reached for now. Try again later or choose a topic yourself.",
+      "failed": "Sura could not answer. Try again later or choose a topic yourself.",
+      "empty": "No grammar topics yet. Start one from these words.",
+      "new": "New topic “{{title}}”"
+    },
+    "peek": {
+      "label": "Saved in My Knowledge",
+      "topicLabel": "Linked grammar topic",
+      "open": "Open"
+    },
+    "selection": {
+      "label": "Selected text",
+      "knowledge": "Add to My Knowledge",
+      "knowledgeShort": "Knowledge",
+      "grammar": "Add to Grammar",
+      "grammarShort": "Grammar"
+    },
     "empty": "No notes yet. Use New note to write your first one.",
     "noMatch": "Nothing matches. Try another word or folder.",
     "emptyFolder": "Nothing in this folder yet.",

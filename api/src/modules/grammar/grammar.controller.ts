@@ -1,8 +1,14 @@
 import type { Request } from 'express'
 import { categorySchema } from '../../lib/schemas.js'
 import type { AuthResponse } from '../../middleware/require-auth.js'
-import { idSchema, suggestionSchema, topicSchema } from './grammar.schema.js'
+import {
+  identifySchema,
+  idSchema,
+  suggestionSchema,
+  topicSchema,
+} from './grammar.schema.js'
 import * as grammar from './grammar.service.js'
+import { identifyTopic } from './identify.service.js'
 import * as suggestions from './suggestion.service.js'
 
 export async function listCategories(_req: Request, res: AuthResponse) {
@@ -29,6 +35,11 @@ export async function deleteCategory(req: Request, res: AuthResponse) {
 export async function suggestTopic(req: Request, res: AuthResponse) {
   const { title } = suggestionSchema.parse(req.body)
   res.json(await suggestions.suggestTopic(res.locals.userId, title))
+}
+
+export async function identify(req: Request, res: AuthResponse) {
+  const { text, context } = identifySchema.parse(req.body)
+  res.json(await identifyTopic(res.locals.userId, text, context))
 }
 
 export async function listTopics(_req: Request, res: AuthResponse) {
