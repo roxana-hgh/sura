@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Sura" />
+    <meta name="description" content="Your Personal AI Learning Companion" />
+    <!-- The bar of the browser or the installed app: --background of the theme -->
+    <meta name="theme-color" content="#f6f6f6" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
@@ -12,8 +17,10 @@
     <!-- Before the first paint, so dark mode never flashes white (src/lib/theme.ts) -->
     <script>
       try {
-        if (localStorage.getItem('sura-theme') === 'dark')
+        if (localStorage.getItem('sura-theme') === 'dark') {
           document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').content = '#161616'
+        }
       } catch {}
     </script>
     <!-- iPhone and iPad zoom in on a focused field with text below 16px.

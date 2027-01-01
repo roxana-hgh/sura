@@ -5,12 +5,18 @@ export type Theme = 'light' | 'dark'
 // Also read by the small script in index.html, which runs before the first paint
 const storageKey = 'sura-theme'
 
+// --background of each theme, for the bar of the browser or the installed app
+const barColors = { light: '#f6f6f6', dark: '#161616' }
+
 type ThemeState = { theme: Theme; setTheme: (theme: Theme) => void }
 
 export const useTheme = create<ThemeState>((set) => ({
   theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
   setTheme(theme) {
     document.documentElement.classList.toggle('dark', theme === 'dark')
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', barColors[theme])
     try {
       localStorage.setItem(storageKey, theme)
     } catch {
