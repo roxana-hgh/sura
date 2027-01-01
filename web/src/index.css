@@ -481,6 +481,14 @@
     margin-block: 1.5rem;
   }
 
+  /* Selected words. Also on the parts inside, because text colors, highlights
+     and links have their own color */
+  &::selection,
+  & *::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
   /* Words linked to My Knowledge or Grammar: a quiet dotted line, not a
      color, because highlight colors are the user's own */
   & :is([data-item-id], [data-topic-id]) {
