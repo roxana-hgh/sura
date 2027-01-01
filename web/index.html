@@ -23,6 +23,41 @@
         }
       } catch {}
     </script>
+    <!-- The splash of the installed app (src/lib/splash.ts). Here, so it shows
+         with the first paint. In a browser tab it is hidden and its logo is never
+         downloaded. Its color is background_color in the manifest -->
+    <style>
+      #splash {
+        display: none;
+      }
+      @media (display-mode: standalone) {
+        #splash {
+          position: fixed;
+          inset: 0;
+          z-index: 100;
+          display: block;
+          background: #5e0a22 url('/splash/mark.webp') center / 120px no-repeat;
+          transition:
+            opacity 400ms ease-out,
+            transform 400ms ease-out;
+        }
+        #splash.done {
+          opacity: 0;
+          transform: scale(1.06);
+          pointer-events: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash.done {
+          transform: none;
+        }
+      }
+    </style>
+    <script>
+      // The bar of the app has the color of the splash until it is gone
+      if (matchMedia('(display-mode: standalone)').matches)
+        document.querySelector('meta[name="theme-color"]').content = '#5e0a22'
+    </script>
     <!-- iPhone and iPad zoom in on a focused field with text below 16px.
          maximum-scale stops that, and they still let the user pinch to zoom.
          Only there (only their browsers support -webkit-touch-callout): on
@@ -34,6 +69,7 @@
     </script>
   </head>
   <body>
+    <div id="splash" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
