@@ -84,6 +84,12 @@
     "insights": "Insights",
     "settings": "Settings"
   },
+  "install": {
+    "title": "Install Sura",
+    "description": "Open it like any other app.",
+    "manual": "Tap Share, then Add to Home Screen.",
+    "action": "Install"
+  },
   "search": {
     "label": "Search",
     "placeholder": "Search everything...",

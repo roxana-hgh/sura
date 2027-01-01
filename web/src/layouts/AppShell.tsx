@@ -4,6 +4,7 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { QuickCaptureBar } from '@/features/captures/components/QuickCaptureBar'
+import { InstallCard } from '@/features/install/components/InstallCard'
 import { AppSidebar } from './AppSidebar'
 import { Topbar } from './Topbar'
 import { useIsNoteOpen, useIsWriting } from './use-is-writing'
@@ -27,6 +28,7 @@ export function AppShell() {
         <AppSidebar />
         <SidebarInset className="min-w-0">
           <Topbar />
+          {!isWriting && <InstallCard />}
           {/* The old page stays until the next one is loaded. It fades only when
               that is slow */}
           <div
