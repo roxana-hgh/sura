@@ -570,6 +570,7 @@
     "practice": {
       "these": "Practice these",
       "more": "Practice more",
+      "empty": "Only items with a meaning or a translation can be practiced.",
       "end_one": "You practiced {{count}} item",
       "end_other": "You practiced {{count}} items"
     },

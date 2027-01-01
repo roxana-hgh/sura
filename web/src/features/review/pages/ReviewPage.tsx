@@ -31,6 +31,12 @@ export function ReviewPage() {
   // Stays after the last card, for the message at the end
   const [session, setSession] = useState<ReviewSession | null>(null)
   const card = session?.queue[0]
+  // Why the last click on a practice button did not start a session
+  const practiceProblem = practice.isError
+    ? t('review.loadFailed')
+    : practice.data?.length === 0
+      ? t('review.practice.empty')
+      : undefined
 
   function startPractice(kind: PracticeKind) {
     practice.mutate(kind, {
@@ -103,7 +109,11 @@ export function ReviewPage() {
           {hasDue && (
             <Button
               size="lg"
-              onClick={() => setSession(startSession(dueCards))}
+              onClick={() => {
+                // An old problem does not belong to the end of this session
+                practice.reset()
+                setSession(startSession(dueCards))
+              }}
             >
               {t('review.start.action')}
             </Button>
@@ -126,9 +136,9 @@ export function ReviewPage() {
             </Link>
           )}
         </div>
-        {practice.isError && (
+        {practiceProblem && practice.variables === 'mixed' && (
           <p role="alert" className="mt-3 text-sm text-destructive">
-            {t('review.loadFailed')}
+            {practiceProblem}
           </p>
         )}
       </ReviewMessage>
@@ -164,6 +174,9 @@ export function ReviewPage() {
             <TodaySummary
               onPractice={() => startPractice('forgotten')}
               isLoadingPractice={practice.isPending}
+              practiceProblem={
+                practice.variables === 'forgotten' ? practiceProblem : undefined
+              }
             />
           </div>
         )}

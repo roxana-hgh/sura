@@ -9,10 +9,16 @@ type Props = {
   /** Starts a session with the forgotten items */
   onPractice: () => void
   isLoadingPractice: boolean
+  /** Why practice did not start, next to the button */
+  practiceProblem?: string
 }
 
 /** What was forgotten and what was known today. Nothing before the first card. */
-export function TodaySummary({ onPractice, isLoadingPractice }: Props) {
+export function TodaySummary({
+  onPractice,
+  isLoadingPractice,
+  practiceProblem,
+}: Props) {
   const { t } = useTranslation()
   const { data: today, isError: todayFailed, refetch } = useToday()
   const { items, categories, isError: knowledgeFailed, retry } = useKnowledge()
@@ -58,14 +64,21 @@ export function TodaySummary({ onPractice, isLoadingPractice }: Props) {
         >
           <ItemList items={items} categories={categories} />
           {result === 'forgot' && (
-            <Button
-              variant="secondary"
-              className="mt-4"
-              disabled={isLoadingPractice}
-              onClick={onPractice}
-            >
-              {t('review.practice.these')}
-            </Button>
+            <>
+              <Button
+                variant="secondary"
+                className="mt-4"
+                disabled={isLoadingPractice}
+                onClick={onPractice}
+              >
+                {t('review.practice.these')}
+              </Button>
+              {practiceProblem && (
+                <p role="alert" className="mt-3 text-sm text-destructive">
+                  {practiceProblem}
+                </p>
+              )}
+            </>
           )}
         </Panel>
       ),
