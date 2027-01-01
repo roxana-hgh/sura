@@ -6,7 +6,7 @@ import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import type { KnowledgeItem } from '@/features/knowledge/lib/knowledge'
 import { cn } from '@/lib/utils'
 import { wordOfTheDay } from '../lib/word-of-the-day'
-import { KnowledgeSkeleton } from './KnowledgeSkeleton'
+import { PanelSkeleton } from './PanelSkeleton'
 
 type Props = { className?: string }
 
@@ -17,7 +17,7 @@ export function WordToRevisit({ className }: Props) {
 
   function content() {
     if (!items) {
-      return <KnowledgeSkeleton rows={2} />
+      return <PanelSkeleton rows={2} />
     }
     // Without a meaning there is nothing to remember
     const item = wordOfTheDay(

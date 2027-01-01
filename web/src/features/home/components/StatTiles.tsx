@@ -26,7 +26,7 @@ export function StatTiles({ className }: Props) {
   const { level } = useCurrentUser()
   const { items, isError } = useKnowledge()
   const { activity, isError: activityFailed } = useActivity()
-  const { data: captures } = useCaptures()
+  const { data: captures, isError: inboxFailed } = useCaptures()
 
   const longDay = new Intl.DateTimeFormat(i18n.language, { weekday: 'long' })
   const shortDate = new Intl.DateTimeFormat(i18n.language, {
@@ -108,7 +108,7 @@ export function StatTiles({ className }: Props) {
         to="/inbox"
         icon={Inbox}
         label={t('home.stats.inbox')}
-        value={captures?.length}
+        value={captures?.length ?? (inboxFailed ? '–' : undefined)}
         unit={t('home.stats.texts', { count: captures?.length ?? 0 })}
       >
         {captures &&

@@ -4,7 +4,7 @@ import { Panel } from '@/components/common/Panel'
 import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import { categoryColorClasses } from '@/lib/category-colors'
 import { cn } from '@/lib/utils'
-import { KnowledgeSkeleton } from './KnowledgeSkeleton'
+import { PanelSkeleton } from './PanelSkeleton'
 
 const shown = 5
 
@@ -17,7 +17,7 @@ export function LibraryOverview({ className }: Props) {
 
   function content() {
     if (!items || !categories) {
-      return <KnowledgeSkeleton rows={5} />
+      return <PanelSkeleton rows={5} />
     }
     const biggest = categories
       .map((category) => ({

@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { Panel } from '@/components/common/Panel'
-import { Button } from '@/components/ui/button'
 import {
   Tooltip,
   TooltipContent,
@@ -9,7 +8,8 @@ import {
 import { cn } from '@/lib/utils'
 import { useActivity } from '../hooks/use-activity'
 import { activityPerDay, isActive, type Day } from '../lib/activity'
-import { KnowledgeSkeleton } from './KnowledgeSkeleton'
+import { PanelError } from './PanelError'
+import { PanelSkeleton } from './PanelSkeleton'
 
 const weeks = 14
 // Full class name, because Tailwind only finds classes written out in the code
@@ -59,16 +59,9 @@ export function GrowthHeatmap({ className }: Props) {
   function content() {
     if (isError) {
       // Grammar or reviews: without knowledge, Home does not show this panel
-      return (
-        <div role="alert">
-          <p className="mb-3 text-sm text-muted-foreground">
-            {t('home.growth.loadFailed')}
-          </p>
-          <Button onClick={retry}>{t('common.retry')}</Button>
-        </div>
-      )
+      return <PanelError text={t('home.growth.loadFailed')} onRetry={retry} />
     }
-    if (!activity) return <KnowledgeSkeleton rows={4} />
+    if (!activity) return <PanelSkeleton rows={4} />
 
     const days = activityPerDay(activity, weeks * 7)
     const total = days.reduce((sum, { added }) => sum + added, 0)

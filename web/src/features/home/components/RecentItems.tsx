@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Panel } from '@/components/common/Panel'
 import { ItemList } from '@/features/knowledge/components/ItemList'
 import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
-import { KnowledgeSkeleton } from './KnowledgeSkeleton'
+import { PanelSkeleton } from './PanelSkeleton'
 import { PanelLink } from './PanelLink'
 
 const shown = 5
@@ -15,7 +15,7 @@ export function RecentItems({ className }: Props) {
 
   function content() {
     if (!items || !categories) {
-      return <KnowledgeSkeleton rows={5} />
+      return <PanelSkeleton rows={5} />
     }
     if (items.length === 0) {
       return (

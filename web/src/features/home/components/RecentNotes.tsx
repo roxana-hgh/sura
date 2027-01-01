@@ -3,7 +3,9 @@ import { Link } from 'react-router'
 import { Panel } from '@/components/common/Panel'
 import { ShortDate } from '@/components/common/ShortDate'
 import { useNotes } from '@/features/notes/hooks/use-notes'
+import { PanelError } from './PanelError'
 import { PanelLink } from './PanelLink'
+import { PanelSkeleton } from './PanelSkeleton'
 
 const shown = 4
 
@@ -12,12 +14,7 @@ type Props = { className?: string }
 /** The notes the user worked on last, to go on with them */
 export function RecentNotes({ className }: Props) {
   const { t } = useTranslation()
-  const { data: notes, isError } = useNotes()
-
-  function message() {
-    if (notes) return notes.length === 0 ? t('home.notes.empty') : null
-    return isError ? t('notes.loadFailed') : t('common.loading')
-  }
+  const { data: notes, isError, refetch } = useNotes()
 
   return (
     <Panel
@@ -51,9 +48,18 @@ export function RecentNotes({ className }: Props) {
           </li>
         ))}
       </ul>
-      <p role="status" className="text-sm text-muted-foreground empty:hidden">
-        {message()}
-      </p>
+      {!notes &&
+        (isError ? (
+          <PanelError
+            text={t('notes.loadFailed')}
+            onRetry={() => void refetch()}
+          />
+        ) : (
+          <PanelSkeleton rows={shown} />
+        ))}
+      {notes?.length === 0 && (
+        <p className="text-sm text-muted-foreground">{t('home.notes.empty')}</p>
+      )}
     </Panel>
   )
 }

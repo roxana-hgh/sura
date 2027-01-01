@@ -5,7 +5,9 @@ import { Panel } from '@/components/common/Panel'
 import { Button } from '@/components/ui/button'
 import { LevelBadge } from '@/features/grammar/components/LevelBadge'
 import { useTopics } from '@/features/grammar/hooks/use-grammar'
+import { PanelError } from './PanelError'
 import { PanelLink } from './PanelLink'
+import { PanelSkeleton } from './PanelSkeleton'
 
 const shown = 4
 
@@ -14,12 +16,7 @@ type Props = { className?: string }
 /** The newest grammar topics */
 export function RecentGrammar({ className }: Props) {
   const { t } = useTranslation()
-  const { data: topics, isError } = useTopics()
-
-  function message() {
-    if (topics) return topics.length === 0 ? t('home.grammar.empty') : null
-    return isError ? t('grammar.loadFailed') : t('common.loading')
-  }
+  const { data: topics, isError, refetch } = useTopics()
 
   return (
     <Panel
@@ -55,9 +52,20 @@ export function RecentGrammar({ className }: Props) {
           </li>
         ))}
       </ul>
-      <p role="status" className="text-sm text-muted-foreground empty:hidden">
-        {message()}
-      </p>
+      {!topics &&
+        (isError ? (
+          <PanelError
+            text={t('grammar.loadFailed')}
+            onRetry={() => void refetch()}
+          />
+        ) : (
+          <PanelSkeleton rows={shown} />
+        ))}
+      {topics?.length === 0 && (
+        <p className="text-sm text-muted-foreground">
+          {t('home.grammar.empty')}
+        </p>
+      )}
       {topics?.length === 0 && (
         <Button
           variant="outline"

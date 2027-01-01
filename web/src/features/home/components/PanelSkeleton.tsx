@@ -6,8 +6,8 @@ type Props = {
   rows: number
 }
 
-/** Inside a Home panel, until the knowledge is there */
-export function KnowledgeSkeleton({ rows }: Props) {
+/** Inside a Home panel, until its data is there */
+export function PanelSkeleton({ rows }: Props) {
   const { t } = useTranslation()
 
   // Keeps its place at once, but is only visible when loading is slow
@@ -16,7 +16,7 @@ export function KnowledgeSkeleton({ rows }: Props) {
       role="status"
       className="animate-in space-y-2 delay-300 duration-300 fill-mode-both fade-in-0"
     >
-      <span className="sr-only">{t('knowledge.loading')}</span>
+      <span className="sr-only">{t('common.loading')}</span>
       {Array.from({ length: rows }, (_, key) => (
         <Skeleton key={key} className="h-11 rounded-xl" />
       ))}
