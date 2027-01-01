@@ -99,19 +99,24 @@ function TopicChooser({
   onChosen: (topicId: string) => void
 }) {
   const { t } = useTranslation()
-  const { data: topics = [], isPending } = useTopics()
+  const { data, isError, refetch } = useTopics()
   const { addTopic } = useGrammarActions()
   const [query, setQuery] = useState('')
   const [isCreating, setIsCreating] = useState(false)
+  const [hasFailed, setHasFailed] = useState(false)
+  const topics = data ?? []
   const found = topics.filter((topic) => matchesSearch(topic, query))
   const title = term.slice(0, maxTitle)
-  const hasNone = !isPending && topics.length === 0
+  const hasNone = data?.length === 0
 
   async function createTopic() {
     setIsCreating(true)
+    setHasFailed(false)
     try {
       const id = await addTopic({ ...emptyTopicValues, title })
       if (id) onChosen(id)
+    } catch {
+      setHasFailed(true)
     } finally {
       setIsCreating(false)
     }
@@ -122,7 +127,7 @@ function TopicChooser({
       <p className="px-3 pt-2.5 pb-1.5 text-xs text-muted-foreground">
         {t('notes.grammarLink.title')}
       </p>
-      <div className={cn('px-2', hasNone && 'hidden')}>
+      <div className={cn('px-2', topics.length === 0 && 'hidden')}>
         <Input
           type="search"
           dir="auto"
@@ -164,10 +169,23 @@ function TopicChooser({
         role="status"
         className="px-3 py-2 text-xs text-muted-foreground empty:hidden"
       >
-        {!isPending &&
+        {data &&
           found.length === 0 &&
           (hasNone ? t('notes.grammarLink.empty') : t('search.empty'))}
       </p>
+      {!data && isError && (
+        <div role="alert" className="px-3 pb-2.5 text-xs text-muted-foreground">
+          <p className="mb-2">{t('grammar.loadFailed')}</p>
+          <Button variant="secondary" size="xs" onClick={() => void refetch()}>
+            {t('common.retry')}
+          </Button>
+        </div>
+      )}
+      {hasFailed && (
+        <p role="alert" className="px-3 pb-2 text-xs text-destructive">
+          {t('common.saveFailed')}
+        </p>
+      )}
       <div className="border-t p-1">
         <Button
           variant="ghost"

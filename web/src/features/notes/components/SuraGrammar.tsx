@@ -18,7 +18,7 @@ import { suggestionErrorKey } from '@/lib/suggestion-error'
 
 type Props = {
   term: string
-  /** The sentence of the words, which also becomes an example of a new topic */
+  /** The sentence around the words, which also becomes an example of a new topic */
   context: string | null
   onChosen: (topicId: string) => void
   /** To the user's own list */
@@ -32,8 +32,11 @@ type Props = {
 export function SuraGrammar({ term, context, onChosen, onChooseOther }: Props) {
   const { t } = useTranslation()
   const identified = useIdentifiedTopic(term, context ?? undefined)
-  const { data: topics } = useTopics()
+  const { data: topics, isError: topicsFailed, refetch } = useTopics()
   const [isWriting, setIsWriting] = useState(false)
+  // A whole sentence, or a line of its own, has no sentence around it, so it is
+  // the example itself. One word alone is none
+  const example = context ?? (/\s/.test(term) ? term : null)
 
   const chooseOther = (
     <Button variant="ghost" onClick={onChooseOther}>
@@ -45,6 +48,20 @@ export function SuraGrammar({ term, context, onChosen, onChooseOther }: Props) {
     return (
       <Frame actions={chooseOther}>
         <p className="text-muted-foreground">{t(errorKey(identified.error))}</p>
+      </Frame>
+    )
+  }
+  // Without the list nobody knows if the user already has the topic
+  if (identified.data && !topics && topicsFailed) {
+    return (
+      <Frame
+        actions={
+          <Button onClick={() => void refetch()}>{t('common.retry')}</Button>
+        }
+      >
+        <p role="alert" className="text-muted-foreground">
+          {t('grammar.loadFailed')}
+        </p>
       </Frame>
     )
   }
@@ -66,7 +83,7 @@ export function SuraGrammar({ term, context, onChosen, onChooseOther }: Props) {
     return (
       <NewTopic
         name={name}
-        context={context}
+        example={example}
         onSaved={onChosen}
         onDiscard={() => setIsWriting(false)}
       />
@@ -120,12 +137,13 @@ export function SuraGrammar({ term, context, onChosen, onChooseOther }: Props) {
 /** Sura fills in the new topic, and the user saves or discards it */
 function NewTopic({
   name,
-  context,
+  example,
   onSaved,
   onDiscard,
 }: {
   name: string
-  context: string | null
+  /** The words of the user, exactly as they are in the note */
+  example: string | null
   onSaved: (topicId: string) => void
   onDiscard: () => void
 }) {
@@ -133,14 +151,16 @@ function NewTopic({
   const suggestion = useTopicSuggestion(name)
   const { addTopic } = useGrammarActions()
   const [isSaving, setIsSaving] = useState(false)
+  const [hasFailed, setHasFailed] = useState(false)
 
   async function save() {
     setIsSaving(true)
+    setHasFailed(false)
     try {
       const data = suggestion.data
       // The user's own sentence first, exactly as it was written
-      const own = context
-        ? [{ text: context, wrong: null, translation: null, note: null }]
+      const own = example
+        ? [{ text: example, wrong: null, translation: null, note: null }]
         : []
       const values = data
         ? valuesFromTopic({
@@ -151,8 +171,8 @@ function NewTopic({
         : {
             ...emptyTopicValues,
             title: name,
-            examples: own.map((example) => ({
-              ...example,
+            examples: own.map((row) => ({
+              ...row,
               wrong: '',
               translation: '',
               note: '',
@@ -160,11 +180,18 @@ function NewTopic({
           }
       const id = await addTopic(values)
       if (id) onSaved(id)
+    } catch {
+      setHasFailed(true)
     } finally {
       setIsSaving(false)
     }
   }
 
+  const saveFailed = hasFailed && (
+    <p role="alert" className="text-destructive">
+      {t('common.saveFailed')}
+    </p>
+  )
   const discard = (
     <Button variant="ghost" disabled={isSaving} onClick={onDiscard}>
       {t('notes.grammarLink.discard')}
@@ -184,6 +211,7 @@ function NewTopic({
         }
       >
         <p className="text-muted-foreground">{t(errorKey(suggestion.error))}</p>
+        {saveFailed}
       </Frame>
     )
   }
@@ -221,6 +249,7 @@ function NewTopic({
           {t('notes.grammarLink.uses', { count: usages.length })}
         </p>
       )}
+      {saveFailed}
     </Frame>
   )
 }
