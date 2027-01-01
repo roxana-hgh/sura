@@ -40,6 +40,8 @@ export function InstallCard() {
   return (
     <div className="pointer-events-none sticky top-14 z-20 h-0 px-3">
       <section
+        // The message of the Inbox goes below this card
+        data-install-card
         aria-label={t('install.title')}
         onAnimationEnd={(event) => {
           // Not the animations of the buttons inside

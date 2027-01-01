@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react'
 import { Pencil, Sparkles, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { SheetFallback } from '@/components/common/SheetFallback'
 import { ShortDate } from '@/components/common/ShortDate'
 import { Button } from '@/components/ui/button'
 import { SuggestionCard } from '@/features/knowledge/components/SuggestionCard'
@@ -141,7 +142,7 @@ export function CaptureCard({
         </div>
       )}
       {isWriting !== null && (
-        <Suspense>
+        <Suspense fallback={<SheetFallback />}>
           <NewItemSheet
             categories={categories}
             defaultValues={{ ...emptyItemValues, term }}

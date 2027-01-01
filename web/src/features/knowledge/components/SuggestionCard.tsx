@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
 import { Pencil, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { SheetFallback } from '@/components/common/SheetFallback'
 import { WaitingLines } from '@/components/common/SuraWaiting'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
@@ -213,7 +214,7 @@ export function SuggestionCard({
         )}
       </div>
       {isEditing !== null && (
-        <Suspense>
+        <Suspense fallback={<SheetFallback />}>
           <NewItemSheet
             categories={categories}
             defaultValues={values}

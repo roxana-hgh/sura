@@ -136,6 +136,7 @@
   "inbox": {
     "empty": "Your Inbox is empty. Choose Inbox in the bar below to save something for later.",
     "loadFailed": "Could not load your Inbox. Check your connection and try again.",
+    "gone": "This text already left your Inbox. Look for it in My Knowledge.",
     "withSura": "Prepare with Sura",
     "addMyself": "Add myself",
     "tooLong": "Too long for one item. Use Add myself and shorten it to {{max}} characters.",

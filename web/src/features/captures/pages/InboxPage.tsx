@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
+import { Check, Info } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import type { ItemValues } from '@/features/knowledge/schemas/item.schema'
 import { useCategories } from '@/features/knowledge/hooks/use-knowledge'
 import { CaptureCard } from '../components/CaptureCard'
 import { useCaptures, useDeleteCapture } from '../hooks/use-captures'
-import { useSortCapture } from '../hooks/use-sort-capture'
+import { useSortCapture, type SortResult } from '../hooks/use-sort-capture'
 
-/** How long "Saved" stays */
-const savedMessageMs = 4000
+/** How long each message stays. The second one is longer to read */
+const messageMs: Record<SortResult, number> = { saved: 4000, gone: 10_000 }
 
 export function InboxPage() {
   const { t } = useTranslation()
@@ -20,18 +22,22 @@ export function InboxPage() {
 
   // One at a time: every suggestion uses some of the daily AI limit
   const [suggestingId, setSuggestingId] = useState<string | null>(null)
-  const [isSaved, setIsSaved] = useState(false)
+  const [result, setResult] = useState<SortResult | null>(null)
   const list = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!isSaved) return
-    const timer = setTimeout(() => setIsSaved(false), savedMessageMs)
+    if (!result) return
+    const timer = setTimeout(() => setResult(null), messageMs[result])
     return () => clearTimeout(timer)
-  }, [isSaved])
+  }, [result])
+
+  async function sort(captureId: string, values: ItemValues) {
+    setResult(null)
+    setResult(await sortCapture(captureId, values))
+  }
 
   function handleSorted() {
     setSuggestingId(null)
-    setIsSaved(true)
     // The button that had the focus is gone with its card
     list.current?.focus()
   }
@@ -50,7 +56,7 @@ export function InboxPage() {
                   onSuggest={(open) =>
                     setSuggestingId(open ? capture.id : null)
                   }
-                  onSort={(values) => sortCapture(capture.id, values)}
+                  onSort={(values) => sort(capture.id, values)}
                   onSorted={handleSorted}
                   onDelete={() => deleteCapture(capture.id)}
                 />
@@ -99,17 +105,31 @@ export function InboxPage() {
 
   return (
     <>
+      {/* Floats under the header, so it is visible anywhere in a long list. Stays
+          in the page, so screen readers announce the change */}
+      <div className="pointer-events-none sticky top-16 z-20 flex h-0 justify-center [main:has([data-install-card])_&]:top-38">
+        <p
+          role="status"
+          className="flex h-fit max-w-sm animate-in items-center gap-2 rounded-2xl bg-popover px-4 py-2.5 text-sm text-popover-foreground shadow-float duration-300 ease-fluid fade-in-0 slide-in-from-top-4 empty:hidden motion-reduce:slide-in-from-top-0 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-accent-foreground"
+        >
+          {result === 'saved' && (
+            <>
+              <Check aria-hidden="true" />
+              {t('capture.saved')}
+            </>
+          )}
+          {result === 'gone' && (
+            <>
+              <Info aria-hidden="true" />
+              {t('inbox.gone')}
+            </>
+          )}
+        </p>
+      </div>
       <PageHeader
         title={t('pages.inbox.title')}
         description={t('pages.inbox.description')}
       />
-      {/* Stays in the page, so screen readers announce the change */}
-      <p
-        role="status"
-        className="mt-3 text-sm text-muted-foreground empty:hidden"
-      >
-        {isSaved && t('capture.saved')}
-      </p>
       <div ref={list} tabIndex={-1} className="mt-3 outline-none md:mt-5">
         {content()}
       </div>
