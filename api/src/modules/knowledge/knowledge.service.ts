@@ -25,6 +25,8 @@ const itemFields = {
   level: true,
   createdAt: true,
   categories: { select: { id: true } },
+  // The text in the Inbox that it was made from
+  capture: { select: { text: true, createdAt: true } },
 } satisfies Prisma.KnowledgeItemSelect
 
 type ItemRow = Prisma.KnowledgeItemGetPayload<{ select: typeof itemFields }>
@@ -153,8 +155,19 @@ export async function updateItem(userId: string, id: string, input: ItemInput) {
   return toItem(item)
 }
 
+/** Its text from the Inbox goes too: no page would show it anymore. */
 export async function deleteItem(userId: string, id: string) {
-  await prisma.knowledgeItem.delete({ where: { id, userId } })
+  await prisma.$transaction(async (tx) => {
+    const { captureId } = await tx.knowledgeItem.delete({
+      where: { id, userId },
+      select: { captureId: true },
+    })
+    if (!captureId) return
+    // Not while another item still comes from the same text
+    await tx.capture.deleteMany({
+      where: { id: captureId, userId, items: { none: {} } },
+    })
+  })
 }
 
 /** Without this, a user could put an item into the category of someone else. */

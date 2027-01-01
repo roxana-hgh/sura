@@ -53,6 +53,8 @@ export type KnowledgeItem = {
   level: CefrLevel | null
   /** Set by the API */
   createdAt: string
+  /** The text in the Inbox that it was made from, exactly as it was written */
+  capture: { text: string; createdAt: string } | null
 }
 
 /** Only a word has one. Without a type, the item may still be a word. */

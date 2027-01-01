@@ -2,7 +2,7 @@ import { api, remove } from '@/lib/api'
 import type { CategoryValues } from '@/lib/category.schema'
 import type { KnowledgeCategory, KnowledgeItem } from './knowledge'
 
-export type ItemInput = Omit<KnowledgeItem, 'id' | 'createdAt'>
+export type ItemInput = Omit<KnowledgeItem, 'id' | 'createdAt' | 'capture'>
 
 /** What the AI suggests for a term */
 export type Suggestion = Omit<ItemInput, 'term' | 'explanation'>

@@ -2,6 +2,7 @@ import { useState, type ReactElement, type ReactNode } from 'react'
 import { Pencil, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
+import { ShortDate } from '@/components/common/ShortDate'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -9,6 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
+import { toTerm } from '@/features/captures/lib/to-term'
 import { LinkedNotes } from '@/features/notes/components/LinkedNotes'
 import type { KnowledgeCategory, KnowledgeItem } from '../lib/knowledge'
 import { valuesFromItem, type ItemValues } from '../schemas/item.schema'
@@ -99,7 +101,11 @@ export function ItemSheet({
                   </Button>
                 }
                 title={t('knowledge.item.deleteTitle', { term: item.term })}
-                description={t('knowledge.item.deleteDescription')}
+                description={t(
+                  hasOwnSource(item)
+                    ? 'knowledge.item.deleteWithSource'
+                    : 'knowledge.item.deleteDescription',
+                )}
                 confirmLabel={t('knowledge.item.delete')}
                 onConfirm={onDelete}
               />
@@ -190,10 +196,40 @@ function ItemDetails({ item }: { item: KnowledgeItem }) {
           </ul>
         </Detail>
       )}
+      <CaptureSource item={item} />
       <Detail label={t('knowledge.item.notes')}>
         <LinkedNotes kind="itemIds" id={item.id} />
       </Detail>
     </div>
+  )
+}
+
+/** False when the text in the Inbox was only the term itself */
+function hasOwnSource({ capture, term }: KnowledgeItem) {
+  return capture !== null && toTerm(capture.text) !== term
+}
+
+/** Where the item comes from */
+function CaptureSource({ item }: { item: KnowledgeItem }) {
+  const { t } = useTranslation()
+  const { capture } = item
+  if (!capture || !hasOwnSource(item)) return null
+
+  return (
+    <Detail label={t('knowledge.item.fromInbox')}>
+      <blockquote className="border-s-2 ps-3">
+        <p
+          dir="auto"
+          className="scrollbar-slim max-h-60 overflow-y-auto whitespace-pre-wrap"
+        >
+          {capture.text.trim()}
+        </p>
+        <ShortDate
+          value={capture.createdAt}
+          className="mt-1 block text-xs text-muted-foreground"
+        />
+      </blockquote>
+    </Detail>
   )
 }
 

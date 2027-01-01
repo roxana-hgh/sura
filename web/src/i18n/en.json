@@ -196,6 +196,7 @@
       "noDetails": "No meaning or examples yet. Use Edit to add them.",
       "deleteTitle": "Delete \"{{term}}\"?",
       "deleteDescription": "Its meaning and examples are deleted too. You cannot undo this.",
+      "deleteWithSource": "Its meaning, its examples and the text from your Inbox are deleted too. You cannot undo this.",
       "delete": "Delete item",
       "tooLong": "This text is too long.",
       "more": "More options",
@@ -205,6 +206,7 @@
       "pronunciationExample": "/rɪˈmembər/",
       "partOfSpeech": "Part of speech",
       "explanation": "Explanation",
+      "fromInbox": "From your Inbox",
       "notes": "Notes"
     },
     "suggestion": {

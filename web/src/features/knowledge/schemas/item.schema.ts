@@ -59,7 +59,7 @@ export const emptyItemValues: ItemValues = {
 }
 
 export function valuesFromItem(
-  item: Omit<KnowledgeItem, 'id' | 'createdAt'>,
+  item: Omit<KnowledgeItem, 'id' | 'createdAt' | 'capture'>,
 ): ItemValues {
   return {
     term: item.term,
@@ -83,7 +83,7 @@ export function valuesFromItem(
 
 export function itemFromValues(
   values: ItemValues,
-): Omit<KnowledgeItem, 'id' | 'createdAt'> {
+): Omit<KnowledgeItem, 'id' | 'createdAt' | 'capture'> {
   return {
     ...values,
     examples: values.examples.filter(({ text }) => text),
