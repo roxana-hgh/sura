@@ -215,6 +215,17 @@ export function Mascot3D({ image, depth, width, height, className }: Props) {
         },
         { signal },
       )
+      // The browser can take the graphics memory back, for example from a phone
+      // app in the background. Then the plain image comes back
+      canvas.addEventListener(
+        'webglcontextlost',
+        () => {
+          controller.abort()
+          cancelAnimationFrame(frame)
+          setReady(false)
+        },
+        { signal },
+      )
       setReady(true)
     }
 
