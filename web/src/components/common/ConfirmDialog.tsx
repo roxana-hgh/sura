@@ -69,7 +69,7 @@ export function ConfirmDialog({
           </AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
-            disabled={busy}
+            isLoading={busy}
             onClick={confirm}
           >
             {busy ? t('common.deleting') : confirmLabel}

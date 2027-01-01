@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { posToDOMRect, type Editor } from '@tiptap/react'
+import { SuraWaiting } from '@/components/common/SuraWaiting'
 import { Popover, PopoverContent } from '@/components/ui/popover'
 import { useKnowledgeActions } from '@/features/knowledge/hooks/use-knowledge'
 import { useIsMobile } from '@/hooks/use-mobile'
@@ -75,7 +76,11 @@ export function SuraPopover({ editor, request, onCreated, onClose }: Props) {
           }}
           className="w-[min(19rem,calc(100vw-1.5rem))] gap-0 bg-transparent p-0 shadow-none ring-0"
         >
-          <Suspense>
+          <Suspense
+            fallback={
+              <SuraWaiting className="rounded-2xl bg-card shadow-float ring-1 ring-primary/25 dark:ring-primary/60" />
+            }
+          >
             <SuggestionCard
               // Other words start a new card
               key={request.term}

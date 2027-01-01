@@ -219,7 +219,7 @@ function CategoryForm({ category, categories, onSave, children }: FormProps) {
         >
           {t('common.cancel')}
         </DialogClose>
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" isLoading={isSubmitting}>
           {isSubmitting
             ? t('common.saving')
             : t(category ? 'common.save' : 'category.submit')}

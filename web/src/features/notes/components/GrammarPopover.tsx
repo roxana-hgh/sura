@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Spinner } from '@/components/ui/spinner'
 import { Popover, PopoverContent } from '@/components/ui/popover'
 import {
   useGrammarActions,
@@ -173,6 +174,15 @@ function TopicChooser({
           found.length === 0 &&
           (hasNone ? t('notes.grammarLink.empty') : t('search.empty'))}
       </p>
+      {!data && !isError && (
+        <p
+          role="status"
+          className="flex items-center gap-1.5 px-3 pb-2.5 text-xs text-muted-foreground"
+        >
+          <Spinner className="size-3.5" />
+          {t('common.loading')}
+        </p>
+      )}
       {!data && isError && (
         <div role="alert" className="px-3 pb-2.5 text-xs text-muted-foreground">
           <p className="mb-2">{t('grammar.loadFailed')}</p>
@@ -190,7 +200,7 @@ function TopicChooser({
         <Button
           variant="ghost"
           size="xs"
-          disabled={isCreating}
+          isLoading={isCreating}
           onClick={() => void createTopic()}
           className="w-full justify-start gap-1 text-xs text-accent-foreground max-md:h-6 max-md:text-[0.6875rem]"
         >

@@ -9,6 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
+import { Spinner } from '@/components/ui/spinner'
 import { Input } from '@/components/ui/input'
 
 type Props<T> = {
@@ -18,7 +19,10 @@ type Props<T> = {
   searchLabel: string
   /** Shown when there is nothing to choose from */
   emptyText: string
-  records: T[]
+  /** Undefined while they load */
+  records: T[] | undefined
+  /** Set when they could not be loaded */
+  problem?: { text: string; onRetry: () => void }
   matches: (record: T, query: string) => boolean
   /** The two lines of a row. The second one can be empty */
   describe: (record: T) => [name: string, detail: string | null]
@@ -65,6 +69,7 @@ function PickerList<T extends { id: string }>({
   searchLabel,
   emptyText,
   records,
+  problem,
   matches,
   describe,
   chosen,
@@ -74,7 +79,7 @@ function PickerList<T extends { id: string }>({
   const [query, setQuery] = useState('')
   // The linked ones first. Fixed while it is open, so no row jumps on a click.
   const [first] = useState(chosen)
-  const found = records
+  const found = (records ?? [])
     .filter((record) => matches(record, query))
     .sort((a, b) => Number(first.includes(b.id)) - Number(first.includes(a.id)))
 
@@ -131,9 +136,27 @@ function PickerList<T extends { id: string }>({
         role="status"
         className="px-3 py-4 text-sm text-muted-foreground empty:hidden"
       >
-        {found.length === 0 &&
+        {records &&
+          found.length === 0 &&
           (records.length === 0 ? emptyText : t('search.empty'))}
       </p>
+      {!records &&
+        (problem ? (
+          <div role="alert" className="px-3 pb-2 text-sm text-muted-foreground">
+            <p className="mb-3">{problem.text}</p>
+            <Button variant="secondary" onClick={problem.onRetry}>
+              {t('common.retry')}
+            </Button>
+          </div>
+        ) : (
+          <p
+            role="status"
+            className="flex items-center gap-2 px-3 pb-2 text-sm text-muted-foreground"
+          >
+            <Spinner className="size-4" />
+            {t('common.loading')}
+          </p>
+        ))}
     </div>
   )
 }

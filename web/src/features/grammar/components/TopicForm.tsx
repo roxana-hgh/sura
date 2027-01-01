@@ -260,7 +260,7 @@ export function TopicForm({
             <Button variant="ghost" onClick={onCancel}>
               {t('common.cancel')}
             </Button>
-            <Button type="submit" disabled={isSubmitting}>
+            <Button type="submit" isLoading={isSubmitting}>
               {isSubmitting ? t('common.saving') : submitLabel}
             </Button>
           </div>

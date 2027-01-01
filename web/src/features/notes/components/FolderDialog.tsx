@@ -146,7 +146,7 @@ function FolderForm({ folder, onSave, children }: FormProps) {
         >
           {t('common.cancel')}
         </DialogClose>
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" isLoading={isSubmitting}>
           {isSubmitting
             ? t('common.saving')
             : t(folder ? 'common.save' : 'notes.folder.submit')}

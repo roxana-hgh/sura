@@ -437,7 +437,9 @@
       "knowledge": "Add to My Knowledge",
       "knowledgeShort": "Knowledge",
       "grammar": "Add to Grammar",
-      "grammarShort": "Grammar"
+      "grammarShort": "Grammar",
+      "savedToKnowledge": "Saved in My Knowledge",
+      "linkedToGrammar": "Linked to Grammar"
     },
     "empty": "No notes yet. Use New note to write your first one.",
     "noMatch": "Nothing matches. Try another word or folder.",

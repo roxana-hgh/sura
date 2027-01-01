@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { SuraWaiting } from '@/components/common/SuraWaiting'
 import { Button } from '@/components/ui/button'
 import {
   useGrammarActions,
@@ -66,7 +67,7 @@ export function SuraGrammar({ term, context, onChosen, onChooseOther }: Props) {
     )
   }
   if (!identified.data || !topics) {
-    return <Waiting text={t('notes.grammarLink.looking')} />
+    return <SuraWaiting text={t('notes.grammarLink.looking')} />
   }
 
   const { name, explanation, topicId } = identified.data
@@ -204,7 +205,7 @@ function NewTopic({
         actions={
           <>
             {discard}
-            <Button disabled={isSaving} onClick={() => void save()}>
+            <Button isLoading={isSaving} onClick={() => void save()}>
               {t('notes.grammarLink.saveTitleOnly')}
             </Button>
           </>
@@ -216,7 +217,7 @@ function NewTopic({
     )
   }
   if (!suggestion.data) {
-    return <Waiting text={t('notes.grammarLink.writing')} />
+    return <SuraWaiting text={t('notes.grammarLink.writing')} />
   }
 
   const { summary, patterns, usages } = suggestion.data
@@ -227,7 +228,7 @@ function NewTopic({
       actions={
         <>
           {discard}
-          <Button disabled={isSaving} onClick={() => void save()}>
+          <Button isLoading={isSaving} onClick={() => void save()}>
             {t('notes.grammarLink.save')}
           </Button>
         </>
@@ -298,22 +299,6 @@ function Frame({
       <div className="flex justify-end gap-1.5 border-t px-2 py-1.5 [&_button]:h-7 [&_button]:px-2.5 [&_button]:text-xs max-md:[&_button]:h-6 max-md:[&_button]:gap-1 max-md:[&_button]:px-2 max-md:[&_button]:text-[0.6875rem] max-md:[&_svg]:size-3!">
         {actions}
       </div>
-    </div>
-  )
-}
-
-function Waiting({ text }: { text: string }) {
-  return (
-    <div role="status" className="space-y-2 px-3 py-3">
-      <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Sparkles
-          aria-hidden="true"
-          className="size-3.5 animate-pulse text-accent-foreground"
-        />
-        {text}
-      </p>
-      <div className="h-3 w-2/3 animate-pulse rounded-full bg-muted" />
-      <div className="h-3 w-full animate-pulse rounded-full bg-muted" />
     </div>
   )
 }

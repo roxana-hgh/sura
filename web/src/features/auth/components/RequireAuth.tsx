@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { SplashScreen } from '@/components/common/SplashScreen'
@@ -12,6 +13,16 @@ export function RequireAuth() {
   const { t } = useTranslation()
   const location = useLocation()
   const { data, isPending, error, refetch } = authClient.useSession()
+  const [isRetrying, setIsRetrying] = useState(false)
+
+  async function retry() {
+    setIsRetrying(true)
+    try {
+      await refetch()
+    } finally {
+      setIsRetrying(false)
+    }
+  }
 
   if (data) return <Outlet />
 
@@ -27,7 +38,7 @@ export function RequireAuth() {
         <p className="mt-2 mb-5 text-sm text-pretty text-muted-foreground">
           {t('auth.session.failedDescription')}
         </p>
-        <Button size="lg" onClick={() => refetch()}>
+        <Button size="lg" isLoading={isRetrying} onClick={() => void retry()}>
           {t('auth.session.retry')}
         </Button>
       </main>

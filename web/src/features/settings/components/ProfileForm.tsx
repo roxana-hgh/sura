@@ -177,7 +177,7 @@ export function ProfileForm() {
         )}
       </FormField>
       <div className="flex flex-wrap items-center gap-3 @xl:col-span-2">
-        <Button type="submit" size="lg" disabled={isSubmitting}>
+        <Button type="submit" size="lg" isLoading={isSubmitting}>
           {isSubmitting ? t('common.saving') : t('common.save')}
         </Button>
         {/* Always in the page, so screen readers announce a new message */}

@@ -10,9 +10,9 @@ type Props = { topicIds: string[]; onChange: (topicIds: string[]) => void }
 /** The grammar topics of a note. A click on one opens its page. */
 export function NoteTopics({ topicIds, onChange }: Props) {
   const { t } = useTranslation()
-  const { data: topics = [] } = useTopics()
+  const { data: topics, isError, refetch } = useTopics()
   // Without the topics that were deleted in the meantime
-  const linked = topics.filter(({ id }) => topicIds.includes(id))
+  const linked = (topics ?? []).filter(({ id }) => topicIds.includes(id))
 
   return (
     <>
@@ -30,6 +30,11 @@ export function NoteTopics({ topicIds, onChange }: Props) {
         searchLabel={t('grammar.search')}
         emptyText={t('grammar.empty')}
         records={topics}
+        problem={
+          isError
+            ? { text: t('grammar.loadFailed'), onRetry: () => void refetch() }
+            : undefined
+        }
         matches={matchesSearch}
         describe={({ title, summary }) => [title, summary]}
         chosen={linked.map(({ id }) => id)}

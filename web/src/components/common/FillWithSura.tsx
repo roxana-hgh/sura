@@ -20,7 +20,7 @@ export function FillWithSura({ request, filled, onClick }: Props) {
       <Button
         variant="secondary"
         className="text-xs md:h-8"
-        disabled={isPending}
+        isLoading={isPending}
         // Keeps the keyboard focus here while waiting
         focusableWhenDisabled
         onClick={onClick}
@@ -28,11 +28,7 @@ export function FillWithSura({ request, filled, onClick }: Props) {
         <Sparkles
           aria-hidden="true"
           data-icon="inline-start"
-          className={
-            isPending
-              ? 'animate-pulse text-accent-foreground motion-reduce:animate-none'
-              : 'text-accent-foreground'
-          }
+          className="text-accent-foreground"
         />
         {isPending ? t('fill.pending') : t('fill.button')}
       </Button>

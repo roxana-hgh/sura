@@ -194,7 +194,7 @@ export function ItemForm({
           type="submit"
           size="lg"
           className="w-full md:h-9"
-          disabled={isSubmitting}
+          isLoading={isSubmitting}
         >
           {isSubmitting ? t('common.saving') : submitLabel}
         </Button>

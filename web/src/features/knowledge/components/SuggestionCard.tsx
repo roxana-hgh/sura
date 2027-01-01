@@ -1,7 +1,9 @@
 import { lazy, Suspense, useState } from 'react'
 import { Pencil, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { WaitingLines } from '@/components/common/SuraWaiting'
 import { Button } from '@/components/ui/button'
+import { Spinner } from '@/components/ui/spinner'
 import { useKnowledge, useKnowledgeActions } from '../hooks/use-knowledge'
 import { useSuggestion } from '../hooks/use-suggestion'
 import type { KnowledgeCategory } from '../lib/knowledge'
@@ -55,6 +57,11 @@ export function SuggestionCard({
   const categories = knowledge.categories ?? []
   const isReady = Boolean(suggestion.data && knowledge.categories)
   const isError = suggestion.isError || (!isReady && knowledge.isError)
+  const isWaiting = !isReady && (!isError || suggestion.isFetching)
+  const iconClass = cn(
+    'shrink-0 text-accent-foreground',
+    compact ? 'size-3.5' : 'size-4',
+  )
 
   // Without an answer the form still opens, with only the term
   const values: ItemValues = suggestion.data
@@ -114,20 +121,18 @@ export function SuggestionCard({
           compact ? 'px-3 pt-2.5 pb-1 text-xs' : 'px-4 pt-3.5 pb-2 text-sm',
         )}
       >
-        <Sparkles
-          aria-hidden="true"
-          className={cn(
-            'shrink-0 text-accent-foreground',
-            compact ? 'size-3.5' : 'size-4',
-          )}
-        />
+        {isWaiting ? (
+          <Spinner className={iconClass} />
+        ) : (
+          <Sparkles aria-hidden="true" className={iconClass} />
+        )}
         {isReady
           ? t(
               compact
                 ? 'knowledge.suggestion.readyShort'
                 : 'knowledge.suggestion.ready',
             )
-          : (!isError || suggestion.isFetching) && t('fill.pending')}
+          : isWaiting && `${t('fill.pending')} ${t('fill.wait')}`}
       </p>
       <div
         className={cn(
@@ -142,6 +147,7 @@ export function SuggestionCard({
         >
           {term}
         </h2>
+        {isWaiting && <WaitingLines className="py-1" />}
         {isReady && suggestion.data && (
           <SuggestionDetails
             suggestion={suggestion.data}
@@ -186,7 +192,7 @@ export function SuggestionCard({
         {isError ? (
           <Button
             className="md:h-8"
-            disabled={suggestion.isFetching}
+            isLoading={suggestion.isFetching}
             onClick={retry}
           >
             {t('common.retry')}
@@ -194,7 +200,8 @@ export function SuggestionCard({
         ) : (
           <Button
             className="md:h-8"
-            disabled={!isReady || saving === 'saving'}
+            disabled={!isReady}
+            isLoading={saving === 'saving'}
             onClick={() => void save()}
           >
             {t(

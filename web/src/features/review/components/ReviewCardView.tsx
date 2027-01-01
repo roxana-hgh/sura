@@ -29,6 +29,10 @@ export function ReviewCardView({ card, isRepeat, onAnswer }: Props) {
   const addReview = useAddReview()
   // Stays true until the next card is there, so a double click cannot answer twice
   const isSaving = addReview.isPending || addReview.isSuccess
+  // The button that was clicked shows that it is saving
+  const savingResult = addReview.isPending
+    ? addReview.variables.result
+    : undefined
   const isReverse = card.direction === 'meaningToTerm'
 
   function answer(isRemembered: boolean) {
@@ -83,11 +87,17 @@ export function ReviewCardView({ card, isRepeat, onAnswer }: Props) {
             size="lg"
             variant="secondary"
             disabled={isSaving}
+            isLoading={savingResult === 'forgot'}
             onClick={() => answer(false)}
           >
             {t('review.forgot')}
           </Button>
-          <Button size="lg" disabled={isSaving} onClick={() => answer(true)}>
+          <Button
+            size="lg"
+            disabled={isSaving}
+            isLoading={savingResult === 'gotIt'}
+            onClick={() => answer(true)}
+          >
             {t('review.gotIt')}
           </Button>
         </div>

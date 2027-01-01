@@ -8,6 +8,7 @@ import {
 } from 'react'
 import { ArrowUp, Inbox, Sparkles, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { SuraWaiting } from '@/components/common/SuraWaiting'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useAddCapture } from '../hooks/use-captures'
@@ -98,7 +99,11 @@ export function QuickCaptureBar() {
   return (
     <div className="pointer-events-none sticky bottom-0 z-20 bg-linear-to-t from-background via-background/80 to-transparent px-3 pt-6 pb-3 md:px-4 md:pt-8">
       {term !== null && (
-        <Suspense>
+        <Suspense
+          fallback={
+            <SuraWaiting className="pointer-events-auto mx-auto mb-3 w-full max-w-2xl rounded-2xl bg-card shadow-float ring-1 ring-primary/25 dark:ring-primary/60" />
+          }
+        >
           <div className="pointer-events-auto mx-auto mb-3 w-full max-w-2xl">
             <SuggestionCard
               // A new text starts with a new card
@@ -201,6 +206,7 @@ export function QuickCaptureBar() {
             type="submit"
             aria-label={t(`capture.modes.${mode}.submit`)}
             className="size-9"
+            isLoading={addCapture.isPending}
           >
             <ArrowUp aria-hidden="true" className="size-4.5" />
           </Button>

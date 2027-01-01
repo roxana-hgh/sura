@@ -83,7 +83,7 @@ export function RegisterForm() {
       <p role="alert" className="text-sm text-destructive empty:hidden">
         {failed && t('auth.errors.registerFailed')}
       </p>
-      <Button type="submit" size="lg" disabled={isSubmitting}>
+      <Button type="submit" size="lg" isLoading={isSubmitting}>
         {isSubmitting
           ? t('auth.register.submitting')
           : t('auth.register.submit')}

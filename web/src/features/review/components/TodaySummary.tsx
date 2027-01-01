@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Panel } from '@/components/common/Panel'
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import { ItemList } from '@/features/knowledge/components/ItemList'
 import { useKnowledge } from '@/features/knowledge/hooks/use-knowledge'
 import { useToday } from '../hooks/use-reviews'
@@ -24,7 +25,18 @@ export function TodaySummary({
   const { items, categories, isError: knowledgeFailed, retry } = useKnowledge()
 
   if (!today || !items || !categories) {
-    if (!todayFailed && !knowledgeFailed) return null
+    if (!todayFailed && !knowledgeFailed) {
+      return (
+        // Only visible when loading is slow
+        <div
+          role="status"
+          className="animate-in delay-300 duration-300 fill-mode-both fade-in-0"
+        >
+          <span className="sr-only">{t('common.loading')}</span>
+          <Skeleton className="h-28 rounded-2xl" />
+        </div>
+      )
+    }
     return (
       <div role="alert" className="py-6 text-center">
         <p className="mb-3 text-sm text-muted-foreground">
@@ -68,7 +80,7 @@ export function TodaySummary({
               <Button
                 variant="secondary"
                 className="mt-4"
-                disabled={isLoadingPractice}
+                isLoading={isLoadingPractice}
                 onClick={onPractice}
               >
                 {t('review.practice.these')}

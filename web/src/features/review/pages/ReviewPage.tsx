@@ -123,6 +123,7 @@ export function ReviewPage() {
               size="lg"
               variant="secondary"
               disabled={practice.isPending}
+              isLoading={practice.isPending && practice.variables === 'mixed'}
               onClick={() => startPractice('mixed')}
             >
               {t('review.practice.more')}
@@ -173,7 +174,9 @@ export function ReviewPage() {
             {message()}
             <TodaySummary
               onPractice={() => startPractice('forgotten')}
-              isLoadingPractice={practice.isPending}
+              isLoadingPractice={
+                practice.isPending && practice.variables === 'forgotten'
+              }
               practiceProblem={
                 practice.variables === 'forgotten' ? practiceProblem : undefined
               }

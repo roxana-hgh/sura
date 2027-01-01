@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
-import { ArrowLeft, Folder, Trash2 } from 'lucide-react'
+import { ArrowLeft, Check, Folder, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { LeaveDialog } from '@/components/common/LeaveDialog'
@@ -24,6 +24,11 @@ import { SelectionMenu } from './SelectionActions'
 import { NoteTopics } from './NoteTopics'
 import { NoteToolbar } from './NoteToolbar'
 
+/** How long the result of an action stays */
+const noticeMs = 4000
+
+type Notice = { key: 'savedToKnowledge' | 'linkedToGrammar' }
+
 type Props = { note: Note; isNew: boolean }
 
 /** One open note. There is no save button: every change is saved by itself. */
@@ -35,6 +40,14 @@ export function NoteEditor({ note, isNew }: Props) {
   const [folderId, setFolderId] = useState(note.folderId)
   const [itemIds, setItemIds] = useState(note.itemIds)
   const [topicIds, setTopicIds] = useState(note.topicIds)
+  // What the last action on selected words did. The card itself is gone by then
+  const [notice, setNotice] = useState<Notice | null>(null)
+
+  useEffect(() => {
+    if (!notice) return
+    const timer = setTimeout(() => setNotice(null), noticeMs)
+    return () => clearTimeout(timer)
+  }, [notice])
 
   const editor = useEditor({
     extensions: noteExtensions,
@@ -68,7 +81,11 @@ export function NoteEditor({ note, isNew }: Props) {
           <ArrowLeft aria-hidden="true" className="rtl:rotate-180" />
           {t('notes.back')}
         </Button>
-        <SaveState status={status} onRetry={() => void saver.flush()} />
+        <SaveState
+          status={status}
+          notice={notice}
+          onRetry={() => void saver.flush()}
+        />
         <ConfirmDialog
           trigger={
             <Button
@@ -146,6 +163,7 @@ export function NoteEditor({ note, isNew }: Props) {
         <SelectionMenu
           editor={editor}
           onItemCreated={(itemId) => {
+            setNotice({ key: 'savedToKnowledge' })
             // Also among the linked items above the text
             if (itemIds.includes(itemId)) return
             const next = [...itemIds, itemId]
@@ -153,6 +171,7 @@ export function NoteEditor({ note, isNew }: Props) {
             saver.change({ itemIds: next })
           }}
           onTopicLinked={(topicId) => {
+            setNotice({ key: 'linkedToGrammar' })
             if (topicIds.includes(topicId)) return
             const next = [...topicIds, topicId]
             setTopicIds(next)
@@ -175,17 +194,37 @@ export function NoteEditor({ note, isNew }: Props) {
 
 function SaveState({
   status,
+  notice,
   onRetry,
 }: {
   status: SaveStatus
+  notice: Notice | null
   onRetry: () => void
 }) {
   const { t } = useTranslation()
+  const hasProblem = status === 'failed' || status === 'tooLong'
+  const shownNotice = hasProblem ? null : notice
 
   return (
     <div className="ms-auto flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
-      {status === 'saving' && t('common.saving')}
-      {status === 'saved' && t('common.saved')}
+      {/* Stays in the page, so screen readers announce it. A failed save of the
+          note is more important */}
+      <p
+        role="status"
+        className="flex items-center gap-1 truncate text-foreground empty:hidden"
+      >
+        {shownNotice && (
+          <>
+            <Check
+              aria-hidden="true"
+              className="size-3.5 shrink-0 text-accent-foreground"
+            />
+            {t(`notes.selection.${shownNotice.key}`)}
+          </>
+        )}
+      </p>
+      {!shownNotice && status === 'saving' && t('common.saving')}
+      {!shownNotice && status === 'saved' && t('common.saved')}
       <p role="alert" className="text-destructive empty:hidden">
         {status === 'failed' && t('notes.saveFailed')}
         {status === 'tooLong' && t('notes.tooLong')}

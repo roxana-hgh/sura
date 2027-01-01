@@ -63,7 +63,7 @@ export function LoginForm() {
       <p role="alert" className="text-sm text-destructive empty:hidden">
         {failure && t(`auth.errors.${failure}`)}
       </p>
-      <Button type="submit" size="lg" disabled={isSubmitting}>
+      <Button type="submit" size="lg" isLoading={isSubmitting}>
         {isSubmitting ? t('auth.login.submitting') : t('auth.login.submit')}
       </Button>
     </form>

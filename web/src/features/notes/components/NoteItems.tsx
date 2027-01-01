@@ -14,10 +14,10 @@ type Props = { itemIds: string[]; onChange: (itemIds: string[]) => void }
 /** The knowledge items of a note. A click on one opens its side panel. */
 export function NoteItems({ itemIds, onChange }: Props) {
   const { t } = useTranslation()
-  const { items = [], categories = [] } = useKnowledge()
+  const { items, categories = [], isError, retry } = useKnowledge()
   const actions = useKnowledgeActions()
   // Without the items that were deleted in the meantime
-  const linked = items.filter(({ id }) => itemIds.includes(id))
+  const linked = (items ?? []).filter(({ id }) => itemIds.includes(id))
 
   return (
     <>
@@ -44,6 +44,11 @@ export function NoteItems({ itemIds, onChange }: Props) {
         searchLabel={t('knowledge.search')}
         emptyText={t('knowledge.empty')}
         records={items}
+        problem={
+          isError
+            ? { text: t('knowledge.loadFailed'), onRetry: retry }
+            : undefined
+        }
         matches={matchesSearch}
         describe={({ term, meaning }) => [term, meaning]}
         chosen={linked.map(({ id }) => id)}
